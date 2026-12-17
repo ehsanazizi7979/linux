@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapters 1–27 | UNIX &amp; Linux System Administration Handbook</title>
+<title>Chapters 1–28 | UNIX &amp; Linux System Administration Handbook</title>
 <style>
 :root{
   --bg:#080e19; --bg2:#0b1322; --panel:#101b2d; --panel2:#152238;
@@ -543,6 +543,17 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a href="#standards"><em>27.10</em>Standards</a>
     <a href="#attacked"><em>27.11–12</em>Sources &amp; attacks</a>
     <a href="#reading27"><em>27.13</em>Further reading</a>
+    <p>Chapter 28 · Monitoring</p>
+    <a href="#ch28top"><em>28</em>Overview</a>
+    <a href="#ch28"><em>—</em>The chapter in one screen</a>
+    <a href="#monto"><em>28.1</em>An overview</a>
+    <a href="#montculture"><em>28.2–3</em>Culture &amp; platforms</a>
+    <a href="#datacollection"><em>28.4</em>Data collection</a>
+    <a href="#netmon"><em>28.5–6</em>Network &amp; systems</a>
+    <a href="#appmon"><em>28.7–8</em>Apps &amp; security</a>
+    <a href="#snmp"><em>28.9</em>SNMP</a>
+    <a href="#monttips"><em>28.10</em>Tips</a>
+    <a href="#reading28"><em>28.11</em>Further reading</a>
     <p>Interactive</p>
     <a href="#lab"><em>&#9654;</em>Shell lab</a>
     <a href="#quiz"><em>?</em>Self-check quiz</a>
@@ -553,10 +564,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
 <div class="wrap">
 
 <header class="hero" id="top">
-  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–27</div>
+  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–28</div>
   <h1>Where to Start <span class="thin">&amp; how a system boots</span></h1>
   <p class="lede">
-    Twenty-seven chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
+    Twenty-eight chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
     orientation briefing, the boot chapter (firmware, GRUB, systemd, rescue), access control (who may do what,
     and how root's powers are handed out), process control (signals, ps, top, /proc, schedulers), the
     filesystem (one namespace, seven file types, the attributes that decide everything), software (PXE,
@@ -576,14 +587,16 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     Jenkins and Jenkinsfiles, and a worked pipeline that builds an image, boots a server, tests it and throws it away; and finally security — the CIA triad and the many ways in, least privilege and defence in
     depth, patching and root kits, passwords and vaults and MFA, nmap and Nessus and John the Ripper, cryptography and
     PKI, SSH keys and tunnels, firewalls and VPNs, the standards worth reading, and the nine-step plan for the day it
-    has already happened.
-    This page is an original study summary of all twenty-seven.
+    has already happened; and finally monitoring — the harvest-evaluate-act pipeline, the culture that says no host
+    goes live unmonitored, Nagios and Icinga and Prometheus, StatsD and Carbon retention, ping and sar and collectd,
+    file-integrity and intrusion detection, SNMP’s MIB tree, and the seven tips that keep an on-call rotation alive.
+    This page is an original study summary of all twenty-eight.
   </p>
   <div class="hero-meta">
     <span class="pill">Book: <b>Nemeth · Snyder · Hein · Whaley · Mackin</b></span>
     <span class="pill">Publisher: <b>Addison-Wesley, 2017</b></span>
-    <span class="pill">Pages <b>3–1039</b></span>
-    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13</b></span>
+    <span class="pill">Pages <b>3–1069</b></span>
+    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11</b></span>
   </div>
 </header>
 
@@ -723,6 +736,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a class="toc-card" href="#measures"><span>27.3</span><b>Basic measures</b><i>Patching, least privilege, root kits.</i></a>
     <a class="toc-card" href="#crypto"><span>27.6</span><b>Cryptography</b><i>Keys, PKI, TLS, hashes, openssl.</i></a>
     <a class="toc-card" href="#ssh"><span>27.7</span><b>SSH</b><i>Keys, agents, tunnels, SSHFP.</i></a>
+    <a class="toc-card" href="#monto"><span>28.1</span><b>The pipeline</b><i>Harvest, evaluate, act.</i></a>
+    <a class="toc-card" href="#montplatforms"><span>28.3</span><b>Platforms</b><i>Checkers, time series, charts.</i></a>
+    <a class="toc-card" href="#datacollection"><span>28.4</span><b>StatsD &amp; Carbon</b><i>Counters, gauges, retention.</i></a>
+    <a class="toc-card" href="#snmp"><span>28.9</span><b>SNMP</b><i>MIBs, OIDs, community strings.</i></a>
   </div>
 </section>
 
@@ -28366,6 +28383,1041 @@ $ scp server1.admin.com:file server2.admin.com:file</code></pre>
 </section>
 
 
+<div class="chapband" id="ch28top">
+  <span>Chapter twenty-eight · Section Four</span>
+  <h2>Monitoring</h2>
+  <p>The chapter that treats monitoring as a professional obligation rather than a dashboard hobby: instrument everything
+  someone depends on, alert only when a human must act, and watch the watcher. An original study summary of chapter 28
+  (pages 1040–1069).</p>
+  <div class="meta">
+    <span class="pill">Sections <b>28.1 – 28.11</b></span>
+    <span class="pill">Core idea <b>no host goes live unmonitored</b></span>
+    <span class="pill">Interactive <b>StatsD, alerts, SNMP</b></span>
+  </div>
+</div>
+
+<section id="ch28">
+  <h2><span class="num">OVERVIEW</span>The chapter in one screen</h2>
+  <p class="section-lead">“A commitment to monitoring is the distinguishing characteristic of a professional system
+  administrator.” The chapter opens with that sentence and means it.</p>
+  <p>
+    The unprofessional pattern is familiar: systems go unmonitored, and failures are “detected” when an angry user calls
+    the help desk. A slightly more sophisticated version is to install a monitoring platform and then disable after-hours
+    notifications because they are annoying — which produces the same result with more hardware. Both approaches damage
+    the business, make recovery harder, and give the operations team a reputation it does not want.
+  </p>
+  <p>
+    The professional version treats monitoring as a religion. Every system is added to the monitoring platform
+    <i>before</i> it goes live. Checks are tested and tuned regularly rather than written once. Metrics and trends are read
+    proactively, so problems surface before users notice them, and capacity problems are seen coming rather than
+    discovered. One large video streaming service is said to value its telemetry so highly that it would rather have a
+    service outage than a monitoring outage — because without monitoring it would have no idea what was happening anyway.
+  </p>
+  <div class="callout">
+    <b>The payoff is personal.</b> Monitoring lets you fix most problems at a time of your choosing rather than at 3 a.m. on
+    Thanksgiving. It also makes you better at the job: you learn how your software actually behaves, you catch small
+    problems before they compound, and debugging starts from evidence instead of guesswork.
+  </div>
+</section>
+
+<section id="monto">
+  <h2><span class="num">28.1</span>An overview of monitoring</h2>
+  <p class="section-lead">Every monitoring system, from a four-line Perl script to a clustered time-series platform, is the
+  same three-stage pipeline.</p>
+  <p>
+    The goals are to ensure the infrastructure behaves as expected and to compile, in an accessible form, the data that
+    management and planning need. Under that description, every real system shares one structure: raw data is
+    <b>harvested</b> from systems and devices; the platform <b>evaluates</b> it against administratively set rules and
+    decides what to do; and the data and decisions <b>flow to back ends</b> that store, display, notify or act. The
+    chapter's minimal example is a Perl script that runs <span style="font-family:var(--mono)">uptime</span>, reads the
+    one-minute load average from the tenth field, and mails the administrator if it exceeds 5.0 — data, evaluation,
+    reaction, in five lines.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="The monitoring pipeline: instrumentation and collection feed a platform that evaluates rules and dispatches to notifications, storage, dashboards and automated actions">
+      <defs><marker id="arw33" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2dd4bf"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">harvest → evaluate → act. Everything else is implementation detail.</text>
+
+        <rect x="26" y="40" width="196" height="150" rx="9" fill="#38bdf8" opacity=".06" stroke="#38bdf8"/>
+        <text x="124" y="62" class="tiny m" text-anchor="middle" fill="#38bdf8">1 · harvest</text>
+        <text x="124" y="84" class="tiny" text-anchor="middle" fill="#8aa0bd">agent or agentless</text>
+        <text x="124" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">commands, /proc, APIs</text>
+        <text x="124" y="120" class="tiny" text-anchor="middle" fill="#8aa0bd">logs and events</text>
+        <text x="124" y="138" class="tiny" text-anchor="middle" fill="#8aa0bd">SNMP from devices</text>
+        <text x="124" y="156" class="tiny" text-anchor="middle" fill="#8aa0bd">StatsD from apps</text>
+        <text x="124" y="176" class="tiny" text-anchor="middle" fill="#6c7f9c">collectd · munin-node · exporters</text>
+
+        <line x1="226" y1="115" x2="266" y2="115" stroke="#2dd4bf" marker-end="url(#arw33)"/>
+
+        <rect x="270" y="40" width="212" height="150" rx="9" fill="#a78bfa" opacity=".07" stroke="#a78bfa"/>
+        <text x="376" y="62" class="tiny m" text-anchor="middle" fill="#a78bfa">2 · evaluate</text>
+        <text x="376" y="84" class="tiny" text-anchor="middle" fill="#8aa0bd">thresholds and ranges</text>
+        <text x="376" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">state: ok / warn / crit</text>
+        <text x="376" y="120" class="tiny" text-anchor="middle" fill="#8aa0bd">flap detection, dependencies</text>
+        <text x="376" y="138" class="tiny" text-anchor="middle" fill="#8aa0bd">aggregation and rate</text>
+        <text x="376" y="156" class="tiny" text-anchor="middle" fill="#8aa0bd">baselines and trends</text>
+        <text x="376" y="176" class="tiny" text-anchor="middle" fill="#6c7f9c">Nagios · Icinga · Prometheus rules</text>
+
+        <line x1="486" y1="115" x2="526" y2="115" stroke="#2dd4bf" marker-end="url(#arw33)"/>
+
+        <rect x="530" y="30" width="344" height="170" rx="9" class="box"/>
+        <text x="702" y="52" class="tiny m" text-anchor="middle">3 · act</text>
+
+        <rect x="546" y="64" width="150" height="46" rx="6" fill="#f87171" opacity=".07" stroke="#f87171"/>
+        <text x="621" y="82" class="tiny" text-anchor="middle" fill="#f87171">notify a human</text>
+        <text x="621" y="99" class="tiny" text-anchor="middle" fill="#8aa0bd">SMS, chat, ticket</text>
+
+        <rect x="708" y="64" width="150" height="46" rx="6" fill="#2dd4bf" opacity=".07" stroke="#2dd4bf"/>
+        <text x="783" y="82" class="tiny" text-anchor="middle" fill="#2dd4bf">store history</text>
+        <text x="783" y="99" class="tiny" text-anchor="middle" fill="#8aa0bd">time-series, downsampled</text>
+
+        <rect x="546" y="120" width="150" height="46" rx="6" fill="#f5b544" opacity=".07" stroke="#f5b544"/>
+        <text x="621" y="138" class="tiny" text-anchor="middle" fill="#f5b544">draw a dashboard</text>
+        <text x="621" y="155" class="tiny" text-anchor="middle" fill="#8aa0bd">Grafana, wall board</text>
+
+        <rect x="708" y="120" width="150" height="46" rx="6" fill="#a78bfa" opacity=".07" stroke="#a78bfa"/>
+        <text x="783" y="138" class="tiny" text-anchor="middle" fill="#a78bfa">act automatically</text>
+        <text x="783" y="155" class="tiny" text-anchor="middle" fill="#8aa0bd">restart, rotate, scale</text>
+
+        <text x="702" y="188" class="tiny" text-anchor="middle" fill="#6c7f9c">or deliberately do nothing and review later</text>
+
+        <rect x="26" y="212" width="848" height="52" rx="8" fill="#f5b544" opacity=".05" stroke="#f5b544"/>
+        <text x="42" y="232" class="tiny m" fill="#f5b544">the minimal version, in five lines of Perl</text>
+        <text x="42" y="252" class="tiny" fill="#8aa0bd">$loadavg = (split /[\s,]+/, `uptime`)[10];  if ($loadavg &gt; 5.0) { system 'mail -s "load too high" dan@admin.com &lt; /dev/null' }</text>
+
+        <text x="26" y="288" class="tiny m" fill="#2dd4bf">the rule that decides the design</text>
+        <text x="26" y="308" class="tiny" fill="#8aa0bd">Data, evaluation, reaction — whether it is a cron job or a clustered platform. Scale changes the components, not the shape;</text>
+        <text x="26" y="324" class="tiny" fill="#8aa0bd">and every stage you skip becomes a stage where a failure goes unnoticed.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 127.</b> The pipeline, with the chapter's own one-liner at the bottom. Note that “act” includes
+    storing — history is not a side effect of monitoring, it is half the point.</figcaption>
+  </figure>
+
+  <h3>Instrumentation</h3>
+  <p>
+    Monitoring platforms are deliberately data-source agnostic, because anything you can do on a computer may be worth
+    watching: response time, utilization, transfer rate, reachability, uptime, capacity, state changes, log entries, and
+    business metrics such as average cart value or click conversion. Sources without native support can usually be brought
+    in with a few lines of adapter code or a gateway such as StatsD. The hard part is not collection but <b>exclusion</b>.
+    Data without a clear, actionable purpose costs storage, costs CPU on the monitored host, and — worst — buries the
+    signals that matter in noise. What is useful changes as the system changes, so the collection policy needs periodic
+    review rather than a one-time decision.
+  </p>
+  <h3>Data types</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Type</th><th>Shape</th><th>Who evaluates it</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Real-time metric</td><td>a number or boolean describing current state</td><td>the platform, against a threshold or range</td><td>load average 4.8; disk 91% full</td></tr>
+        <tr><td>Event</td><td>a log line or pushed notification, sometimes called a pattern-based metric</td><td>rules or humans; may be aggregated into a number</td><td>“login failed”; deploy finished</td></tr>
+        <tr><td>Historic trend</td><td>a time series of metrics, summarized</td><td>analysis and dashboards, compared against a baseline</td><td>is the error rate 25% above its usual?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Application monitoring tends to produce events rather than clean numbers, and much of its value lies in the
+    <i>relationships</i> between events — the user opened Settings, then cancelled. General-purpose platforms are poor at
+    that cross-referencing, which is one reason application monitoring became a category of its own.
+  </p>
+  <h3>Intake and processing</h3>
+  <p>
+    First-generation platforms — Nagios, Icinga — were built to detect and react to problems as they happened. They were
+    revolutionary and have been largely eclipsed by a realisation: <b>all monitoring data is time-series data</b>. If a
+    value never varied you would not monitor it. But the volume is far too high to dump into a conventional relational
+    database and keep forever, so the modern design puts a time-series store at the centre and applies <b>downsampling</b>
+    as data ages. A typical retention ladder keeps an hour at one-second resolution, a week at one-minute resolution, and a
+    year at one-hour resolution. The old data is not just for pretty graphs: it is the baseline that tells you whether
+    today's error rate is actually unusual.
+  </p>
+  <h3>Notifications</h3>
+  <p>
+    The first priority is to tell the right person that something needs attention, and the rule is simple: <b>every
+    notification must be actionable</b>. Anyone who receives one must have something to do about it, even if that something
+    is “check tomorrow that this was handled”. Purely informational pages train staff to ignore pages, and a monitoring
+    system people ignore is worse than none because it manufactures false confidence.
+  </p>
+  <p>
+    Email alone is rarely enough. Critical issues belong in SMS or push, where ringtone and volume settings can wake
+    somebody at 3 a.m. on purpose; everything else belongs in the team's ChatOps channel so that interested people can
+    subscribe to subsets. Beyond that, the options are open: a wall board, an LED strip that turns red in the operations
+    centre, an automated action such as rotating logs or dumping a database, or deliberately nothing, with later review.
+  </p>
+  <div class="demo" id="alertdemo">
+    <div class="head"><h4>Live demo · tune an alert</h4><span class="hint">a 200-sample day with one blip and one real outage</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <span class="small">threshold (error rate %)</span>
+        <select id="althreshold" aria-label="alert threshold">
+          <option value="2">2% — twitchy</option>
+          <option value="5" selected>5% — standard</option>
+          <option value="12">12% — relaxed</option>
+          <option value="25">25% — only disasters</option>
+          <option value="40">40% — outage-level only</option>
+        </select>
+        <span class="small">must hold for</span>
+        <select id="alfor" aria-label="consecutive samples">
+          <option value="1">1 sample</option>
+          <option value="3" selected>3 samples</option>
+          <option value="6">6 samples</option>
+        </select>
+        <button class="btn ghost sm" id="alrun">run the day</button>
+      </div>
+      <div id="alchart" style="display:flex;align-items:flex-end;gap:1px;height:70px;margin-bottom:10px"></div>
+      <div class="demoout" id="alout"></div>
+    </div>
+  </div>
+  <h3>Dashboards and UIs</h3>
+  <p>
+    A dashboard exists to make the state of the environment easier to absorb than the raw numbers. Good ones are
+    <b>selective</b> — they show the few metrics that indicate general health for a domain; they give <b>context</b> — red
+    for a problem, larger type for the primary metric, grouping to show relationships; and they <b>chart</b> time series so
+    a glance is enough. Most collected data never appears on a dashboard, which is why the platform also needs a general
+    query interface where an engineer can wander through arbitrary series while investigating something new.
+  </p>
+</section>
+
+<section id="montculture">
+  <h2><span class="num">28.2</span>The monitoring culture</h2>
+  <p class="section-lead">The tools are the easy half. The habits below decide whether any of them work.</p>
+  <p>The chapter states seven tenets, and each one is a sentence you could put on a wall:</p>
+  <ol>
+    <li><b>If someone cares about or depends on a system or service, it must be monitored.</b> Full stop. Nothing a user or
+      another service depends on is exempt.</li>
+    <li><b>If a production device exposes monitorable attributes, monitor them.</b> A server with a “lights out” management
+      interface should not spend weeks trying to tell you a fan has failed while nobody listens.</li>
+    <li><b>All high-availability constructs must be monitored.</b> Discovering the primary failed only because the standby
+      failed too is an avoidable way to have a very bad week.</li>
+    <li><b>Monitoring is not optional.</b> It belongs in every work plan — administrators, developers, operations, managers,
+      project managers. Not a task one person owns on behalf of everyone else.</li>
+    <li><b>Monitoring data is useful to everyone.</b> Especially history: root-cause analysis, planning, lifecycle
+      management, architecture. Make it visible, and invest in dashboards people actually look at.</li>
+    <li><b>Everyone responds to alerts.</b> Monitoring is not an operations problem; all technical roles should receive
+      notifications and work together, which also pushes root-cause analysis toward whoever is best placed to fix it.</li>
+    <li><b>Train responders to fix alerts, not suppress them.</b> A noisy alert is a defect in the alert. Tune it, or the
+      whole system becomes background music.</li>
+  </ol>
+  <p>
+    The underlying argument is quality of life. A solid monitoring regime means you stop wondering what state the systems
+    are in, and other people can support you because the evidence is shared. Without monitoring and documentation you are
+    effectively on call 24 × 7 × 365 whether or not you admit it.
+  </p>
+</section>
+
+<section id="montplatforms">
+  <h2><span class="num">28.3</span>The monitoring platforms</h2>
+  <p class="section-lead">No perfect platform exists. There are, however, four families with genuinely different shapes —
+  and choosing the wrong shape is the expensive mistake.</p>
+  <p>
+    If you intend to monitor more than a handful of systems and metrics, it is worth deploying a real platform: a
+    general-purpose system that collects from multiple sources, summarises status, and gives you a standard way to define
+    actions. When evaluating one, the chapter asks you to weigh data-gathering flexibility (can it read SQL, DNS, HTTP?),
+    UI quality (not marketing — can a human understand it?), cost, automated discovery (broadcast pings, SNMP, ARP and DNS
+    lookups; works well until the network is heavily firewalled), and reporting (email, chat, SMS, ticket creation).
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 340" role="img" aria-label="Four families of monitoring platform: real-time checkers, time-series databases, charting front ends, and hosted or commercial services, with representative tools in each">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">four shapes, four jobs — most sites need two or three of them</text>
+
+        <rect x="26" y="40" width="204" height="180" rx="9" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="128" y="62" class="tiny m" text-anchor="middle" fill="#f87171">real-time checkers</text>
+        <text x="128" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">“is it up right now?”</text>
+        <text x="40" y="106" class="tiny" fill="#8aa0bd">Nagios · Icinga 2 · Sensu Core</text>
+        <text x="40" y="126" class="tiny" fill="#8aa0bd">threshold state, notification,</text>
+        <text x="40" y="142" class="tiny" fill="#8aa0bd">escalation, dependencies</text>
+        <text x="40" y="166" class="tiny" fill="#6c7f9c">weak at history and trends</text>
+        <text x="40" y="184" class="tiny" fill="#6c7f9c">thousands of plug-ins</text>
+        <text x="40" y="202" class="tiny" fill="#6c7f9c">good for &lt; 1,000 hosts</text>
+
+        <rect x="244" y="40" width="204" height="180" rx="9" fill="#38bdf8" opacity=".06" stroke="#38bdf8"/>
+        <text x="346" y="62" class="tiny m" text-anchor="middle" fill="#38bdf8">time-series stores</text>
+        <text x="346" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">“how is it changing?”</text>
+        <text x="258" y="106" class="tiny" fill="#8aa0bd">Graphite · Prometheus</text>
+        <text x="258" y="122" class="tiny" fill="#8aa0bd">InfluxDB · Munin</text>
+        <text x="258" y="146" class="tiny" fill="#8aa0bd">retention ladders, rates,</text>
+        <text x="258" y="162" class="tiny" fill="#8aa0bd">baselines, capacity planning</text>
+        <text x="258" y="186" class="tiny" fill="#6c7f9c">often needs extra parts</text>
+        <text x="258" y="204" class="tiny" fill="#6c7f9c">to be a whole system</text>
+
+        <rect x="462" y="40" width="188" height="180" rx="9" fill="#a78bfa" opacity=".06" stroke="#a78bfa"/>
+        <text x="556" y="62" class="tiny m" text-anchor="middle" fill="#a78bfa">charting front ends</text>
+        <text x="556" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">“show me”</text>
+        <text x="476" y="106" class="tiny" fill="#8aa0bd">Grafana · Graphite web</text>
+        <text x="476" y="130" class="tiny" fill="#8aa0bd">30+ back ends, dashboards,</text>
+        <text x="476" y="146" class="tiny" fill="#8aa0bd">shared views, annotations</text>
+        <text x="476" y="170" class="tiny" fill="#6c7f9c">draws data it does not</text>
+        <text x="476" y="188" class="tiny" fill="#6c7f9c">collect or store</text>
+
+        <rect x="664" y="40" width="210" height="180" rx="9" fill="#f5b544" opacity=".06" stroke="#f5b544"/>
+        <text x="769" y="62" class="tiny m" text-anchor="middle" fill="#f5b544">commercial / hosted</text>
+        <text x="769" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">“someone else runs it”</text>
+        <text x="678" y="106" class="tiny" fill="#8aa0bd">Datadog · SignalFx · Sysdig</text>
+        <text x="678" y="122" class="tiny" fill="#8aa0bd">SolarWinds · Pingdom</text>
+        <text x="678" y="138" class="tiny" fill="#8aa0bd">StatusCake · New Relic</text>
+        <text x="678" y="162" class="tiny" fill="#6c7f9c">fast to adopt, priced per</text>
+        <text x="678" y="180" class="tiny" fill="#6c7f9c">host or per metric</text>
+        <text x="678" y="198" class="tiny" fill="#6c7f9c">sees only what you expose</text>
+
+        <rect x="26" y="238" width="848" height="76" rx="8" class="box"/>
+        <text x="42" y="258" class="tiny m" fill="#2dd4bf">the book’s own verdicts, which are unusually opinionated</text>
+        <text x="42" y="278" class="tiny" fill="#8aa0bd">Prefer Icinga 2 to Nagios. Prometheus is the favourite time-series platform — integrated collection, trending and alerting,</text>
+        <text x="42" y="294" class="tiny" fill="#8aa0bd">but no clustering. Graphite is the ancestor everyone still integrates with. Grafana wins the bake-off on UI. For a common</text>
+        <text x="42" y="310" class="tiny" fill="#8aa0bd">stack of applications, outsourcing the monitoring stack is usually cheaper and more reliable than building one.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 128.</b> The four families, and the question each one answers. Modern sites typically combine a
+    time-series store with a charting front end, and add a checker for the things that must page a human.</figcaption>
+  </figure>
+
+  <h3>Real-time platforms: Nagios, Icinga, Sensu</h3>
+  <p>
+    Nagios and Icinga specialise in instantaneous notification. They will not tell you how much bandwidth you have gained
+    over a month, but they will find you when the web server goes offline. The two share an ancestor — modern Icinga 2 is a
+    rewrite that stays compatible with Nagios in most respects — and both ship scores of service checks plus serious SNMP
+    support. Their real strength is a modular, heavily customisable configuration: you can write a monitor in Perl, PHP,
+    Python or C, and there are built-in notification paths for email, web reports and SMS. Both work well up to about a
+    thousand hosts. Starting from scratch, the book recommends <b>Icinga 2</b>: cleaner code, a faster UI, more community
+    momentum, and automatic service dependencies, which matter in complex environments.
+  </p>
+  <p>
+    <b>Sensu</b> is a full-stack framework with an open-source core and paid add-ons, marketed as a Nagios replacement —
+    which is why plug-in compatibility is its main attraction. It can run existing Nagios, Icinga or Zabbix checks, has a
+    modern UI, integrates with Logstash and chat, and installs easily.
+  </p>
+  <h3>Time-series platforms: Graphite, Prometheus, InfluxDB, Munin</h3>
+  <p>
+    <b>Graphite</b> led the move from per-minute to sub-second monitoring and its aggregation model influenced a
+    generation of front ends. Its graphing is now largely eclipsed by Grafana; its durable contribution is the storage
+    side, <b>Carbon</b> and <b>Whisper</b>, which can be clustered with relays into an installation absorbing hundreds of
+    thousands of metrics. <b>Prometheus</b> is the book's favourite: collection, trending and alerting in one system, liked
+    by both administrators and developers, and a natural fit for a DevOps shop — but it does not cluster, so
+    high-availability sites need to think about that. <b>InfluxDB</b> is a developer-friendly time-series engine with
+    richer data management than the others and a correspondingly more complex setup; it needs Grafana alongside for
+    alerts, and has a history of bugs, though the current version is stable. <b>Munin</b> is the Scandinavian favourite
+    whose clever trick is that plug-ins declare how their data should be drawn; still usable, but new deployments should
+    look at Prometheus first.
+  </p>
+  <h3>Charting: Graphite's UI versus Grafana</h3>
+  <p>
+    Grafana began as an attempt to improve Graphite's graphing and became database-agnostic — at last count more than
+    thirty back ends — so it now sits in front of all of the above. Both produce dashboards that can mix low-level system
+    metrics with business indicators; bake-offs usually give Grafana the nod for UI and prettiness.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Commercial platform</th><th>Where</th><th>What it is known for</th></tr></thead>
+      <tbody>
+        <tr><td>Datadog</td><td>datadoghq.com</td><td>cloud application monitoring, very long list of integrations</td></tr>
+        <tr><td>Librato</td><td>librato.com</td><td>works with existing open-source plug-ins</td></tr>
+        <tr><td>Monitus</td><td>monitus.net</td><td>e-commerce platform monitoring</td></tr>
+        <tr><td>Pingdom</td><td>pingdom.com</td><td>SaaS checks; no install, good for web apps</td></tr>
+        <tr><td>SignalFx</td><td>signalfx.com</td><td>SaaS with a long list of cloud integrations</td></tr>
+        <tr><td>SolarWinds</td><td>solarwinds.com</td><td>network monitoring stalwart</td></tr>
+        <tr><td>Sysdig Cloud</td><td>sysdig.com</td><td>Docker monitoring and alerting; correlates events across services</td></tr>
+        <tr><td>Zenoss</td><td>zenoss.com</td><td>an extremely complex alternative to Icinga</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Most businesses should not build their own monitoring stack. Outsourcing is cheaper and more reliable for a common set
+    of applications, so Datadog, Librato, SignalFx or Sysdig Cloud are reasonable defaults. Price is the first thing people
+    compare and the least interesting: also ask how it integrates with configuration management, whether checks are pushed
+    or pulled, whether it fits your existing notification platform, and whether your network even permits the outbound
+    connectivity a cloud service needs.
+  </p>
+  <p>
+    <b>Hosted</b> monitoring — StatusCake is the example — trades depth for independence. An outside provider cannot see
+    inside your network, but it is excellent at validating public-facing services, and it keeps working when your own
+    internet connection does not. That last point matters more than it sounds: if notifications travel over the same
+    upstream that just failed, nobody hears about it. Monitor the path your alerts take.
+  </p>
+</section>
+
+<section id="datacollection">
+  <h2><span class="num">28.4</span>Data collection</h2>
+  <p class="section-lead">Choosing a platform is half the job. The other half is getting the numbers into it, which usually
+  means a little glue and one very good idea from Etsy.</p>
+  <p>
+    How you instrument depends on both the system and the platform's philosophy. Icinga arrives with plug-ins that harvest
+    the usual metrics; Graphite and InfluxDB make almost no provision for input at all and need a front end to feed them.
+    In between sits the general-purpose submission protocol.
+  </p>
+  <h3>StatsD: generic data submission protocol</h3>
+  <p>
+    StatsD was written at Etsy to track anything and everything in their environment: a UDP-based front-end proxy that
+    absorbs whatever you throw at it and hands it to a monitoring platform for storage, calculation and display. Its
+    superpower is aggregating arbitrary statistics. The original daemon was Node.js, but today “StatsD” means the
+    <i>protocol</i> more than any one implementation — there are clients in most languages, and even Etsy's version was
+    inspired by an earlier project at Flickr. Install Node.js first, then clone the Etsy release from GitHub; most
+    distributions package some other implementation, so do not confuse the two.
+  </p>
+  <p>
+    StatsD writes to a back end, and with Graphite that means teaching Carbon how long to keep things and how to summarise
+    them. Retention lives in <span style="font-family:var(--mono)">/etc/carbon/storage-schemas.conf</span>:
+  </p>
+  <pre><code>[stats]
+pattern = ^stats.*
+retentions = 10s:12h,1min:7d,10min:1y</code></pre>
+  <p>
+    That stanza keeps twelve hours of ten-second data, then rolls expired samples into one-minute summaries for a week,
+    then into ten-minute summaries for a year. Nothing is magic about the numbers; what matters is that they match how
+    long you need to look back and how much detail that look needs. How the rollup happens is defined separately, in
+    <span style="font-family:var(--mono)">storage-aggregation.conf</span>, by regex blocks applied in order — the first
+    match wins:
+  </p>
+  <pre><code>[min]
+pattern = \.lower$
+xFilesFactor = 0.1
+aggregationMethod = min
+
+[sum]
+pattern = \.sum$
+xFilesFactor = 0
+aggregationMethod = sum
+
+[default_average]
+pattern = .*
+xFilesFactor = 0.3
+aggregationMethod = average</code></pre>
+  <p>
+    The semantics matter enormously. Network errors summed over an interval mean something; utilization averaged over an
+    interval means something; the wrong choice produces a chart that is confidently incorrect.
+    <b>xFilesFactor</b> is the minimum fraction of non-null samples required for the coarser bucket to have a value at all
+    — 0.3 means at least 30% of the finer samples must exist, and if they do not, the rollup point becomes null rather than
+    inventing a number. Set these carelessly and you get gaps or lies.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="StatsD receiving UDP on port 8125, flushing aggregates to Carbon, which stores finer resolution data briefly and downsampled data for longer, with xFilesFactor deciding whether a bucket counts">
+      <defs><marker id="arw34" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">one UDP packet in, one retention ladder out</text>
+
+        <rect x="26" y="42" width="150" height="80" rx="9" class="box"/>
+        <text x="101" y="64" class="tiny m" text-anchor="middle">your app</text>
+        <text x="101" y="84" class="tiny" text-anchor="middle" fill="#8aa0bd">statsd client lib</text>
+        <text x="101" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">fire and forget</text>
+
+        <rect x="210" y="42" width="186" height="80" rx="9" fill="#38bdf8" opacity=".07" stroke="#38bdf8"/>
+        <text x="303" y="64" class="tiny m" text-anchor="middle" fill="#38bdf8">statsd :8125/udp</text>
+        <text x="303" y="84" class="tiny" text-anchor="middle" fill="#8aa0bd">counters, gauges,</text>
+        <text x="303" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">timers, sets</text>
+
+        <rect x="430" y="42" width="196" height="80" rx="9" fill="#a78bfa" opacity=".07" stroke="#a78bfa"/>
+        <text x="528" y="64" class="tiny m" text-anchor="middle" fill="#a78bfa">flush every 10s</text>
+        <text x="528" y="84" class="tiny" text-anchor="middle" fill="#8aa0bd">aggregate, compute</text>
+        <text x="528" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">rate, mean, percentiles</text>
+
+        <rect x="660" y="42" width="214" height="80" rx="9" fill="#2dd4bf" opacity=".07" stroke="#2dd4bf"/>
+        <text x="767" y="64" class="tiny m" text-anchor="middle" fill="#2dd4bf">carbon-cache</text>
+        <text x="767" y="84" class="tiny" text-anchor="middle" fill="#8aa0bd">writes Whisper files</text>
+        <text x="767" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">one per metric path</text>
+
+        <line x1="180" y1="82" x2="204" y2="82" stroke="#8aa0bd" marker-end="url(#arw34)"/>
+        <line x1="400" y1="82" x2="424" y2="82" stroke="#8aa0bd" marker-end="url(#arw34)"/>
+        <line x1="630" y1="82" x2="654" y2="82" stroke="#8aa0bd" marker-end="url(#arw34)"/>
+
+        <text x="26" y="152" class="tiny m" fill="#f5b544">the retention ladder from storage-schemas.conf</text>
+
+        <rect x="26" y="166" width="250" height="44" rx="6" fill="#f5b544" opacity=".08" stroke="#f5b544"/>
+        <text x="151" y="184" class="tiny" text-anchor="middle" fill="#f5b544">10 seconds × 12 hours</text>
+        <text x="151" y="200" class="tiny" text-anchor="middle" fill="#8aa0bd">4,320 points — debugging detail</text>
+
+        <rect x="310" y="166" width="250" height="44" rx="6" fill="#f5b544" opacity=".06" stroke="#f5b544"/>
+        <text x="435" y="184" class="tiny" text-anchor="middle" fill="#f5b544">1 minute × 7 days</text>
+        <text x="435" y="200" class="tiny" text-anchor="middle" fill="#8aa0bd">10,080 points — this week</text>
+
+        <rect x="594" y="166" width="280" height="44" rx="6" fill="#f5b544" opacity=".04" stroke="#f5b544"/>
+        <text x="734" y="184" class="tiny" text-anchor="middle" fill="#f5b544">10 minutes × 1 year</text>
+        <text x="734" y="200" class="tiny" text-anchor="middle" fill="#8aa0bd">52,560 points — capacity and seasons</text>
+
+        <line x1="276" y1="188" x2="304" y2="188" stroke="#8aa0bd" marker-end="url(#arw34)"/>
+        <line x1="560" y1="188" x2="588" y2="188" stroke="#8aa0bd" marker-end="url(#arw34)"/>
+
+        <rect x="26" y="230" width="848" height="76" rx="8" class="box"/>
+        <text x="42" y="250" class="tiny m" fill="#f87171">xFilesFactor decides whether a bucket exists at all</text>
+        <text x="42" y="270" class="tiny" fill="#8aa0bd">0.3 means: if fewer than 30% of the six 10-second samples in a minute arrived, that minute is null — not zero, not an average of</text>
+        <text x="42" y="286" class="tiny" fill="#8aa0bd">whatever happened to show up. Null is honest. And the aggregation method has to match the meaning: sum the errors, average the</text>
+        <text x="42" y="302" class="tiny" fill="#8aa0bd">utilization, keep the max for a latency upper bound. The first matching block in the file wins, so ordering is part of the logic.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 129.</b> StatsD's flush is where raw events become numbers with meanings, and Carbon's retention is
+    where detail is traded for history. Both files are configuration, and both are worth reading twice.</figcaption>
+  </figure>
+  <div class="demo" id="statsddemo">
+    <div class="head"><h4>Live demo · send metrics, then flush</h4><span class="hint">what StatsD actually reports after its 10-second window</span></div>
+    <div class="body">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <select id="sttype" aria-label="metric type">
+          <option value="c" selected>counter — c</option>
+          <option value="g">gauge — g</option>
+          <option value="ms">timer — ms</option>
+          <option value="s">set — s</option>
+        </select>
+        <input id="stval" value="1" aria-label="value" style="width:90px">
+        <button class="btn ghost sm" id="stsend">send</button>
+        <button class="btn ghost sm" id="stflush">flush</button>
+        <button class="btn ghost sm" id="streset">reset</button>
+      </div>
+      <div class="demoout" id="stout" style="margin-bottom:10px"></div>
+      <div id="sttable" class="tablewrap"></div>
+    </div>
+  </div>
+  <h3>Harvesting from command output</h3>
+  <p>
+    If you can find something out from the command line, you can monitor it — the only requirement is a little scripting
+    glue to extract the value and reformat it. <span style="font-family:var(--mono)">uptime</span> is the canonical example:
+    a human reads the load average at a glance, but a script needs it isolated.
+  </p>
+  <pre><code>$ uptime
+ 07:11:50 up 22 days, 10:13, 2 users, load average: 1.20, 1.41, 1.88
+
+$ uptime | perl -anF'[\s,]+' -e 'print $F[10]'
+1.20</code></pre>
+  <p>
+    Perl splits on runs of spaces and commas and prints the tenth field — the one-minute load average. Perl has been
+    eclipsed almost everywhere else, but for one-line text wrangling it is still the best tool in the drawer. Expanding it
+    into a reporter is a few more lines, and the library is more robust than piping to netcat: it states its intent, and
+    it will not silently break when a field moves.
+  </p>
+  <pre><code>#!/usr/bin/env perl
+use Net::Statsd;
+use Sys::Hostname;
+$Net::Statsd::HOST = 'statsd.admin.com';
+$loadavg = (split /[\s,]+/, `uptime`)[10];
+Net::Statsd::gauge(hostname . '.loadAverage' => $loadavg);</code></pre>
+  <p>
+    Before parsing anything, check the man page for a machine-readable mode. Many commands offer JSON or CSV output, a way
+    to request only the fields you want, or a flag that suppresses the header lines — all of which beat a fragile regex over
+    formatted text. The general pattern, though, is unchanged: run a command, take the number, hand it to the platform.
+  </p>
+</section>
+
+<section id="netmon">
+  <h2><span class="num">28.5</span>Network monitoring</h2>
+  <p class="section-lead">The ping is the smallest possible check, and it is worth understanding exactly how little it proves.</p>
+  <p>
+    Network status monitoring is usually a site's first excursion into dashboards, so it is the first domain the chapter
+    examines in depth. The basic unit is the ICMP echo request. Send one to a host and its IP stack returns a reply; if you
+    get it, every gateway and device between you and the target is passing traffic, the target is powered on, and its
+    kernel is running. What you have <i>not</i> learned is anything about the software above the IP stack — a host can
+    answer pings cheerfully while its web server is dead.
+  </p>
+  <p>
+    Pings are cheap, so every ten seconds is reasonable, but the strategy matters more than the frequency. Cover every
+    important gateway and network, and remember the recursion in the design: <b>if a ping cannot cross a gateway, neither
+    can the monitoring data that would report it</b>. At least one set of probes must originate on the central monitoring
+    host. And because routers are not obliged to answer pings, and even healthy networks drop the occasional packet, you
+    should not page anyone on the first lost reply. Collect pings as binary events — got through, did not — and roll them
+    into percentage loss over a longer window. Throughput between two points is a job for iPerf.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Four kinds of check stacked by what they prove: ping proves the path and kernel, a TCP connect proves the listener, an HTTP request proves the application, a business metric proves the outcome">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">each check proves more than the one below it — and costs more</text>
+
+        <rect x="26" y="36" width="560" height="52" rx="7" fill="#38bdf8" opacity=".06" stroke="#38bdf8"/>
+        <text x="42" y="56" class="tiny m" fill="#38bdf8">ping · ICMP echo</text>
+        <text x="42" y="76" class="tiny" fill="#8aa0bd">proves: the path works, the host is powered, the kernel is up. misses: everything above IP</text>
+
+        <rect x="26" y="96" width="560" height="52" rx="7" fill="#a78bfa" opacity=".06" stroke="#a78bfa"/>
+        <text x="42" y="116" class="tiny m" fill="#a78bfa">TCP connect · port 443</text>
+        <text x="42" y="136" class="tiny" fill="#8aa0bd">proves: something is listening and accepting. misses: whether it can answer a request</text>
+
+        <rect x="26" y="156" width="560" height="52" rx="7" fill="#f5b544" opacity=".06" stroke="#f5b544"/>
+        <text x="42" y="176" class="tiny m" fill="#f5b544">HTTP request · /healthz</text>
+        <text x="42" y="196" class="tiny" fill="#8aa0bd">proves: the app answered, with the status and body you expected. misses: whether it did the job</text>
+
+        <rect x="26" y="216" width="560" height="52" rx="7" fill="#4ade80" opacity=".06" stroke="#4ade80"/>
+        <text x="42" y="236" class="tiny m" fill="#4ade80">business metric · orders/hour</text>
+        <text x="42" y="256" class="tiny" fill="#8aa0bd">proves: the outcome users care about is happening. misses: nothing that matters</text>
+
+        <rect x="608" y="36" width="266" height="232" rx="9" class="box"/>
+        <text x="624" y="56" class="tiny m" fill="#f87171">the classic blind spot</text>
+        <text x="624" y="78" class="tiny" fill="#8aa0bd">A ping monitor for</text>
+        <text x="624" y="94" class="tiny" fill="#8aa0bd">www.example.com is</text>
+        <text x="624" y="110" class="tiny" fill="#8aa0bd">green while the site</text>
+        <text x="624" y="126" class="tiny" fill="#8aa0bd">returns 500s: the box</text>
+        <text x="624" y="142" class="tiny" fill="#8aa0bd">is fine, the service</text>
+        <text x="624" y="158" class="tiny" fill="#8aa0bd">is not.</text>
+        <text x="624" y="184" class="tiny" fill="#8aa0bd">Check what the user</text>
+        <text x="624" y="200" class="tiny" fill="#8aa0bd">actually depends on.</text>
+        <text x="624" y="216" class="tiny" fill="#8aa0bd">For a website that is</text>
+        <text x="624" y="232" class="tiny" fill="#8aa0bd">a page, not a packet.</text>
+        <text x="624" y="252" class="tiny" fill="#6c7f9c">and check it from outside, too</text>
+
+        <text x="26" y="292" class="tiny m" fill="#2dd4bf">the loss rule</text>
+        <text x="26" y="312" class="tiny" fill="#8aa0bd">One dropped ping is not an outage. Store binary results, roll them into a percentage over minutes, and alert on the trend.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 130.</b> Four checks, four levels of assurance. The chapter's point about pings generalises: every
+    check proves something narrow, so choose the one that matches what you actually promised your users.</figcaption>
+  </figure>
+  <p>
+    Network devices also speak SNMP, which the chapter treats later and largely as a legacy protocol — useful for switches
+    and routers that support nothing better, not for servers.
+  </p>
+</section>
+
+<section id="sysmon">
+  <h2><span class="num">28.6</span>Systems monitoring</h2>
+  <p class="section-lead">The numbers live in the kernel, and the kernel is not a monitoring product. Getting them out is
+  half archaeology, half scripting.</p>
+  <p>
+    Because the kernel owns CPU, memory, I/O and devices, that is where system state lives. Kernels expose it through
+    formal channels, but error checking and instrumentation are often an afterthought, so finding the exact parameter you
+    want can be difficult or impossible. Often the same value is available several ways: load average from
+    <span style="font-family:var(--mono)">/proc/loadavg</span> or <span style="font-family:var(--mono)">sysctl -n vm.loadavg</span>
+    on FreeBSD, and again in the output of <span style="font-family:var(--mono)">uptime</span>,
+    <span style="font-family:var(--mono)">w</span>, <span style="font-family:var(--mono)">sar</span> and
+    <span style="font-family:var(--mono)">top</span>. Prefer the direct route: reading the kernel's own file or sysctl is
+    cheaper and does not break when a human-readable format changes. Plug-ins from Nagios and Icinga are the pragmatic
+    middle ground — they are scripts that run commands and parse output, but they are tested, debugged and portable.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Command</th><th>What it yields</th><th>Typical monitoring use</th></tr></thead>
+      <tbody>
+        <tr><td>df</td><td>free and used disk space and inodes</td><td>the classic “disk will fill on Friday” alert</td></tr>
+        <tr><td>du</td><td>directory sizes</td><td>finding which tree is eating the disk</td></tr>
+        <tr><td>free</td><td>free, used and swap memory</td><td>memory pressure, cache behaviour</td></tr>
+        <tr><td>iostat</td><td>disk performance and throughput</td><td>saturation, queue depth, await</td></tr>
+        <tr><td>lsof</td><td>open files and network ports</td><td>who is holding that deleted file or port 8080</td></tr>
+        <tr><td>mpstat</td><td>per-processor utilization</td><td>one hot core versus all of them</td></tr>
+        <tr><td>vmstat</td><td>process, CPU and memory statistics</td><td>the one-screen health check</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The Swiss Army knife is <span style="font-family:var(--mono)">sar</span> — system activity report — which began in
+    System V in the 1980s and exists almost everywhere, which is exactly why it is worth knowing: it makes both scripts and
+    administrators portable. The example asks for network device statistics every two seconds, thirty times, where
+    <span style="font-family:var(--mono)">DEV</span> is a literal keyword and not a device name:
+  </p>
+  <pre><code>$ sar -n DEV 2 30
+17:50:43     IFACE   rxpck/s   txpck/s    rxbyt/s    txbyt/s   rxcmp/s   txcmp/s  rxmcst/s
+17:50:45        lo      3.61      3.61     263.40     263.40      0.00      0.00      0.00
+17:50:45      eth0     18.56     11.86    1364.43    1494.33      0.00      0.00      0.52
+17:50:45      eth1      0.00      0.00       0.00       0.00      0.00      0.00      0.00</code></pre>
+  <p>
+    Two interfaces and a loopback, with <span style="font-family:var(--mono)">eth1</span> plainly idle. This is also where
+    the chapter's best aside lives: old-school administrators are identifiable by their fluency in
+    <span style="font-family:var(--mono)">sar</span>.
+  </p>
+  <h3>collectd: the general-purpose harvester</h3>
+  <p>
+    Scripts are flexible and become unmaintainable across a fleet. <b>collectd</b> is the daemon answer: it runs locally,
+    collects at an interval, stores or forwards the values, and ships with more than a hundred plug-ins. It also supports a
+    client/server mode in which one instance aggregates from many. Once it is running, Icinga or Nagios can query it for
+    instantaneous state, or it can push to Graphite or InfluxDB for time-series analysis.
+  </p>
+  <pre><code>## /etc/collectd/collectd.conf
+Hostname "client1.admin.com"
+FQDNLookup false
+Interval 30
+
+LoadPlugin syslog
+&lt;Plugin syslog&gt;
+  LogLevel info
+&lt;/Plugin&gt;
+
+LoadPlugin cpu
+LoadPlugin df
+LoadPlugin disk
+LoadPlugin interface
+LoadPlugin load
+LoadPlugin memory
+LoadPlugin processes
+LoadPlugin rrdtool
+&lt;Plugin rrdtool&gt;
+  DataDir "/var/lib/collectd/rrd"
+&lt;/Plugin&gt;</code></pre>
+  <h3>sysdig and dtrace: execution tracers</h3>
+  <p>
+    <b>sysdig</b> on Linux and <b>dtrace</b> on BSD instrument kernel and user-space activity simultaneously, with
+    components loaded into the kernel itself. They expose deep kernel parameters, per-process system calls and performance
+    statistics, and are fairly described as Wireshark for the kernel and its processes. Both are complex, and both repay
+    the weekend spent learning them. sysdig is container-aware, which makes it unusually useful in Docker and LXC
+    environments, it integrates with Nagios and Icinga, and its authors sell a hosted service with alerting.
+  </p>
+</section>
+
+<section id="appmon">
+  <h2><span class="num">28.7</span>Application monitoring</h2>
+  <p class="section-lead">The top of the ziggurat: not “is the host up?” but “is the software doing the job, and how well?”</p>
+  <p>
+    Application monitoring is vaguely defined on purpose. The general idea is to validate the status and performance of
+    particular pieces of software rather than systems or networks as a whole, and in many cases to reach inside the
+    application and profile its internals. The difficulty is not technical but political: to know what is worth measuring
+    you need business units and developers in the conversation, because they know what the application is for.
+  </p>
+  <p>
+    On a LAMP stack the starting list is unsurprising: page load times, critical PHP errors, the MySQL database, and
+    specific pathologies such as a flood of connection attempts. This is also the layer where monitoring becomes
+    <i>interesting</i> to people outside operations. Put the number of widgets sold in the last hour, or the average time
+    an item spends in a shopping cart, on a Grafana dashboard and the application developers and process owners will ask
+    for more — and offer to help build it. That is how the monitoring team ends up owning the metrics conversation rather
+    than nagging people about thresholds.
+  </p>
+  <p>
+    Application data also explains business events. A sudden drop in sales may be an advertisement network that went dark,
+    a payment provider timing out, or a deploy that broke checkout — and only application-level metrics distinguish those.
+  </p>
+  <h3>Log monitoring</h3>
+  <p>
+    At its most basic, log monitoring is grepping for something interesting, extracting it, and turning it into something
+    you can chart and alert on. Because log messages are free-form text, the pipeline ranges from trivial to genuinely
+    hard. The right long-term answer is a log aggregation system (chapter 10) — centralised, searchable, and usually with
+    threshold and reporting features. If you are not ready for that, two smaller tools cover most of the ground:
+    <b>logwatch</b>, a flexible batch summariser that produces a daily digest of what happened (not real-time, and not
+    meant to be), and <b>OSSEC</b>, which is sold as a security tool but is architecturally general enough to monitor
+    whatever you point it at.
+  </p>
+  <h3>Supervisor + Munin: the small-domain option</h3>
+  <p>
+    Icinga or Prometheus is overkill if you care about one application process. <b>Supervisor</b> and its daemon
+    <span style="font-family:var(--mono)">supervisord</span> watch processes, restart them, and emit events when one exits
+    or throws — the same idea as Upstart, or the process-management part of systemd. <b>Munin</b>, written in Perl, has a
+    node agent on each monitored system: install <span style="font-family:var(--mono)">munin-node</span>, point
+    <span style="font-family:var(--mono)">munin-node.conf</span> at the master, done. It draws RRDtool graphs by default,
+    which is a lot of visual feedback for very little configuration, and it ships with more than 300 plug-ins plus nearly
+    200 contributed ones. If none fits, a plug-in is just a script the node runs.
+  </p>
+  <h3>Commercial APM</h3>
+  <p>
+    Searching for “application monitoring tool” returns pages of vendors, and the serious due diligence is to read the
+    recent discussion around <b>APM</b> (application performance monitoring). It is a DevOps-adjacent field for a reason:
+    APM supplies the quantitative evidence a team needs to decide where to spend effort on performance and stability. The
+    chapter singles out <b>New Relic</b>, which profiles behaviour inside the application layer, and <b>AppDynamics</b>,
+    which aims at full-stack monitoring. Whichever you choose, keep the developers involved — they know which metrics
+    matter, and shared ownership prevents two teams building the same dashboard twice.
+  </p>
+</section>
+
+<section id="secmon">
+  <h2><span class="num">28.8</span>Security monitoring</h2>
+  <p class="section-lead">Two functions belong in your continuous monitoring: file integrity and intrusion detection. Neither
+  is a substitute for the security programme in chapter 27.</p>
+  <p>
+    Security operations — SecOps — is a universe of its own, with dozens of open-source and commercial tools and third
+    parties called managed security service providers. Despite all of it, breaches remain common and are often found
+    months or years later. The most important thing to know is that <b>no automated tool or service is sufficient</b>: you
+    need a programme covering user behaviour, data storage, incident response, and the rest of chapter 27. The book's
+    aside about outsourcing is worth quoting in spirit: paying somebody to watch your wallet in a train station with ten
+    thousand other wallets is a business decision, not a security control.
+  </p>
+  <h3>System integrity verification</h3>
+  <p>
+    File integrity monitoring compares the current state of the system against a known-good baseline, usually by hashing
+    system files — kernel, executables, configuration — with a cryptographically sound algorithm such as SHA-512. If a
+    file's digest differs from the baseline, somebody is told. The complication is that planned maintenance also changes
+    files, so a FIM system without a change process produces either noise or silence, and both are wrong.
+  </p>
+  <p>
+    The common deployments are <b>Tripwire</b> and <b>OSSEC</b>; AIDE also does FIM on Linux, though the FreeBSD version
+    lacks that component. Simpler is often better, and the chapter's bare-bones example is <b>mtree</b>, native to FreeBSD
+    and ported to Linux. It writes a specification of a directory tree, then later compares the tree against it:
+  </p>
+  <pre><code>#!/bin/bash
+if [ $# -eq 0 ]; then
+    echo "mtree-check.sh [-bv]"
+    echo "-b = create baseline"
+    echo "-v = verify against baseline"
+    exit
+fi
+## seed
+KEY=93948764681464
+## baseline directory
+DIR=/usr/local/lib/mtree-check
+
+if [ $1 = "-b" ]; then
+    rm -rf $DIR/mtree_*
+    cd $DIR
+    mtree -c -K sha512 -s $KEY -p /sbin &gt; mtree_sbin
+fi
+
+if [ $1 = "-v" ]; then
+    cd $DIR
+    mtree -s $KEY -p /sbin &lt; mtree_sbin | \
+        mail -s "`hostname` mtree integrity check" dan@admin.com
+fi</code></pre>
+  <p>
+    Run with <span style="font-family:var(--mono)">-b</span> it creates and stores the baseline for
+    <span style="font-family:var(--mono)">/sbin</span>; run with <span style="font-family:var(--mono)">-v</span> it
+    validates the current contents against that baseline and mails anything that differs. The seed key makes the
+    specification harder to forge. Setting up such a system and <i>operating</i> it for a year are different propositions:
+    you need a defined process for maintaining the baseline and responding to alerts, and — the point the chapter
+    insists on — the alerts must feed your monitoring and ticketing systems, or they will be sidelined.
+  </p>
+  <h3>Intrusion detection</h3>
+  <p>
+    Two forms exist. <b>NIDS</b> examines traffic crossing the network for unexpected or suspicious patterns; Snort is the
+    canonical implementation (chapter 27). <b>HIDS</b> runs on each host and watches network connections, file modification
+    times and checksums, daemon and application logs, use of elevated privileges, and the fingerprints of root kits. A HIDS
+    is not a complete answer, but it is a valuable component of one.
+  </p>
+  <p>
+    The two open-source HIDS platforms are <b>OSSEC</b> and <b>AIDE</b>, and the book is unhesitating: OSSEC is the better
+    choice, because AIDE is a FIM tool while OSSEC covers a broader array of functions and can run in client/server mode
+    with agents for Windows and network devices as well as UNIX. As with FIM, the value is in the attention paid. The
+    recommended pattern is to <b>auto-open a ticket</b> for every HIDS alert, then add a monitoring check that fires when
+    unresolved HIDS tickets exist — which converts a stream of alerts nobody reads into one alert that somebody must
+    close.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="The integrity monitoring loop: baseline, scheduled comparison, diff, ticket opened automatically, and a monitoring check that alerts while the ticket remains unresolved">
+      <defs><marker id="arw35" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2dd4bf"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">turn a stream of alerts into one alert somebody has to close</text>
+
+        <rect x="26" y="42" width="150" height="72" rx="8" fill="#38bdf8" opacity=".07" stroke="#38bdf8"/>
+        <text x="101" y="64" class="tiny m" text-anchor="middle" fill="#38bdf8">baseline</text>
+        <text x="101" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">hashes of /bin, /sbin,</text>
+        <text x="101" y="98" class="tiny" text-anchor="middle" fill="#8aa0bd">/etc, config files</text>
+
+        <rect x="216" y="42" width="150" height="72" rx="8" fill="#38bdf8" opacity=".07" stroke="#38bdf8"/>
+        <text x="291" y="64" class="tiny m" text-anchor="middle" fill="#38bdf8">compare</text>
+        <text x="291" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">nightly or hourly</text>
+        <text x="291" y="98" class="tiny" text-anchor="middle" fill="#8aa0bd">mtree -v, AIDE, OSSEC</text>
+
+        <rect x="406" y="42" width="150" height="72" rx="8" fill="#f5b544" opacity=".07" stroke="#f5b544"/>
+        <text x="481" y="64" class="tiny m" text-anchor="middle" fill="#f5b544">diff found</text>
+        <text x="481" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">a binary changed, or</text>
+        <text x="481" y="98" class="tiny" text-anchor="middle" fill="#8aa0bd">a new setuid file appeared</text>
+
+        <rect x="596" y="42" width="150" height="72" rx="8" fill="#f87171" opacity=".07" stroke="#f87171"/>
+        <text x="671" y="64" class="tiny m" text-anchor="middle" fill="#f87171">ticket</text>
+        <text x="671" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">opened automatically,</text>
+        <text x="671" y="98" class="tiny" text-anchor="middle" fill="#8aa0bd">assigned to a human</text>
+
+        <rect x="786" y="42" width="88" height="72" rx="8" class="box"/>
+        <text x="830" y="64" class="tiny m" text-anchor="middle">resolved?</text>
+        <text x="830" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">planned</text>
+        <text x="830" y="98" class="tiny" text-anchor="middle" fill="#8aa0bd">or not</text>
+
+        <line x1="180" y1="78" x2="210" y2="78" stroke="#2dd4bf" marker-end="url(#arw35)"/>
+        <line x1="370" y1="78" x2="400" y2="78" stroke="#2dd4bf" marker-end="url(#arw35)"/>
+        <line x1="560" y1="78" x2="590" y2="78" stroke="#2dd4bf" marker-end="url(#arw35)"/>
+        <line x1="750" y1="78" x2="780" y2="78" stroke="#2dd4bf" marker-end="url(#arw35)"/>
+
+        <path d="M830 118 L830 152 L520 152 L520 172" fill="none" stroke="#f87171" stroke-width="1.6" marker-end="url(#arw35)"/>
+        <text x="540" y="146" class="tiny" fill="#f87171">still open after an hour → page someone</text>
+
+        <rect x="330" y="176" width="380" height="62" rx="8" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="520" y="198" class="tiny m" text-anchor="middle" fill="#f87171">the check that makes it work</text>
+        <text x="520" y="218" class="tiny" text-anchor="middle" fill="#8aa0bd">“unresolved HIDS tickets &gt; 0” is now itself a monitored metric</text>
+
+        <text x="26" y="266" class="tiny m" fill="#2dd4bf">and the part people skip</text>
+        <text x="26" y="286" class="tiny" fill="#8aa0bd">A baseline goes stale. Patches, config changes and deploys all alter files, so updates must refresh the baseline as a</text>
+        <text x="26" y="302" class="tiny" fill="#8aa0bd">deliberate step — otherwise every real alert is lost in a crowd of expected ones, and the crowd is what gets ignored.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 131.</b> The integrity loop the chapter recommends: automatic tickets, plus one monitored condition
+    for tickets that stay open. It is a monitoring pattern more than a security one, and it generalises far beyond FIM.</figcaption>
+  </figure>
+</section>
+
+<section id="snmp">
+  <h2><span class="num">28.9</span>SNMP: the Simple Network Management Protocol</h2>
+  <p class="section-lead">The name is a lie, the vocabulary is worse, and you should use it only where nothing else exists —
+  which, for switches and routers, is often the case.</p>
+  <p>
+    Years ago the networking industry decided a standard protocol for collecting management data would be helpful, and
+    produced SNMP. Despite the name it is quite complex: it defines a hierarchical namespace of management data, methods to
+    read and write that data on each device, and a way for managed devices (“agents”) to send unsolicited notifications
+    (“traps”) to management stations. Its terminology is some of the most wretched technobabble in networking, and the
+    standard names actively lead you away from understanding. The protocol underneath is simple; the complexity lives in
+    the conventions for building the namespace and in the vocabulary wrapped around it like a protective shell. Provided
+    you do not think too hard about the mechanics, it is easy to use.
+  </p>
+  <p>
+    SNMP was designed to be implemented by dedicated hardware such as routers, where it remains plausible. It was later
+    extended to servers and desktops, where its fitness has always been questionable — collectd does that job better. So
+    treat SNMP as a low-level collection protocol for special-purpose devices, and get the data out of it as fast as
+    possible into a general-purpose platform. The chapter's line: an interesting neighbourhood to visit, but you would not
+    want to live there.
+  </p>
+  <h3>Organization: MIBs and OIDs</h3>
+  <p>
+    Data is arranged in a standard hierarchy described by <b>Management Information Bases</b> — structured text files
+    listing the accessible variables. Each variable is named by an <b>object identifier</b>, or OID, and every
+    SNMP-capable device supports the MIB-II structure from RFC 1213, with vendor extensions on top. OID nodes are numbered
+    in a tree and also carry text names; components are separated by dots. The uptime of a device is
+    <span style="font-family:var(--mono)">1.3.6.1.2.1.1.3</span>, which is also
+    <span style="font-family:var(--mono)">iso.org.dod.internet.mgmt.mib-2.system.sysUpTime</span> — readable once you know
+    the abbreviations, and meaningless before.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 340" role="img" aria-label="SNMP MIB tree from iso through org, dod, internet, mgmt, mib-2 to system and sysUpTime, alongside a manager and agent exchanging get and trap messages">
+      <defs><marker id="arw36" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">one branch of the tree, and the four verbs you need</text>
+
+        <text x="40" y="48" class="tiny" fill="#8aa0bd">iso (1)</text>
+        <text x="80" y="72" class="tiny" fill="#8aa0bd">org (3)</text>
+        <text x="120" y="96" class="tiny" fill="#8aa0bd">dod (6)</text>
+        <text x="160" y="120" class="tiny" fill="#8aa0bd">internet (1)</text>
+        <text x="200" y="144" class="tiny" fill="#8aa0bd">mgmt (2)</text>
+        <text x="240" y="168" class="tiny" fill="#8aa0bd">mib-2 (1)</text>
+
+        <text x="290" y="196" class="tiny m" fill="#38bdf8">system (1)</text>
+        <text x="330" y="222" class="tiny" fill="#8aa0bd">sysDescr (1.1)</text>
+        <text x="330" y="242" class="tiny m" fill="#f5b544">sysUpTime (1.3)</text>
+        <text x="330" y="262" class="tiny" fill="#8aa0bd">sysName (1.5)</text>
+
+        <text x="290" y="292" class="tiny m" fill="#38bdf8">interfaces (2)</text>
+        <text x="440" y="292" class="tiny" fill="#8aa0bd">ifNumber (2.1) · ifTable (2.2)</text>
+
+        <text x="600" y="120" class="tiny m" fill="#a78bfa">private (4) → enterprises (1)</text>
+        <text x="600" y="140" class="tiny" fill="#8aa0bd">vendor-specific extensions live here;</text>
+        <text x="600" y="156" class="tiny" fill="#8aa0bd">Net-SNMP’s own branch is 1.3.6.1.4.1.2021</text>
+        <text x="600" y="176" class="tiny" fill="#8aa0bd">where the 5-minute load average is …2021.10.1.3.2</text>
+
+        <rect x="596" y="196" width="134" height="86" rx="8" fill="#a78bfa" opacity=".07" stroke="#a78bfa"/>
+        <text x="663" y="216" class="tiny m" text-anchor="middle" fill="#a78bfa">manager</text>
+        <text x="663" y="236" class="tiny" text-anchor="middle" fill="#8aa0bd">polls, receives traps,</text>
+        <text x="663" y="252" class="tiny" text-anchor="middle" fill="#8aa0bd">stores the results</text>
+        <text x="663" y="272" class="tiny" text-anchor="middle" fill="#6c7f9c">your monitoring platform</text>
+
+        <rect x="756" y="196" width="118" height="86" rx="8" fill="#38bdf8" opacity=".07" stroke="#38bdf8"/>
+        <text x="815" y="216" class="tiny m" text-anchor="middle" fill="#38bdf8">agent</text>
+        <text x="815" y="236" class="tiny" text-anchor="middle" fill="#8aa0bd">snmpd on the device</text>
+        <text x="815" y="252" class="tiny" text-anchor="middle" fill="#8aa0bd">maps OIDs to state</text>
+        <text x="815" y="272" text-anchor="middle" class="tiny" fill="#6c7f9c">answers on UDP 161</text>
+
+        <line x1="732" y1="222" x2="752" y2="222" stroke="#8aa0bd" marker-end="url(#arw36)"/>
+        <line x1="752" y1="258" x2="732" y2="258" stroke="#8aa0bd" marker-end="url(#arw36)"/>
+        <text x="742" y="212" class="tiny" text-anchor="middle" fill="#8aa0bd">get</text>
+        <text x="742" y="274" class="tiny" text-anchor="middle" fill="#f87171">trap</text>
+
+        <rect x="26" y="306" width="848" height="26" rx="6" class="box"/>
+        <text x="42" y="324" class="tiny" fill="#8aa0bd">get · get-next (walks a table) · set (writes) · trap (agent pushes an event, to UDP 162). That is the whole protocol.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 132.</b> The dotted path <i>is</i> the whole idea: a global namespace where every device agrees on
+    what <b>1.3.6.1.2.1.1.3</b> means. A MIB is only a schema — something on the device still has to map it to real state.
+    </figcaption>
+  </figure>
+  <h3>Protocol operations and credentials</h3>
+  <p>
+    There are four: <b>get</b>, <b>get-next</b>, <b>set</b> and <b>trap</b>. Get and set read and write the value at an
+    OID; get-next steps through a hierarchy and is how tables are read; a trap is an unsolicited, asynchronous message
+    from agent to manager reporting an interesting event — link up, link down, authentication failure, routing trouble.
+    Because set exists, SNMP needs security, and the original answer was the <b>community string</b>: a password with a
+    name designed to obscure what it is. There is usually one for read-only and one for read-write, and the default is
+    often <span style="font-family:var(--mono)">public</span> — never leave it. The right answer is <b>SNMPv3</b>, which
+    adds authentication, authorisation and per-user access control.
+  </p>
+  <h3>Net-SNMP</h3>
+  <p>
+    On Linux and FreeBSD the implementation is <b>Net-SNMP</b>: an agent (<span style="font-family:var(--mono)">snmpd</span>),
+    command-line tools, a trap receiver, and a library for building SNMP-aware applications. These days the tools and
+    libraries are the interesting part, and distributions often split the agent into its own package so you can install
+    just the clients.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>snmpget</td><td>read one value from an agent</td></tr>
+        <tr><td>snmpgetnext</td><td>read the next variable in sequence</td></tr>
+        <tr><td>snmpset</td><td>write a value (rare, and dangerous)</td></tr>
+        <tr><td>snmpwalk</td><td>traverse a subtree, dumping OIDs and values</td></tr>
+        <tr><td>snmptable</td><td>read a table as a table</td></tr>
+        <tr><td>snmptranslate</td><td>search and describe OIDs in the MIB hierarchy</td></tr>
+        <tr><td>snmpdelta</td><td>watch how a counter changes over time</td></tr>
+        <tr><td>snmpdf</td><td>disk space on a remote host, over SNMP</td></tr>
+        <tr><td>snmpd</td><td>the agent itself</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Packaging differs enough to be worth memorising: Debian and Ubuntu use <span style="font-family:var(--mono)">snmp</span>
+    for the tools and <span style="font-family:var(--mono)">snmpd</span> for the agent, with configuration under
+    <span style="font-family:var(--mono)">/etc/snmp</span> and <span style="font-family:var(--mono)">systemctl start snmpd</span>;
+    Red Hat and CentOS use <span style="font-family:var(--mono)">net-snmp</span> and
+    <span style="font-family:var(--mono)">net-snmp-tools</span>; FreeBSD has one package,
+    <span style="font-family:var(--mono)">pkg install net-snmp</span>, with configuration in
+    <span style="font-family:var(--mono)">/usr/local/etc/snmp</span> that you create yourself, and
+    <span style="font-family:var(--mono)">snmpd_enable="YES"</span> in <span style="font-family:var(--mono)">/etc/rc.conf</span>
+    to start it at boot. Whichever platform, trap delivery needs UDP 162 open.
+  </p>
+  <pre><code>$ snmpwalk -c secret813community -v1 tuva
+SNMPv2-MIB::sysDescr.0 = STRING: Linux tuva.atrust.com 2.6.9-11.ELsmp #1
+SNMPv2-MIB::sysUpTime.0 = Timeticks: (1442) 0:00:14.42
+SNMPv2-MIB::sysName.0 = STRING: tuva.atrust.com
+IF-MIB::ifDescr.1 = STRING: lo
+IF-MIB::ifDescr.2 = STRING: eth0
+IF-MIB::ifDescr.3 = STRING: eth1
+IF-MIB::ifType.2 = INTEGER: ethernetCsmacd(6)
+IF-MIB::ifInOctets.2 = Counter32: 1543105654
+
+# one specific value: the 5-minute load average on localhost
+$ snmpget -v 2c -c public localhost .1.3.6.1.4.1.2021.10.1.3.2
+iso.3.6.1.4.1.2021.10.1.3.2 = STRING: "0.08"</code></pre>
+  <p>
+    A walk on a fully burdened Ubuntu host with every MIB installed produces more than twelve thousand lines, which is the
+    best argument for the chapter's advice: use the walk to discover the OID you want, then poll that one OID and stop
+    treating the tree as a database. Perl, Ruby and Python modules for SNMP exist and are usually cleaner than calling the
+    command-line tools from a script.
+  </p>
+  <div class="demo" id="snmpdemo">
+    <div class="head"><h4>Live demo · walk the MIB tree</h4><span class="hint">pick a branch and watch the dotted name build up</span></div>
+    <div class="body">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn ghost sm" id="smreset">back to the root</button>
+      </div>
+      <div id="smtree" style="display:flex;flex-direction:column;gap:2px;margin-bottom:12px"></div>
+      <div class="demoout" id="smout"></div>
+    </div>
+  </div>
+</section>
+
+<section id="monttips">
+  <h2><span class="num">28.10</span>Tips and tricks for monitoring</h2>
+  <p class="section-lead">Seven habits, all learned the hard way.</p>
+  <ul>
+    <li><b>Avoid monitoring burnout.</b> People who take notifications outside working hours need regular breaks. Rotate:
+      teams of two or more, on call for a day or a week, then hand over. The alternative is administrators who hate the
+      job and, eventually, leave.</li>
+    <li><b>Define what actually needs 24 × 7 attention</b>, and tell the monitoring team, the on-call team and the
+      customers. Monitoring something does not mean waking people at 3:30 for it; many issues can wait for business
+      hours, and saying which is which is a management decision, not a technical one.</li>
+    <li><b>Eliminate noise.</b> False positives and notifications about non-critical services are defects. Fix them while
+      they are small, or the whole system becomes the boy who cried wolf.</li>
+    <li><b>Write run books for everything.</b> Every common restart, reset or fix should be documented well enough for a
+      responder who has never seen the system to act. Without that, problems are slow, mistakes happen, and more people
+      get woken up. A wiki is fine.</li>
+    <li><b>Monitor the monitoring platform.</b> Obvious once you have missed an outage because the monitor was also down.
+      Something must watch the watcher — externally, ideally.</li>
+    <li><b>When an outage happens that you did not monitor, add it.</b> Every incident should leave the coverage larger
+      than it found it.</li>
+    <li><b>No server or service goes into production without first being added to monitoring.</b> No exceptions. This is
+      the rule the chapter opened with, and it is the one that determines whether any of the rest happens.</li>
+  </ul>
+</section>
+
+<section id="reading28">
+  <h2><span class="num">28.11</span>Recommended reading</h2>
+  <p class="section-lead">Three books, in ascending order of how much of your week they will change.</p>
+  <ul>
+    <li>Hecht, James. <i>Rethinking Monitoring for Container Operations</i> — strategy and philosophy for a world of
+      short-lived instances; thenewstack.io.</li>
+    <li>Turnbull, James. <i>The Art of Monitoring</i>. Amazon Digital Services, 2016 — the practical companion to this
+      chapter.</li>
+    <li>Dixon, Jason. <i>Monitoring with Graphite: Tracking Dynamic Host and Application Metrics at Scale</i>. O'Reilly,
+      2017 — the retention and aggregation material in 28.4, at book length.</li>
+  </ul>
+  <div class="callout">
+    <b>Where this connects.</b> Logs and their rotation were chapter 10; the security programme that FIM and HIDS support
+    is chapter 27; the container instance that appears and disappears before a nightly check ever sees it is chapter 25;
+    and the numbers this chapter collects are exactly what chapter 29 uses to explain why a server got slow. Monitoring is
+    the connective tissue between them.
+  </div>
+</section>
+
+
 <section id="lab">
   <h2><span class="num">LIVE DEMO</span>Shell lab — practice the chapter's commands</h2>
   <p class="section-lead">
@@ -28440,22 +29492,22 @@ $ scp server1.admin.com:file server2.admin.com:file</code></pre>
 </section>
 
 <section id="quiz">
-  <h2><span class="num">SELF-CHECK</span>One hundred and thirty-five questions, twenty-seven chapters</h2>
+  <h2><span class="num">SELF-CHECK</span>One hundred and forty questions, twenty-eight chapters</h2>
   <p class="section-lead">If these are easy, the chapter did its job.</p>
   <div class="demo">
-    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 135</span></div>
+    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 140</span></div>
     <div class="body" id="quizbody"></div>
   </div>
 </section>
 
 <footer>
   <p>
-    <strong>About this page.</strong> An independent study summary of Chapters 1–27 — “Where to Start”,
+    <strong>About this page.</strong> An independent study summary of Chapters 1–28 — “Where to Start”,
     “Booting and System Management Daemons”, “Access Control and Rootly Powers”, “Process Control”,
     “The Filesystem”, “Software Installation and Management”, “Scripting and the Shell”, “User Management”,
-    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery” and “Security” — from <em>UNIX and Linux System Administration
+    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security” and “Monitoring” — from <em>UNIX and Linux System Administration
     Handbook</em>, 5th edition (Nemeth, Snyder, Hein, Whaley, Mackin; Addison-Wesley Professional, 2017),
-    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1039.
+    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1069.
   </p>
   <p>
     The prose here is written for this page rather than excerpted from the book, and the diagrams are
@@ -28560,7 +29612,23 @@ $ scp server1.admin.com:file server2.admin.com:file</code></pre>
   enough · VPNs, secure tunnels, IPsec transport and tunnel mode, MTU 1,400 · “all I need is a VPN” · CISSP, GIAC, CISA ·
   ISO 27001, PCI DSS, NIST SP 800 series, Common Criteria, OWASP, CIS benchmarks · SecurityFocus, BugTraq, oss-security ·
   Schneier and Crypto-Gram · Verizon DBIR · SANS · Ubuntu, Red Hat, CentOS and FreeBSD lists · LWN, (IN)SECURE ·
-  the nine-step incident plan · CERT · the recommended books.</p>
+  the nine-step incident plan · CERT · the recommended books.<br>
+  Chapter 28: monitoring · the help-desk detection anti-pattern · monitoring as a professional obligation · telemetry
+  valued above the service itself · the harvest / evaluate / act pipeline · the five-line Perl monitor · instrumentation
+  and the discipline of exclusion · real-time metrics, events and historic trends · time-series stores and downsampling ·
+  notification channels and ChatOps · automated actions · dashboards: selective, contextual, charted · the monitoring
+  culture’s seven tenets · platform selection criteria · Nagios and Icinga 2, Sensu Core · Graphite, Carbon and Whisper ·
+  Prometheus, InfluxDB, Munin · Grafana and the charting layer · Table 28.1 commercial platforms · hosted monitoring and
+  StatusCake · the alert path as a dependency · StatsD: UDP 8125, Etsy, the protocol not the package · carbon
+  storage-schemas.conf retentions · storage-aggregation.conf, xFilesFactor, aggregation methods · netcat test datagram ·
+  harvesting command output, uptime and perl -anF · Net::Statsd · machine-readable output · network monitoring with ICMP,
+  probe strategy, packet loss as a percentage · iPerf · Table 28.2 commands · sar -n DEV · collectd and its plug-ins ·
+  sysdig, dtrace · application monitoring and business metrics · logwatch, OSSEC · Supervisor and Munin · APM, New Relic,
+  AppDynamics · SecOps and MSSPs · file integrity monitoring, SHA-512, Tripwire, AIDE · the mtree script · NIDS and HIDS ·
+  OSSEC versus AIDE · auto-opened tickets as the attention mechanism · SNMP: MIB-II, RFC 1213, OIDs, the sysUpTime path ·
+  get, get-next, set, trap · community strings and SNMPv3 · Net-SNMP packages on Debian, RHEL and FreeBSD · Table 28.4
+  tools · snmpwalk and snmpget examples · 12,000-line walks · the seven tips: rotation, 24×7 definition, noise, run books,
+  watching the watcher, coverage after every incident, nothing live unmonitored · the recommended reading.</p>
 </footer>
 
 </div>
@@ -29442,6 +30510,26 @@ const quiz = [
    a:['Port 8000 opens on the server and traffic is tunneled to your laptop; it is disabled because it uses too much CPU','Port 8000 opens on your laptop and is tunneled through server, which connects onward to webserver:80; it is disabled because tunnels let users bypass the firewall','It copies files to webserver; it is disabled because scp is deprecated','It compresses the session; it is disabled to save bandwidth'],
    correct:1,
    why:'Local forwarding binds a port on the client and hands the stream to sshd, which dials the target. That is legitimate for reaching an internal admin page — and it is also a firewall bypass, so servers with no need for it set AllowTcpForwarding no.'},
+  {q:'A new API server is about to go into production. What does the chapter’s monitoring culture require before it does?',
+   a:['Nothing; add it to monitoring after the first incident','It is added to the monitoring platform first, with its checks tested — no server or service goes live unmonitored','A dashboard is built for it','Its metrics are collected for a week'],
+   correct:1,
+   why:'“No server or service goes into production without first being added to the monitoring system. No exceptions.” The other habits — dashboards, baselines, tuning — follow from having the checks in place at the moment the thing can fail.'},
+  {q:'Why does a modern monitoring system put a time-series database at the centre instead of a relational one?',
+   a:['Relational databases cannot store numbers','Monitoring data is high-volume time-series data, so it is stored at fine resolution briefly and progressively downsampled as it ages','Because SQL is too slow to query','Because time-series databases are free'],
+   correct:1,
+   why:'All monitoring data is time-series data — if a value never changed you would not monitor it. Retention ladders (an hour at 1s, a week at 1min, a year at 1h) keep the recent detail needed for debugging and the long history needed for baselines, without keeping every point forever.'},
+  {q:'What makes a notification worth sending?',
+   a:['It is informational, so people stay aware','Every recipient has something to do in response — even if it is only “check later that this was handled”','It fires for every threshold crossing, however brief','It goes to the widest possible audience'],
+   correct:1,
+   why:'Purely informational pages train staff to ignore pages, and a monitoring system people ignore is worse than none because it manufactures confidence. Noisy alerts are defects in the alert: tune the threshold and the hold time, or the real one gets swiped away too.'},
+  {q:'A ping monitor reports the web server as healthy, but users are getting HTTP 500 errors. Why did monitoring miss it?',
+   a:['The ping interval was too long','ICMP proves the path and the kernel are up, not that the application above them works — the check has to match what users depend on','The server must be lying','Pings are always unreliable'],
+   correct:1,
+   why:'A ping says every gateway is passing traffic, the host is powered and its IP stack answers. The web server can be dead behind a perfectly healthy kernel. For a website the meaningful check is a request that returns the expected status and body — ideally from outside your network.'},
+  {q:'In SNMP, what is the relationship between a MIB, an OID and a community string?',
+   a:['They are three names for the same password','A MIB is the schema describing a subtree, an OID is the dotted name of one variable in it, and the community string is (badly named) authentication','A MIB is the agent and an OID is the manager','An OID is a MIB version number'],
+   correct:1,
+   why:'MIBs describe the namespace, OIDs address values inside it (1.3.6.1.2.1.1.3 is sysUpTime), and the community string is a password by another name — often left at “public”, which is why SNMPv3 with real authentication and per-user access control is the right answer.'},
 ];
 
 
@@ -36099,6 +37187,272 @@ quiz.forEach((item, i) => {
   [hostEl, cnEl].forEach(el => el.addEventListener('input', render));
   [valEl, issEl, revEl].forEach(el => el.addEventListener('change', render));
   render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 28 · alert tuning ---------- */
+(function(){
+  const thEl = document.getElementById('althreshold');
+  const forEl = document.getElementById('alfor');
+  const chartEl = document.getElementById('alchart');
+  const outEl = document.getElementById('alout');
+  const btn = document.getElementById('alrun');
+  if(!thEl || !chartEl) return;
+
+  // 200 one-minute samples: quiet noise, a 2-sample blip, a 12-sample outage, a 6-sample degradation
+  const SERIES = [];
+  for(let i = 0; i < 200; i++){
+    let v = 1.0 + ((i * 37) % 23) / 10;                   // 1.0 .. 3.2 %
+    if(i === 60) v = 7.4;                                 // blip
+    if(i === 61) v = 4.9;
+    if(i >= 122 && i <= 133) v = 30 + ((i * 13) % 17);    // real outage: 30 .. 46 %
+    if(i >= 160 && i <= 165) v = 10 + ((i * 7) % 5);      // degradation: 10 .. 14 %
+    SERIES.push(Math.round(v * 10) / 10);
+  }
+
+  function evaluate(){
+    const threshold = Number(thEl.value);
+    const need = Number(forEl.value);
+    const state = [];          // 'ok' | 'above' | 'alert'
+    let run = 0, inAlert = false, pages = [], suppressed = 0;
+
+    SERIES.forEach((v, i) => {
+      const above = v >= threshold;
+      if(above){ run++; } else { run = 0; }
+      if(!inAlert && run >= need){
+        inAlert = true;
+        pages.push(i);
+      }
+      if(inAlert && !above && run === 0){
+        // recover only after `need` quiet samples in a row
+        let quiet = 0;
+        for(let j = i; j < SERIES.length && SERIES[j] < threshold; j++) quiet++;
+        if(quiet >= need) inAlert = false;
+      }
+      if(above && !inAlert) suppressed++;
+      state.push(above ? (inAlert ? 'alert' : 'warn') : 'ok');
+    });
+    return { threshold, need, state, pages, suppressed, inAlert };
+  }
+
+  function render(){
+    const r = evaluate();
+    chartEl.innerHTML = SERIES.map((v, i) => {
+      const h = Math.max(3, Math.round(v / 50 * 70));
+      const c = r.state[i] === 'alert' ? '#f87171' : r.state[i] === 'warn' ? '#f5b544' : '#2a3d57';
+      return '<span title="' + (i + 1) + ' min: ' + v + '%" style="flex:1;height:' + h + 'px;background:' + c + ';border-radius:1px"></span>';
+    }).join('');
+
+    const outagePaged = r.pages.some(p => p <= 133 && p >= 110);
+    const blipPaged = r.pages.some(p => p >= 58 && p <= 63);
+    const degradedPaged = r.pages.some(p => p >= 158 && p <= 167);
+
+    const lines = [];
+    lines.push('threshold ' + r.threshold + '%, must hold for ' + r.need + ' sample' + (r.need === 1 ? '' : 's'));
+    lines.push('pages sent: ' + r.pages.length + (r.pages.length ? '  (at minute ' + r.pages.join(', ') + ')' : ''));
+    lines.push('samples above threshold that were suppressed as too brief: ' + r.suppressed);
+    lines.push('');
+    lines.push('the 2-minute blip at 07:00 ........ ' + (blipPaged ? 'paged' : 'ignored'));
+    lines.push('the real outage, minutes 122-133 .. ' + (outagePaged ? 'paged' : 'MISSED'));
+    lines.push('the slow degradation 160-165 ..... ' + (degradedPaged ? 'paged' : 'not paged'));
+    lines.push('');
+
+    if(!outagePaged){
+      lines.push('VERDICT: you slept through a 12-minute outage. The threshold is above the level the service actually');
+      lines.push('reaches when it is broken, so the check is measuring nothing useful. This is the failure mode that');
+      lines.push('makes people say “monitoring does not work”.');
+    } else if(r.pages.length > 4){
+      lines.push('VERDICT: alert storm. ' + r.pages.length + ' pages for one day means the on-call engineer learns to swipe');
+      lines.push('notifications away — and eventually swipes away a real one. Raise the threshold, or require more');
+      lines.push('consecutive samples, so brief excursions are recorded but do not wake anybody.');
+    } else {
+      lines.push('VERDICT: workable. The real outage paged, and the noise did not. Two details decide whether it stays');
+      lines.push('workable: the threshold matches what “broken” actually looks like, and the hold time filters blips');
+      lines.push('without hiding a sustained problem.');
+    }
+    if(blipPaged) lines.push('  note: the 2-minute blip paged too. Recorded? yes. Worth a phone call at 3 a.m.? probably not.');
+    outEl.textContent = lines.join('\n');
+  }
+
+  btn.addEventListener('click', render);
+  thEl.addEventListener('change', render);
+  forEl.addEventListener('change', render);
+  render();
+})();
+
+/* ---------- Chapter 28 · StatsD ---------- */
+(function(){
+  const typeEl = document.getElementById('sttype');
+  const valEl = document.getElementById('stval');
+  const outEl = document.getElementById('stout');
+  const tableEl = document.getElementById('sttable');
+  const sendBtn = document.getElementById('stsend');
+  const flushBtn = document.getElementById('stflush');
+  const resetBtn = document.getElementById('streset');
+  if(!typeEl || !outEl) return;
+
+  const sent = [];
+  const UNIT = { c:'|c', g:'|g', ms:'|ms', s:'|s' };
+  const NAME = { c:'requests', g:'queue.depth', ms:'latency', s:'users' };
+
+  function log(){
+    const lines = ['# datagrams sent this window'];
+    sent.forEach(m => lines.push('  ' + m.name + ':' + m.value + UNIT[m.type] + '   →  udp://statsd.admin.com:8125'));
+    if(!sent.length) lines.push('  (nothing yet — send a value, then flush)');
+    return lines;
+  }
+
+  function flush(){
+    const lines = log();
+    lines.push('');
+    if(!sent.length){
+      lines.push('Nothing to flush. StatsD discards an empty window; it does not send zeroes.');
+      outEl.textContent = lines.join('\n');
+      return;
+    }
+    lines.push('# flush at the end of the 10-second window');
+    const rows = [];
+
+    const counters = sent.filter(m => m.type === 'c');
+    if(counters.length){
+      const total = counters.reduce((a, m) => a + m.value, 0);
+      lines.push('  counter → sum of increments, and a rate per second');
+      lines.push('    requests.count  ' + total);
+      lines.push('    requests.rate   ' + (total / 10).toFixed(2) + '  (per second)');
+      rows.push(['counter', counters.length + ' increments', 'count ' + total + ' · rate ' + (total / 10).toFixed(2) + '/s']);
+    }
+    const gauges = sent.filter(m => m.type === 'g');
+    if(gauges.length){
+      const last = gauges[gauges.length - 1].value;
+      lines.push('  gauge → the last value set, not a sum');
+      lines.push('    queue.depth     ' + last);
+      rows.push(['gauge', gauges.length + ' updates', 'last value ' + last]);
+    }
+    const timers = sent.filter(m => m.type === 'ms');
+    if(timers.length){
+      const vals = timers.map(m => m.value).sort((a, b) => a - b);
+      const sum = vals.reduce((a, b) => a + b, 0);
+      const mean = sum / vals.length;
+      const upper = vals[Math.min(vals.length - 1, Math.floor(vals.length * 0.9))];
+      lines.push('  timer → count, mean, min, max and percentiles');
+      lines.push('    latency.mean    ' + mean.toFixed(2) + ' ms');
+      lines.push('    latency.upper   ' + upper + ' ms   (90th percentile)');
+      lines.push('    latency.lower   ' + vals[0] + ' ms');
+      lines.push('    latency.count   ' + vals.length);
+      rows.push(['timer', vals.length + ' samples', 'mean ' + mean.toFixed(2) + ' ms · p90 ' + upper + ' ms · max ' + vals[vals.length - 1] + ' ms']);
+    }
+    const sets = sent.filter(m => m.type === 's');
+    if(sets.length){
+      const uniq = new Set(sets.map(m => String(m.value))).size;
+      lines.push('  set → number of distinct values seen');
+      lines.push('    users.count     ' + uniq);
+      rows.push(['set', sets.length + ' values, ' + uniq + ' distinct', 'unique count ' + uniq]);
+    }
+    lines.push('');
+    lines.push('# then Carbon writes one Whisper file per path, and the retention ladder takes over:');
+    lines.push('#   10s:12h, 1min:7d, 10min:1y — detail now, history later, summaries forever');
+    outEl.textContent = lines.join('\n');
+
+    tableEl.innerHTML = '<table><thead><tr><th>type</th><th>what arrived</th><th>what Graphite stores</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td style="font-family:var(--mono)">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') +
+      '</tbody></table>';
+    sent.length = 0;
+  }
+
+  function send(){
+    const type = typeEl.value;
+    let v = parseFloat(valEl.value);
+    if(isNaN(v)) v = type === 's' ? (valEl.value || 'user') : 1;
+    if(type === 's') v = String(valEl.value || 'user');
+    const name = type === 'c' ? 'requests' : type === 'g' ? 'queue.depth' : type === 'ms' ? 'latency' : 'users';
+    sent.push({ type, value: v, name });
+    outEl.textContent = log().join('\n');
+    tableEl.innerHTML = '';
+  }
+
+  sendBtn.addEventListener('click', send);
+  flushBtn.addEventListener('click', flush);
+  resetBtn.addEventListener('click', () => {
+    sent.length = 0;
+    tableEl.innerHTML = '';
+    outEl.textContent = '# reset — the 10-second window is empty';
+  });
+  outEl.textContent = log().join('\n');
+})();
+
+/* ---------- Chapter 28 · SNMP MIB tree ---------- */
+(function(){
+  const treeEl = document.getElementById('smtree');
+  const outEl = document.getElementById('smout');
+  const resetBtn = document.getElementById('smreset');
+  if(!treeEl || !outEl) return;
+
+  const NODES = [
+    { depth:0, oid:'1',     sym:'iso',                                   type:'node', value:'the root of everything' },
+    { depth:1, oid:'1.3',   sym:'iso.org',                               type:'node', value:'organizations' },
+    { depth:2, oid:'1.3.6', sym:'iso.org.dod',                           type:'node', value:'US Department of Defense' },
+    { depth:3, oid:'1.3.6.1', sym:'iso.org.dod.internet',                type:'node', value:'the branch everything useful lives under' },
+    { depth:4, oid:'1.3.6.1.2', sym:'…internet.mgmt',                     type:'node', value:'management' },
+    { depth:5, oid:'1.3.6.1.2.1', sym:'…mgmt.mib-2',                      type:'node', value:'MIB-II, RFC 1213 — every device supports this' },
+    { depth:6, oid:'1.3.6.1.2.1.1', sym:'…mib-2.system',                  type:'node', value:'the box itself' },
+    { depth:7, oid:'1.3.6.1.2.1.1.1', sym:'…system.sysDescr',             type:'string', value:'Linux tuva.atrust.com 2.6.9-11.ELsmp #1 SMP' },
+    { depth:7, oid:'1.3.6.1.2.1.1.3', sym:'…system.sysUpTime',            type:'timeticks', value:'(1442) 0:00:14.42 — hundredths of a second since boot' },
+    { depth:7, oid:'1.3.6.1.2.1.1.5', sym:'…system.sysName',              type:'string', value:'tuva.atrust.com' },
+    { depth:6, oid:'1.3.6.1.2.1.2', sym:'…mib-2.interfaces',              type:'node', value:'the network interfaces' },
+    { depth:7, oid:'1.3.6.1.2.1.2.1', sym:'…interfaces.ifNumber',         type:'integer', value:'3' },
+    { depth:7, oid:'1.3.6.1.2.1.2.2.1.2.2', sym:'…ifTable.ifDescr.2',     type:'string', value:'eth0' },
+    { depth:6, oid:'1.3.6.1.2.1.4', sym:'…mib-2.ip',                      type:'node', value:'IP layer counters' },
+    { depth:7, oid:'1.3.6.1.2.1.4.1', sym:'…ip.ipForwarding',             type:'integer', value:'2 — this host is not a gateway' },
+    { depth:6, oid:'1.3.6.1.2.1.6', sym:'…mib-2.tcp',                     type:'node', value:'TCP layer counters' },
+    { depth:7, oid:'1.3.6.1.2.1.6.6', sym:'…tcp.tcpInErrs',               type:'counter', value:'0' },
+    { depth:0, oid:'1.3.6.1.4.1', sym:'…internet.private.enterprises',    type:'node', value:'vendor space: this is where extensions live' },
+    { depth:1, oid:'1.3.6.1.4.1.2021', sym:'…enterprises.netSnmp',        type:'node', value:'Net-SNMP’s own branch' },
+    { depth:2, oid:'1.3.6.1.4.1.2021.10', sym:'…netSnmp.laTable',         type:'table', value:'load averages, one row per interval' },
+    { depth:3, oid:'1.3.6.1.4.1.2021.10.1.3.2', sym:'…laTable.laLoad.2',  type:'string', value:'"0.08" — the five-minute load average' }
+  ];
+
+  function show(i){
+    const n = NODES[i];
+    const lines = [];
+    lines.push('numeric OID : ' + n.oid);
+    lines.push('symbolic    : ' + n.sym);
+    lines.push('type        : ' + n.type);
+    lines.push('value       : ' + n.value);
+    lines.push('');
+    if(n.type === 'node' || n.type === 'table'){
+      lines.push('This is a branch, not a leaf: snmpget on it returns “no such instance”.');
+      lines.push('Use snmpwalk to see everything beneath it:');
+      lines.push('  $ snmpwalk -c secret813community -v2c tuva ' + n.oid);
+    } else {
+      lines.push('Fetch exactly this value:');
+      lines.push('  $ snmpget -c secret813community -v2c tuva ' + n.oid);
+      const leaf = n.sym.split('.').filter(x => x && !/^\d+$/.test(x)).pop();
+      lines.push('  ' + leaf + ' = ' + n.value);
+    }
+    outEl.textContent = lines.join('\n');
+    [...treeEl.children].forEach((el, k) => {
+      el.style.borderColor = k === i ? '#2dd4bf' : '#22334a';
+      el.style.background = k === i ? 'rgba(45,212,191,.08)' : 'transparent';
+    });
+  }
+
+  function build(){
+    treeEl.innerHTML = '';
+    NODES.forEach((n, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn ghost sm';
+      b.style.cssText = 'text-align:left;font-family:var(--mono);font-size:11.5px;padding:4px 8px;margin-left:' + (n.depth * 16) +
+        'px;border:1px solid #22334a;background:transparent;color:' + (n.type === 'node' || n.type === 'table' ? '#8aa0bd' : '#cfe0f5');
+      b.textContent = n.sym + (n.type === 'node' || n.type === 'table' ? '  (' + n.oid.split('.').pop() + ')' : '  = ' + n.value);
+      b.addEventListener('click', () => show(i));
+      treeEl.appendChild(b);
+    });
+    show(NODES.length - 1);
+  }
+
+  resetBtn.addEventListener('click', build);
+  build();
 })();
 </script>
 
