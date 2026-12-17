@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapters 1–29 | UNIX &amp; Linux System Administration Handbook</title>
+<title>Chapters 1–30 | UNIX &amp; Linux System Administration Handbook</title>
 <style>
 :root{
   --bg:#080e19; --bg2:#0b1322; --panel:#101b2d; --panel2:#152238;
@@ -566,6 +566,17 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a href="#diskiostat"><em>29.6</em>Disk, sar, perf</a>
     <a href="#slow"><em>29.7</em>“It got slow”</a>
     <a href="#reading29"><em>29.8</em>Further reading</a>
+    <p>Chapter 30 · Data Center</p>
+    <a href="#ch30top"><em>30</em>Overview</a>
+    <a href="#ch30"><em>—</em>The chapter in one screen</a>
+    <a href="#racks"><em>30.1</em>Racks</a>
+    <a href="#power"><em>30.2</em>Power</a>
+    <a href="#kvakw"><em>30.2</em>kVA, kW, PUE</a>
+    <a href="#cooling"><em>30.3</em>Cooling</a>
+    <a href="#tiers"><em>30.4</em>Tiers</a>
+    <a href="#dcsecurity"><em>30.5</em>Security</a>
+    <a href="#dctools"><em>30.6</em>Tool box</a>
+    <a href="#dcreading"><em>30.7</em>Further reading</a>
     <p>Interactive</p>
     <a href="#lab"><em>&#9654;</em>Shell lab</a>
     <a href="#quiz"><em>?</em>Self-check quiz</a>
@@ -576,10 +587,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
 <div class="wrap">
 
 <header class="hero" id="top">
-  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–29</div>
+  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–30</div>
   <h1>Where to Start <span class="thin">&amp; how a system boots</span></h1>
   <p class="lede">
-    Twenty-nine chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
+    Thirty chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
     orientation briefing, the boot chapter (firmware, GRUB, systemd, rescue), access control (who may do what,
     and how root's powers are handed out), process control (signals, ps, top, /proc, schedulers), the
     filesystem (one namespace, seven file types, the attributes that decide everything), software (PXE,
@@ -603,14 +614,17 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     goes live unmonitored, Nagios and Icinga and Prometheus, StatsD and Carbon retention, ping and sar and collectd,
     file-integrity and intrusion detection, SNMP’s MIB tree, and the seven tips that keep an on-call rotation alive; and finally performance — the four resources and the queues in
     front of them, stolen CPU cycles, vmstat and mpstat and iostat, paging and the OOM killer, fio and sar and perf,
-    the I/O scheduler, and the triage that answers “my server just got really slow”.
-    This page is an original study summary of all twenty-nine.
+    the I/O scheduler, and the triage that answers “my server just got really slow”; and finally the part you can carry in a
+    tool bag — the data center itself: racks and the raised floor that is over, UPSs and generators with 72 hours of fuel,
+    kW and kVA and PUE, cooling loads in BTUH and tons, hot and cold aisles, the four reliability tiers and the 26 minutes
+    a year that Tier 4 buys, and the fences, guards and badge readers that keep the building boring.
+    This page is an original study summary of all thirty.
   </p>
   <div class="hero-meta">
     <span class="pill">Book: <b>Nemeth · Snyder · Hein · Whaley · Mackin</b></span>
     <span class="pill">Publisher: <b>Addison-Wesley, 2017</b></span>
-    <span class="pill">Pages <b>3–1090</b></span>
-    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8</b></span>
+    <span class="pill">Pages <b>3–1104</b></span>
+    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8 · 30.1–30.7</b></span>
   </div>
 </header>
 
@@ -758,6 +772,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a class="toc-card" href="#checkup"><span>29.6</span><b>Reading the numbers</b><i>vmstat, mpstat, iostat.</i></a>
     <a class="toc-card" href="#memory"><span>29.6</span><b>Paging</b><i>Soft faults, hard faults, swap.</i></a>
     <a class="toc-card" href="#slow"><span>29.7</span><b>Triage</b><i>Five questions, in order.</i></a>
+    <a class="toc-card" href="#power"><span>30.2</span><b>Power</b><i>UPS, generator, kVA, PUE.</i></a>
+    <a class="toc-card" href="#cooling"><span>30.3</span><b>Cooling</b><i>BTUH, tons, hot and cold aisles.</i></a>
+    <a class="toc-card" href="#tiers"><span>30.4</span><b>Tiers</b><i>N, N+1, 2N — and the nines.</i></a>
+    <a class="toc-card" href="#dcsecurity"><span>30.5</span><b>Doors</b><i>Fences, guards, badge readers.</i></a>
   </div>
 </section>
 
@@ -30319,6 +30337,759 @@ Overhead  Shared Object            Symbol
 </section>
 
 
+<div class="chapband" id="ch30top">
+  <span>Chapter thirty · Section Four</span>
+  <h2>Data Center Basics</h2>
+  <p>Racks, power, cooling and doors: the physical layer that the cloud is made of. An original study summary of chapter 30
+  (pages 1091–1104).</p>
+  <div class="meta">
+    <span class="pill">Sections <b>30.1 – 30.7</b></span>
+    <span class="pill">Core idea <b>the cloud has an address</b></span>
+    <span class="pill">Interactive <b>power, heat, availability</b></span>
+  </div>
+</div>
+
+<section id="ch30">
+  <h2><span class="num">OVERVIEW</span>The chapter in one screen</h2>
+  <p class="section-lead">“A service is only as reliable as the data center that houses it.” Everything above this layer is
+  an abstraction; this is the layer with doors and diesel.</p>
+  <p>
+    Cloud marketing sometimes implies that the cloud escapes the physical world. It does not. Providers offer services that
+    improve resilience, but every cloud resource sits somewhere in mundane reality — a building with power, cooling, racks
+    and a guard. Knowing where your data actually lives is part of the job, both because you may be choosing a provider and
+    because security, data sovereignty or politics may require you to build your own.
+  </p>
+  <p>A data center is composed of:</p>
+  <ul>
+    <li>a physically safe and secure space;</li>
+    <li>racks holding computer, network and storage equipment;</li>
+    <li>electric power, and standby power, sufficient to run what is installed;</li>
+    <li>cooling, to keep devices inside their operating range;</li>
+    <li>network connectivity within the building and to the outside world;</li>
+    <li>on-site operational staff.</li>
+  </ul>
+  <p>
+    Layout, power and cooling used to be “facilities” work. Fast-moving hardware and a low tolerance for downtime have
+    forced a shotgun marriage between IT and facilities, and this chapter is the pre-nuptial agreement: the vocabulary and
+    arithmetic both sides need in order to argue productively.
+  </p>
+  <div class="callout">
+    <b>Two ideas worth carrying into any vendor conversation.</b> Power is planned per rack, not per square metre. And
+    availability is bought in nines but delivered by operations — no amount of redundancy survives an application that is
+    administered badly.
+  </div>
+</section>
+
+<section id="racks">
+  <h2><span class="num">30.1</span>Racks</h2>
+  <p class="section-lead">The raised floor is over. Up is where the cables go now.</p>
+  <p>
+    Traditional raised-floor rooms hid power, cooling, network and telephony under the floor. Anyone who has tried to trace a
+    cable in one knows what that produces: lovely through the glass, a rat's nest underneath. Use a raised floor for exactly
+    two things — hiding electrical feeds and distributing cooled air — and nothing else. Copper and fibre belong in overhead
+    raceways designed for the purpose.
+  </p>
+  <p>
+    In a dedicated facility, racks are the only maintainable professional choice; tables and floors are not. The best
+    arrangements interconnect racks with an overhead track system through which cables run. This looks impressively
+    high-tech and, more importantly, keeps the cabling traceable and tidy, because the cables are visible and you are
+    therefore motivated to keep them so. Standard 19-inch single-rail telco racks will house both shelf- and rack-mounted
+    servers; two back-to-back give you a “traditional” rack that can take hardware in front and behind. Chatsworth Products
+    is the book's example for racks, races and cable-management hardware.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Left: a raised floor hiding power and cooling with network cabling overhead. Right: overhead raceways carrying copper and fibre above racks, with power under a cold aisle">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">what belongs where — the whole section in one diagram</text>
+
+        <text x="26" y="48" class="tiny m" fill="#8aa0bd">the old way</text>
+        <rect x="26" y="60" width="380" height="52" rx="6" fill="#101b2d" stroke="#22334a"/>
+        <text x="216" y="80" class="tiny" text-anchor="middle" fill="#f87171">power · cooling · network · telephony</text>
+        <text x="216" y="98" class="tiny" text-anchor="middle" fill="#6c7f9c">all of it under the floor, none of it documented</text>
+        <text x="26" y="128" class="tiny" fill="#8aa0bd">↳ a hidden rat’s nest, pretty only through glass</text>
+        <text x="26" y="148" class="tiny" fill="#8aa0bd">↳ the first person to trace a cable loses an afternoon</text>
+
+        <text x="26" y="192" class="tiny m" fill="#4ade80">the current way</text>
+        <rect x="26" y="204" width="380" height="40" rx="6" fill="#38bdf8" opacity=".08" stroke="#38bdf8"/>
+        <text x="216" y="222" class="tiny" text-anchor="middle" fill="#38bdf8">overhead raceway: copper and fibre only</text>
+        <text x="216" y="238" class="tiny" text-anchor="middle" fill="#6c7f9c">visible, traceable, and easy to keep tidy</text>
+
+        <rect x="26" y="252" width="380" height="34" rx="6" fill="#f5b544" opacity=".07" stroke="#f5b544"/>
+        <text x="216" y="274" class="tiny" text-anchor="middle" fill="#f5b544">raised floor: power feeds and cooled air, nothing else</text>
+
+        <rect x="440" y="60" width="434" height="226" rx="9" class="box"/>
+        <text x="657" y="82" class="tiny m" text-anchor="middle">rack elevation, side view</text>
+        <rect x="470" y="96" width="374" height="14" rx="2" fill="#38bdf8" opacity=".25" stroke="#38bdf8"/>
+        <text x="657" y="108" class="tiny" text-anchor="middle" fill="#38bdf8">overhead cable tray</text>
+        <rect x="486" y="124" width="120" height="96" rx="4" fill="#101b2d" stroke="#22334a"/>
+        <text x="546" y="176" class="tiny" text-anchor="middle" fill="#8aa0bd">19" rack</text>
+        <rect x="618" y="124" width="120" height="96" rx="4" fill="#101b2d" stroke="#22334a"/>
+        <text x="678" y="176" class="tiny" text-anchor="middle" fill="#8aa0bd">19" rack</text>
+        <rect x="750" y="124" width="60" height="96" rx="4" fill="#f5b544" opacity=".08" stroke="#f5b544"/>
+        <text x="780" y="168" class="tiny" text-anchor="middle" fill="#f5b544">PDU</text>
+        <text x="780" y="184" class="tiny" text-anchor="middle" fill="#6c7f9c">power</text>
+        <rect x="470" y="232" width="374" height="14" rx="2" fill="#f5b544" opacity=".2" stroke="#f5b544"/>
+        <text x="657" y="244" class="tiny" text-anchor="middle" fill="#f5b544">perforated tiles: cold air rising from the plenum</text>
+        <rect x="470" y="258" width="374" height="14" rx="2" fill="#a78bfa" opacity=".14" stroke="#a78bfa"/>
+        <text x="657" y="270" class="tiny" text-anchor="middle" fill="#a78bfa">underfloor plenum: power feeds + chilled air</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 138.</b> What goes where. Two back-to-back racks give a mountable front and back; the overhead
+    track is what turns cabling from archaeology into maintenance.</figcaption>
+  </figure>
+</section>
+
+<section id="power">
+  <h2><span class="num">30.2</span>Power</h2>
+  <p class="section-lead">Clean, stable, fault-tolerant power is a chain of devices, and every link gets tested on a schedule.</p>
+  <p>Several strategies combine to keep a room alive:</p>
+  <ul>
+    <li><b>Uninterruptible power supplies</b> carry the load when the grid fails, for anywhere from a few minutes to a
+      couple of hours depending on size. They cannot carry a site through a long outage.</li>
+    <li><b>On-site generation</b> handles the long outage. Diesel, LP or natural gas generators run as long as fuel lasts;
+      the custom is to keep at least 72 hours on site and to have contracts with more than one supplier.</li>
+    <li><b>Redundant feeds</b> — two connections to the grid, ideally from different generators — remove a single point of
+      failure upstream.</li>
+  </ul>
+  <p>
+    At minimum, servers and network gear belong on a UPS. A good one has Ethernet or USB and reports to the machine it
+    protects or to central monitoring, so that a clean shutdown happens before the batteries run out — which is where
+    chapter 2's shutdown procedure meets building services. Generators run from 5 kW to over 2,500 kW, and Cummins Onan is
+    the book's gold standard. Diesel is the common fuel, with two climate notes: in cold places use winter-mix diesel or
+    Jet A-1 to stop gelling, and because diesel grows algae when stored, add an algicide. The hidden economy is that a
+    generator lets your UPSs cover only the seconds until it comes online, rather than the hours of a full outage.
+  </p>
+  <p>
+    Whatever you install, test it: all components of the standby power system at least every six months, and preventive
+    maintenance at least annually. An untested generator is a rumour with a fuel tank.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="Power path: utility feed and generator into a transfer switch, then UPS, then PDU, then racks, with monitoring and a clean shutdown path">
+      <defs><marker id="arw41" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">two sources, one switch, batteries, then distribution</text>
+
+        <rect x="26" y="42" width="150" height="56" rx="7" class="box"/>
+        <text x="101" y="64" class="tiny m" text-anchor="middle">utility feed</text>
+        <text x="101" y="82" class="tiny" text-anchor="middle" fill="#8aa0bd">the grid, usually</text>
+
+        <rect x="26" y="120" width="150" height="56" rx="7" fill="#f5b544" opacity=".07" stroke="#f5b544"/>
+        <text x="101" y="142" class="tiny m" text-anchor="middle" fill="#f5b544">generator</text>
+        <text x="101" y="160" class="tiny" text-anchor="middle" fill="#8aa0bd">72 h of fuel on site</text>
+
+        <rect x="218" y="76" width="140" height="66" rx="7" fill="#a78bfa" opacity=".07" stroke="#a78bfa"/>
+        <text x="288" y="98" class="tiny m" text-anchor="middle" fill="#a78bfa">transfer switch</text>
+        <text x="288" y="116" class="tiny" text-anchor="middle" fill="#8aa0bd">decides who supplies</text>
+        <text x="288" y="132" class="tiny" text-anchor="middle" fill="#6c7f9c">and starts the engine</text>
+
+        <rect x="400" y="76" width="150" height="66" rx="7" fill="#38bdf8" opacity=".07" stroke="#38bdf8"/>
+        <text x="475" y="98" class="tiny m" text-anchor="middle" fill="#38bdf8">UPS</text>
+        <text x="475" y="116" class="tiny" text-anchor="middle" fill="#8aa0bd">minutes to hours</text>
+        <text x="475" y="132" class="tiny" text-anchor="middle" fill="#6c7f9c">sized in kVA</text>
+
+        <rect x="592" y="76" width="130" height="66" rx="7" class="box"/>
+        <text x="657" y="98" class="tiny m" text-anchor="middle">PDU</text>
+        <text x="657" y="116" class="tiny" text-anchor="middle" fill="#8aa0bd">per rack, metered</text>
+        <text x="657" y="132" class="tiny" text-anchor="middle" fill="#6c7f9c">remotely switchable</text>
+
+        <rect x="764" y="60" width="110" height="98" rx="7" fill="#4ade80" opacity=".06" stroke="#4ade80"/>
+        <text x="819" y="82" class="tiny m" text-anchor="middle" fill="#4ade80">servers</text>
+        <text x="819" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">tiered by rack</text>
+        <text x="819" y="120" class="tiny" text-anchor="middle" fill="#8aa0bd">6–40 kW each</text>
+        <text x="819" y="140" class="tiny" text-anchor="middle" fill="#6c7f9c">each one a heater</text>
+
+        <line x1="180" y1="70" x2="212" y2="88" stroke="#8aa0bd" marker-end="url(#arw41)"/>
+        <line x1="180" y1="148" x2="212" y2="128" stroke="#8aa0bd" marker-end="url(#arw41)"/>
+        <line x1="362" y1="109" x2="394" y2="109" stroke="#8aa0bd" marker-end="url(#arw41)"/>
+        <line x1="554" y1="109" x2="586" y2="109" stroke="#8aa0bd" marker-end="url(#arw41)"/>
+        <line x1="726" y1="109" x2="758" y2="109" stroke="#8aa0bd" marker-end="url(#arw41)"/>
+
+        <rect x="26" y="200" width="848" height="46" rx="7" class="box"/>
+        <text x="42" y="220" class="tiny m" fill="#38bdf8">the signal that makes a graceful shutdown possible</text>
+        <text x="42" y="238" class="tiny" fill="#8aa0bd">UPS → Ethernet/USB → host or monitoring system → “mains failed, N seconds of runtime left” → shutdown before the batteries die</text>
+
+        <text x="26" y="272" class="tiny m" fill="#f87171">the test schedule</text>
+        <text x="26" y="292" class="tiny" fill="#8aa0bd">All standby components: tested at least every 6 months. Preventive maintenance: at least annually. A generator that has</text>
+        <text x="26" y="308" class="tiny" fill="#8aa0bd">never run under load is a very expensive way to discover that the transfer switch does not transfer.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 139.</b> The power chain, with the two things people skip: the monitoring connection that triggers a
+    clean shutdown, and the test calendar that proves the whole chain works.</figcaption>
+  </figure>
+
+  <h3>Rack power requirements</h3>
+  <p>
+    Power planning is hard because you get the opportunity roughly once a decade, so you have to look far ahead. Architects
+    like to multiply floor area by a magic number, which fails in practice: the size of the room says almost nothing about
+    what will end up in it. <b>Plan per rack, and ignore floor space.</b> Historically racks were provisioned at 1.5–3 kW,
+    but 1U servers and blade chassis holding twenty blades have pushed the requirement up sharply. Half-filling racks with
+    1U servers avoids the problem by wasting half your space; better to project realistically and provision accordingly.
+  </p>
+  <p>
+    Since equipment varies and the future is uncertain, define <b>power tiers</b> and give every rack in a tier the same
+    allocation. It serves today's equipment and it makes future planning tractable. Zone the floor by tier: put the
+    high-density racks together so cooling can be planned for them specifically.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Power tier</th><th>Watts per rack</th><th>What lives there</th></tr></thead>
+      <tbody>
+        <tr><td>Insanely high density / “custom”</td><td>40 kW</td><td>the racks that make the facilities team sigh</td></tr>
+        <tr><td>Ultra high density</td><td>25 kW</td><td>dense compute or GPU nodes</td></tr>
+        <tr><td>Very high density</td><td>20 kW</td><td>blade server chassis</td></tr>
+        <tr><td>High density</td><td>16 kW</td><td>1U servers</td></tr>
+        <tr><td>Storage equipment</td><td>12 kW</td><td>arrays and shelves</td></tr>
+        <tr><td>Network switching</td><td>8 kW</td><td>core and aggregation gear</td></tr>
+        <tr><td>Normal density</td><td>6 kW</td><td>miscellaneous and light loads</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="demo" id="kva">
+    <div class="head"><h4>Live demo · kW, kVA and what the meter says</h4><span class="hint">labels lie upward; the power factor does not go away</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">racks</span>
+        <select id="kvaracks" aria-label="number of racks">
+          <option value="4">4</option>
+          <option value="10" selected>10</option>
+          <option value="24">24</option>
+          <option value="48">48</option>
+        </select>
+        <span class="small">per rack</span>
+        <select id="kvatier" aria-label="rack tier">
+          <option value="6">6 kW (normal)</option>
+          <option value="8">8 kW (network)</option>
+          <option value="12">12 kW (storage)</option>
+          <option value="16" selected>16 kW (1U servers)</option>
+          <option value="20">20 kW (blades)</option>
+          <option value="40">40 kW (custom)</option>
+        </select>
+        <span class="small">loaded to</span>
+        <select id="kvaload" aria-label="utilisation">
+          <option value="60">60% of label</option>
+          <option value="75" selected>75% of label</option>
+          <option value="90">90% of label</option>
+          <option value="100">100% (the label)</option>
+        </select>
+        <span class="small">PUE</span>
+        <select id="kvapue" aria-label="PUE">
+          <option value="1.1">1.1 — hyperscale</option>
+          <option value="1.4" selected>1.4 — good modern</option>
+          <option value="2.0">2.0 — a decade ago</option>
+        </select>
+      </div>
+      <div class="demoout" id="kvaout"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kvakw">
+  <h2><span class="num">30.2</span>kVA, kW, PUE and the cost of overhead</h2>
+  <p class="section-lead">Three units, one power factor, and a ratio that tells you how much of the bill is not computing.</p>
+  <p>
+    IT people, facilities people and UPS engineers each use different units, which is one of the reliable sources of
+    misunderstanding in this field. A UPS is rated in <b>kVA</b> (kilovolt-amperes); equipment and electricians speak in
+    <b>watts</b> or <b>kW</b>. Watts are volts times amps, except that for AC, watts are a vector quantity and carry a
+    <b>power factor</b>. For heavy industrial loads you should hire an engineer. For modern computer equipment, the chapter
+    sanctions a “probably good enough” constant:
+  </p>
+  <pre><code>kVA = kW / 0.85</code></pre>
+  <p>
+    The second trap is that nameplate ratings are maxima. A power supply labelled 750 W does not draw 750 W; typical draw is
+    significantly lower. When sizing a UPS or estimating heat, <b>measure the actual consumption</b> rather than reading
+    labels — a plug-in meter such as the P3 Kill A Watt (about $20, 15 A maximum) handles small loads, and a clamp-on
+    ammeter such as the Fluke 902 handles the rest.
+  </p>
+  <p>
+    Efficiency has a standard metric, <b>power usage effectiveness</b>: total facility power divided by IT equipment power.
+    A perfect data center would score 1.0, consuming exactly what the gear needs and nothing else. That is unreachable —
+    heat must be removed, humans need light — and higher is worse. A reasonably efficient modern facility is <b>1.4 or
+    less</b>; a decade ago 2.0–3.0 was normal; Google, which publishes the number, averaged 1.12 in 2016.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Power flow from the utility meter into IT load and overhead: cooling, losses and lighting, giving PUE as total divided by IT, and the kVA to kW conversion">
+      <defs><marker id="arw42" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">the meter sees everything; the IT load sees only part of it</text>
+
+        <rect x="26" y="46" width="140" height="64" rx="7" class="box"/>
+        <text x="96" y="68" class="tiny m" text-anchor="middle">utility meter</text>
+        <text x="96" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">facility total</text>
+        <text x="96" y="102" class="tiny" text-anchor="middle" fill="#8aa0bd">100 kW, say</text>
+
+        <line x1="170" y1="78" x2="212" y2="78" stroke="#8aa0bd" marker-end="url(#arw42)"/>
+
+        <rect x="218" y="46" width="300" height="64" rx="7" fill="#4ade80" opacity=".07" stroke="#4ade80"/>
+        <text x="368" y="68" class="tiny m" text-anchor="middle" fill="#4ade80">IT load — 70 kW</text>
+        <text x="368" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">servers, storage, switches, PDUs</text>
+        <text x="368" y="102" class="tiny" text-anchor="middle" fill="#6c7f9c">the part that computes</text>
+
+        <rect x="218" y="128" width="300" height="64" rx="7" fill="#f87171" opacity=".07" stroke="#f87171"/>
+        <text x="368" y="150" class="tiny m" text-anchor="middle" fill="#f87171">overhead — 30 kW</text>
+        <text x="368" y="168" class="tiny" text-anchor="middle" fill="#8aa0bd">chillers, CRACs, UPS losses, lighting</text>
+        <text x="368" y="184" class="tiny" text-anchor="middle" fill="#6c7f9c">the part that makes IT possible</text>
+
+        <line x1="96" y1="112" x2="96" y2="160" stroke="#8aa0bd"/>
+        <line x1="96" y1="160" x2="212" y2="160" stroke="#8aa0bd" marker-end="url(#arw42)"/>
+
+        <rect x="556" y="46" width="318" height="146" rx="9" class="box"/>
+        <text x="572" y="68" class="tiny m" fill="#f5b544">two numbers to remember</text>
+        <text x="572" y="92" class="tiny" fill="#8aa0bd">PUE = total / IT = 100 / 70 ≈ 1.43</text>
+        <text x="572" y="112" class="tiny" fill="#6c7f9c">lower is better; 1.0 is unreachable; ≤ 1.4 is good</text>
+        <text x="572" y="138" class="tiny" fill="#8aa0bd">kVA = kW / 0.85</text>
+        <text x="572" y="158" class="tiny" fill="#6c7f9c">so 70 kW needs ~82 kVA of UPS capacity</text>
+        <text x="572" y="180" class="tiny" fill="#6c7f9c">and a 100 kVA UPS is not 100 kW of servers</text>
+
+        <rect x="26" y="204" width="848" height="76" rx="8" fill="#f5b544" opacity=".05" stroke="#f5b544"/>
+        <text x="42" y="224" class="tiny m" fill="#f5b544">the counter-intuitive consequence</text>
+        <text x="42" y="244" class="tiny" fill="#8aa0bd">Replacing servers with more efficient ones lowers the IT load, so the ratio gets worse even though the bill gets better.</text>
+        <text x="42" y="262" class="tiny" fill="#8aa0bd">PUE measures the plant, not the servers; that is why metering at aisle, rack and device level matters as well.</text>
+        <text x="42" y="278" class="tiny" fill="#6c7f9c">“You get what you measure.” — and if you measure only PUE, that is all you will manage.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 140.</b> PUE is a ratio about the building, and the kVA/kW conversion is why a UPS that looks big
+    enough may not be. Both numbers are worth recomputing before you sign anything.</figcaption>
+  </figure>
+  <p>
+    Metering is the enabling technology for all of it: at the aisle, rack and device level, so you can see which equipment
+    actually consumes the power. Choose or build facilities that expose this data. Then cost: power used to cost roughly the
+    same everywhere, and the hyperscalers changed that by hunting for cheap electricity — locating campuses beside
+    hydroelectric plants, for instance. If you are deciding whether to run your own facility, price the power honestly, and
+    assume the big providers have a structural advantage. Fibre and bandwidth have also made the old advice “put the data
+    center near your team” largely obsolete.
+  </p>
+  <p>
+    One more practical item: <b>remote control</b>. If you find yourself power-cycling a server regularly because of a kernel
+    or hardware glitch — or because you have non-Linux machines that are prone to one — install a switched PDU. APC's
+    remotely manageable units are conceptually power strips with an Ethernet port and a web interface, which converts a
+    site visit into a browser tab.
+  </p>
+</section>
+
+<section id="cooling">
+  <h2><span class="num">30.3</span>Cooling and environment</h2>
+  <p class="section-lead">Every watt you buy becomes a watt of heat. The only question is whether the room can move it
+  outside.</p>
+  <p>
+    Computers, like people, work better and last longer when they are comfortable, and a safe operating temperature is the
+    precondition. ASHRAE traditionally recommended <b>68–77 °F (20–25 °C)</b> measured at server inlets; 2012 guidance
+    widened it to <b>64.4–80.6 °F (18–27 °C)</b> to help organisations save energy. The range looks unhelpfully broad, but
+    it does say something useful: modern hardware tolerates a wide environment, so you have room to optimise.
+  </p>
+  <h3>Estimating the cooling load</h3>
+  <p>
+    Temperature control starts with an accurate heat estimate, and traditional textbook models — even those from the 2000s —
+    can be off by up to an order of magnitude for modern blade chassis. Double-check your HVAC team's numbers. Four
+    components contribute:
+  </p>
+  <ul>
+    <li><b>Roof, walls and windows</b> — including solar load. This one belongs to the HVAC engineers; they do it
+      constantly and do it well.</li>
+    <li><b>Electronic gear</b> — practically all electrical power consumed ends up as heat.</li>
+    <li><b>Light fixtures</b> — also just power consumption, in a different shape.</li>
+    <li><b>Operators</b> — people are heaters with clipboards; allow about 300 BTUH for each person in the room.</li>
+  </ul>
+  <p>
+    Only the first should be left entirely to the HVAC team; calculate the other three yourself and reconcile any
+    discrepancy <i>before</i> construction starts. For gear, measure rather than read labels, then convert with the
+    standard factor of <b>3.412 BTUH per watt</b>.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Heat load budget: 25 servers at 450 W, six light fixtures, four operators and the building envelope add up to 62,861 BTUH, which is 5.24 tons, and 7.86 tons with a 50 percent margin">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">the arithmetic from the chapter, with its concrete numbers</text>
+
+        <rect x="26" y="40" width="330" height="34" rx="5" fill="#4ade80" opacity=".1" stroke="#4ade80"/>
+        <text x="40" y="62" class="tiny" fill="#4ade80">25 servers × 450 W × 3.412 = 38,385 BTUH</text>
+
+        <rect x="26" y="80" width="290" height="34" rx="5" fill="#38bdf8" opacity=".1" stroke="#38bdf8"/>
+        <text x="40" y="102" class="tiny" fill="#38bdf8">6 fixtures × 160 W × 3.412 = 3,276 BTUH</text>
+
+        <rect x="26" y="120" width="180" height="34" rx="5" fill="#f5b544" opacity=".1" stroke="#f5b544"/>
+        <text x="40" y="142" class="tiny" fill="#f5b544">4 people × 300 = 1,200 BTUH</text>
+
+        <rect x="26" y="160" width="230" height="34" rx="5" fill="#a78bfa" opacity=".1" stroke="#a78bfa"/>
+        <text x="40" y="182" class="tiny" fill="#a78bfa">envelope (HVAC estimate) = 20,000 BTUH</text>
+
+        <line x1="26" y1="206" x2="380" y2="206" stroke="#8aa0bd"/>
+
+        <rect x="26" y="216" width="356" height="34" rx="5" fill="#f87171" opacity=".12" stroke="#f87171"/>
+        <text x="40" y="238" class="tiny" fill="#f87171">total = 62,861 BTUH</text>
+
+        <rect x="420" y="40" width="454" height="140" rx="8" class="box"/>
+        <text x="436" y="62" class="tiny m" fill="#2dd4bf">conversions</text>
+        <text x="436" y="84" class="tiny" fill="#8aa0bd">BTUH = watts × 3.412</text>
+        <text x="436" y="104" class="tiny" fill="#8aa0bd">tons = BTUH ÷ 12,000</text>
+        <text x="436" y="124" class="tiny" fill="#8aa0bd">62,861 ÷ 12,000 = 5.24 tons</text>
+        <text x="436" y="150" class="tiny" fill="#f5b544">× 1.5 margin → 7.86 tons of cooling</text>
+        <text x="436" y="168" class="tiny" fill="#6c7f9c">the margin is for errors and for growth</text>
+
+        <text x="420" y="212" class="tiny m" fill="#f87171">why the margin is not padding</text>
+        <text x="420" y="226" class="tiny" fill="#8aa0bd">Your server count grows, your labels are maxima, and your</text>
+        <text x="420" y="240" class="tiny" fill="#8aa0bd">HVAC model may be a decade out of date. A plant sized exactly</text>
+        <text x="420" y="254" class="tiny" fill="#8aa0bd">to today's estimate is one you outgrow before it is paid for.</text>
+
+        <rect x="26" y="270" width="848" height="44" rx="7" class="box"/>
+        <text x="42" y="290" class="tiny" fill="#8aa0bd">Sanity check: if the HVAC number and your number disagree by more than a little, find out why <tspan fill="#f5b544">before</tspan></text>
+        <text x="42" y="306" class="tiny" fill="#8aa0bd">anyone pours concrete. Discrepancies found afterwards are called change orders, and they are expensive.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 141.</b> A heat budget, which is also a power budget in different units. Note that the servers are
+    only 61% of the load — the room and the lights are not rounding errors.</figcaption>
+  </figure>
+  <div class="demo" id="heatcalc">
+    <div class="head"><h4>Live demo · size the cooling</h4><span class="hint">watts in, tons out, with the chapter's 50% margin</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">servers</span>
+        <select id="hservers" aria-label="server count">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <span class="small">× watts each</span>
+        <select id="hwatts" aria-label="watts per server">
+          <option value="250">250 W</option>
+          <option value="450" selected>450 W</option>
+          <option value="700">700 W</option>
+          <option value="1200">1,200 W</option>
+        </select>
+        <span class="small">light fixtures</span>
+        <select id="hfix" aria-label="light fixtures">
+          <option value="0">none</option>
+          <option value="6" selected>6 × 160 W</option>
+          <option value="12">12 × 160 W</option>
+        </select>
+        <span class="small">people</span>
+        <select id="hpeople" aria-label="occupants">
+          <option value="1">1</option>
+          <option value="4" selected>4</option>
+          <option value="10">10</option>
+        </select>
+        <span class="small">envelope</span>
+        <select id="henv" aria-label="envelope load">
+          <option value="10000">10,000 BTUH</option>
+          <option value="20000" selected>20,000 BTUH</option>
+          <option value="40000">40,000 BTUH</option>
+        </select>
+        <span class="small">CRAC installed</span>
+        <select id="hcrac" aria-label="installed cooling">
+          <option value="5">5 tons</option>
+          <option value="10" selected>10 tons</option>
+          <option value="15">15 tons</option>
+          <option value="20">20 tons</option>
+        </select>
+      </div>
+      <div class="demoout" id="heatout"></div>
+    </div>
+  </div>
+  <h3>Hot aisles and cold aisles</h3>
+  <p>
+    Layout is the cheapest cooling upgrade available. In a traditional raised-floor room with a CRAC, cold air enters the
+    plenum under the floor, rises through perforated tiles, cools the equipment, and returns via ducts at the ceiling.
+    Place racks and tiles at random and you get an even temperature distribution — comfortable for people, badly optimised
+    for computers. The improvement is to alternate <b>cold aisles</b> (perforated tiles) with <b>hot aisles</b> (no tiles),
+    arranging racks so that equipment draws from a cold aisle and exhausts into a hot one. Adjacent racks therefore sit
+    exhaust-to-exhaust.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="Bird's eye view of alternating hot and cold aisles: rows of racks facing cold aisles with perforated tiles, exhausting into hot aisles, with power under cold aisles and network cabling under hot aisles">
+      <defs><marker id="arw43" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">bird’s eye: cold in the front, hot out the back, rows paired exhaust to exhaust</text>
+
+        <rect x="26" y="36" width="848" height="34" rx="4" fill="#38bdf8" opacity=".1" stroke="#38bdf8"/>
+        <text x="450" y="58" class="tiny m" text-anchor="middle" fill="#38bdf8">cold aisle — perforated tiles, no cable trays underneath</text>
+
+        <g>
+          <rect x="26" y="78" width="150" height="46" rx="3" class="box"/><text x="101" y="106" class="tiny" text-anchor="middle">rack</text>
+          <rect x="188" y="78" width="150" height="46" rx="3" class="box"/><text x="263" y="106" class="tiny" text-anchor="middle">rack</text>
+          <rect x="350" y="78" width="150" height="46" rx="3" class="box"/><text x="425" y="106" class="tiny" text-anchor="middle">rack</text>
+          <rect x="512" y="78" width="150" height="46" rx="3" class="box"/><text x="587" y="106" class="tiny" text-anchor="middle">rack</text>
+          <rect x="674" y="78" width="150" height="46" rx="3" class="box"/><text x="749" y="106" class="tiny" text-anchor="middle">rack</text>
+          <text x="838" y="106" class="tiny" fill="#6c7f9c">intakes face ↓</text>
+        </g>
+
+        <rect x="26" y="132" width="848" height="34" rx="4" fill="#f87171" opacity=".1" stroke="#f87171"/>
+        <text x="450" y="154" class="tiny m" text-anchor="middle" fill="#f87171">hot aisle — exhausts back to back, network cabling overhead</text>
+
+        <g>
+          <rect x="26" y="174" width="150" height="46" rx="3" class="box"/><text x="101" y="202" class="tiny" text-anchor="middle">rack</text>
+          <rect x="188" y="174" width="150" height="46" rx="3" class="box"/><text x="263" y="202" class="tiny" text-anchor="middle">rack</text>
+          <rect x="350" y="174" width="150" height="46" rx="3" class="box"/><text x="425" y="202" class="tiny" text-anchor="middle">rack</text>
+          <rect x="512" y="174" width="150" height="46" rx="3" class="box"/><text x="587" y="202" class="tiny" text-anchor="middle">rack</text>
+          <rect x="674" y="174" width="150" height="46" rx="3" class="box"/><text x="749" y="202" class="tiny" text-anchor="middle">rack</text>
+        </g>
+
+        <rect x="26" y="236" width="848" height="34" rx="4" fill="#38bdf8" opacity=".1" stroke="#38bdf8"/>
+        <text x="450" y="258" class="tiny m" text-anchor="middle" fill="#38bdf8">cold aisle — the next pair of rows begins here</text>
+
+        <text x="26" y="296" class="tiny m" fill="#f5b544">the plumbing rule</text>
+        <text x="176" y="296" class="tiny" fill="#8aa0bd">If you must run cabling under the floor: power under the cold aisles, network under the hot aisles.</text>
+        <text x="26" y="314" class="tiny" fill="#6c7f9c">Measure the result with an infrared thermometer at the inlet of a rack, top and bottom — the top is usually warmer.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 142.</b> The aisle layout the chapter calls the most common and effective strategy. An infrared
+    thermometer (the Fluke 62 is the book's example, around $100) turns “it feels cooler” into a measurement.</figcaption>
+  </figure>
+  <p>
+    Properly implemented, the aisles are noticeably cold and hot, and every intake breathes cold air instead of another
+    server's exhaust. Rooms without a raised floor can use in-row cooling units — skinny devices that sit between racks, as
+    APC makes — and both CRAC and in-row units need a way to dump heat outdoors, usually a refrigerant loop carrying it out
+    of the building.
+  </p>
+  <h3>Humidity and environmental monitoring</h3>
+  <p>
+    ASHRAE's 2012 guidance puts humidity at <b>8–60%</b>. Below that, static electricity becomes a problem — recent testing
+    showed little operational difference between 8% and the older 25% floor, which is why the minimum moved — and above it,
+    condensation forms on circuit boards, causing shorts and oxidation. Depending on where you are, that means
+    humidification, dehumidification, or both.
+  </p>
+  <p>
+    Finally, watch the room when you are not in it. If you support something mission-critical, monitor temperature, noise
+    and power continuously: arriving on Monday to a pool of melted plastic is a memorable way to learn this lesson.
+    Sensaphone's boxes are the book's recommendation — inexpensive units that watch those variables and phone or text you
+    when something goes wrong. This is chapter 28's argument at the physical layer: the check nobody runs is the check that
+    fails silently.
+  </p>
+</section>
+
+<section id="tiers">
+  <h2><span class="num">30.4</span>Reliability tiers</h2>
+  <p class="section-lead">N, N+1 and 2N are the vocabulary; the nines are the arithmetic; and neither one is an architecture.</p>
+  <p>
+    The Uptime Institute, a commercial certifier, classifies facilities in four tiers. The shorthand is worth learning even
+    if you never pay for a certificate: <b>N</b> means just enough of something to meet normal need, <b>N+1</b> means one
+    spare, and <b>2N</b> means every device has its own spare. The highest tier also requires
+    <b>compartmentalisation</b>: groups of systems powered and cooled so that the failure of one group cannot touch another.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tier</th><th>Generators</th><th>UPSs</th><th>Power feeds</th><th>HVAC</th><th>Availability</th><th>Downtime/year</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>none</td><td>N</td><td>single</td><td>N</td><td>99.671%</td><td>≈ 28.8 hours</td></tr>
+        <tr><td>2</td><td>N</td><td>N+1</td><td>single</td><td>N+1</td><td>99.741%</td><td>≈ 22.7 hours</td></tr>
+        <tr><td>3</td><td>N+1</td><td>N+1</td><td>dual, switchable</td><td>N+1</td><td>99.982%</td><td>≈ 1.6 hours</td></tr>
+        <tr><td>4</td><td>2N</td><td>2N</td><td>dual, simultaneous</td><td>2N</td><td>99.995%</td><td>≈ 26 minutes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    99.671% sounds impressive until it becomes nearly 29 hours a year; 99.995% is 26 minutes. This is the sanity check to
+    apply to any “five nines” promise, and to your own SLA: multiply by 525,600 minutes and see what you have actually
+    bought.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="The four tiers as a ladder, with redundancy increasing and annual downtime falling from 28.8 hours to 26 minutes">
+      <defs><marker id="arw44" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">redundancy bought, downtime avoided — on a log-ish scale of consequence</text>
+
+        <rect x="26" y="234" width="840" height="34" rx="5" fill="#6c7f9c" opacity=".12" stroke="#6c7f9c"/>
+        <text x="42" y="256" class="tiny" fill="#8aa0bd">Tier 1 · UPS only (N) · single feed · 99.671% → 28.8 hours down per year</text>
+
+        <rect x="26" y="190" width="840" height="34" rx="5" fill="#38bdf8" opacity=".1" stroke="#38bdf8"/>
+        <text x="42" y="212" class="tiny" fill="#8aa0bd">Tier 2 · generator (N) · UPS (N+1) · HVAC (N+1) · 99.741% → 22.7 hours per year</text>
+
+        <rect x="26" y="146" width="840" height="34" rx="5" fill="#a78bfa" opacity=".1" stroke="#a78bfa"/>
+        <text x="42" y="168" class="tiny" fill="#8aa0bd">Tier 3 · generator (N+1) · dual switchable feeds · 99.982% → 1.6 hours per year</text>
+
+        <rect x="26" y="102" width="840" height="34" rx="5" fill="#4ade80" opacity=".12" stroke="#4ade80"/>
+        <text x="42" y="124" class="tiny" fill="#4ade80">Tier 4 · everything 2N · dual simultaneous feeds · compartmentalised · 99.995% → 26 minutes</text>
+
+        <line x1="46" y1="234" x2="46" y2="102" stroke="#8aa0bd" marker-end="url(#arw44)"/>
+
+        <text x="26" y="296" class="tiny m" fill="#f5b544">the caveat that outranks the table</text>
+        <text x="26" y="316" class="tiny" fill="#8aa0bd">No redundancy survives poor administration or a bad architecture. The data center is necessary, never sufficient.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 143.</b> The tiers, with the annual downtime each one corresponds to. Most organisations use the
+    vocabulary without buying the certificate — the value is the shared language and the assessment method, not the
+    plaque.</figcaption>
+  </figure>
+  <div class="demo" id="tierdemo">
+    <div class="head"><h4>Live demo · how many nines did you buy?</h4><span class="hint">turn an availability target into time, and a tier into a target</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">availability target</span>
+        <select id="tieravail" aria-label="availability target">
+          <option value="99.671">99.671% — tier 1</option>
+          <option value="99.741">99.741% — tier 2</option>
+          <option value="99.982">99.982% — tier 3</option>
+          <option value="99.995" selected>99.995% — tier 4</option>
+          <option value="99.9">99.9% — a typical SLA</option>
+          <option value="99.99">99.99% — four nines</option>
+          <option value="99.999">99.999% — five nines</option>
+        </select>
+      </div>
+      <div id="tiertable" class="tablewrap"></div>
+    </div>
+  </div>
+</section>
+
+<section id="dcsecurity">
+  <h2><span class="num">30.5</span>Data center security</h2>
+  <p class="section-lead">Physical security is at least as important as the environmental kind, and it is layered like
+  everything else in this book.</p>
+  <p>
+    Consider both natural threats — fire, flood, earthquake, storm — and human ones, from competitors to criminals. A
+    layered approach ensures that a single lapse does not become a catastrophe. The layers, from outside in:
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="Four security layers: location, a fenced perimeter 25 feet out, facility access with guard and multifactor badges, and rack-level cages with per-rack video">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">each layer assumes the one outside it has already failed</text>
+
+        <rect x="26" y="38" width="848" height="252" rx="12" fill="#38bdf8" opacity=".04" stroke="#38bdf8" stroke-dasharray="4 4"/>
+        <text x="42" y="58" class="tiny m" fill="#38bdf8">1 · location — not in a flood plain, a fire zone, a hurricane track or a fault line</text>
+        <text x="42" y="74" class="tiny" fill="#6c7f9c">and not next to an airport, a freeway, a refinery or a tank farm; check USGS and the Uptime Institute risk map</text>
+
+        <rect x="52" y="90" width="796" height="186" rx="10" fill="#a78bfa" opacity=".05" stroke="#a78bfa"/>
+        <text x="68" y="110" class="tiny m" fill="#a78bfa">2 · perimeter — fence at least 25 ft from the building</text>
+        <text x="68" y="126" class="tiny" fill="#6c7f9c">guard or multifactor badge on the gate; no vehicle within 25 ft of the wall; video over 100% of the perimeter, gates, driveways, parking, roofs</text>
+
+        <rect x="78" y="140" width="744" height="122" rx="9" fill="#f5b544" opacity=".05" stroke="#f5b544"/>
+        <text x="94" y="160" class="tiny m" fill="#f5b544">3 · facility — guard plus multifactor badge, possibly biometric</text>
+        <text x="94" y="176" class="tiny" fill="#6c7f9c">enrol authorised people before their first visit; unmarked building, no signage naming the company or the data center</text>
+
+        <rect x="104" y="190" width="692" height="58" rx="8" fill="#4ade80" opacity=".06" stroke="#4ade80"/>
+        <text x="120" y="210" class="tiny m" fill="#4ade80">4 · rack or cage — shared facilities mean your neighbours are inside the fence</text>
+        <text x="120" y="228" class="tiny" fill="#6c7f9c">per-rack badge (card + fingerprint), per-rack video, and a lock that is not the same key as everyone else’s</text>
+        <text x="120" y="242" class="tiny" fill="#f87171">“I’m here to fix the air conditioning” is the oldest sentence in physical security</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 144.</b> The layers, and the sentence that defeats them. Unless the guard can confirm that somebody
+    authorised the visit, the vendor at the door is turned away — no exceptions, no courtesy.</figcaption>
+  </figure>
+  <p>
+    <b>Location</b> is the layer you cannot retrofit. Avoid regions prone to forest fire, tornado, hurricane, earthquake or
+    flood, and for the same reason avoid man-made hazard zones: airports, freeways, refineries, tank farms. The USGS
+    publishes earthquake probabilities and the Uptime Institute publishes a composite risk map; a facility will be your home
+    for a long time, so the research is cheap relative to the mistake.
+  </p>
+  <p>
+    <b>Perimeter</b> is about making a targeted attack inconvenient: a fence at least 25 feet from the building on all
+    sides, gate access controlled by a guard or a multifactor badge, no vehicles within 25 feet of the wall, continuous
+    video covering every gate, driveway, car park and roof. The building should be unmarked — no sign announcing the company,
+    and certainly none announcing a data center.
+  </p>
+  <p>
+    <b>Facility access</b> means a guard and multifactor badges, possibly including a biometric. Ideally people are enrolled
+    in the access-control system before they ever arrive; if not, the guard needs a vetting process that confirms identity
+    <i>and</i> what the person is allowed to do. The hardest case to train is the plausible vendor who has come to fix the
+    air conditioning: if nobody can confirm the visit was requested, the answer is no.
+  </p>
+  <p>
+    <b>Rack access</b> matters because large facilities are often shared. That is cost-effective and it means your equipment
+    lives behind the same fence as strangers: lock each rack or cage, require multifactor access, and put a camera on each
+    one. Colocation is a trust relationship with a landlord, and the lock is how you enforce the part of it you can.
+  </p>
+</section>
+
+<section id="dctools">
+  <h2><span class="num">30.6</span>The data center tool box</h2>
+  <p class="section-lead">A hardware kit you assemble once, and then thank yourself for at 2 a.m.</p>
+  <p>
+    If you work in a data center regularly, keep your own tools. Borrowed tools go missing, site tools are locked in a cage
+    belonging to the last person who needed them, and none of that is an excuse to strip a screw with a knife blade. Assemble
+    it once, label it, and carry it.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Category</th><th>Items</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Fasteners</b></td>
+          <td>hex (Allen) keys, Torx drivers, Phillips #0–#2, flat-blade 1/8″–5/16″, a socket set, pliers</td>
+          <td>Server and rack hardware uses all of them, and none of the racks agree on which.</td>
+        </tr>
+        <tr>
+          <td><b>Percussive persuasion</b></td>
+          <td>small ball-peen hammer</td>
+          <td>Rack rails, cage nuts, and the occasional stuck latch. Gently.</td>
+        </tr>
+        <tr>
+          <td><b>Cutting and marking</b></td>
+          <td>scissors, utility knife, tape measure, marker</td>
+          <td>Cable management is cutting and labelling, mostly.</td>
+        </tr>
+        <tr>
+          <td><b>Seeing</b></td>
+          <td>LED torch, head torch, stud finder, borescope (e.g. a SeeSnake), dentist's mirror</td>
+          <td>The back of a rack is dark and the serial number plate faces the wall.</td>
+        </tr>
+        <tr>
+          <td><b>Measuring</b></td>
+          <td>digital multimeter, clamp ammeter, infrared thermometer</td>
+          <td>Confirm the circuit is dead; measure the real load; measure the inlet temperature (chapter 30.2 and 30.3).</td>
+        </tr>
+        <tr>
+          <td><b>Network</b></td>
+          <td>RJ-45 crimper, spare Cat 5/6A patch cables including a crossover, spare connectors</td>
+          <td>A cable is the fastest thing to swap and the most common thing to be wrong.</td>
+        </tr>
+        <tr>
+          <td><b>Power</b></td>
+          <td>spare power cords (C13/C14, C19/C20), wire stripper, spare fuses</td>
+          <td>Racks always contain one device with the wrong cord, and it is never the one you brought.</td>
+        </tr>
+        <tr>
+          <td><b>ESD and cleaning</b></td>
+          <td>anti-static wrist strap, Q-tips, pickup wand, compressed air</td>
+          <td>Dust is a thermal problem; static is a warranty problem.</td>
+        </tr>
+        <tr>
+          <td><b>Human maintenance</b></td>
+          <td>first-aid kit, emergency contact list, water, coffee</td>
+          <td>You are the tool that has to keep working.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The chapter's list ends with a microbrew, which is either a joke about the end of a long cutover or a comment on the
+    kind of teams who keep good tool kits. Both readings are probably intended.
+  </p>
+</section>
+
+<section id="dcreading">
+  <h2><span class="num">30.7</span>Recommended reading</h2>
+  <p class="section-lead">Where to go when the room is your problem.</p>
+  <ul>
+    <li>
+      <b>ASHRAE, <i>Thermal Guidelines for Data Processing Environments</i>, 3rd edition (2012).</b> The source of the
+      temperature and humidity envelopes quoted in this chapter, and the document your HVAC engineers will already know.
+    </li>
+    <li>
+      <b>ANSI/TIA-942.</b> The telecommunications infrastructure standard for data centers — cabling, spaces, and the
+      redundancy vocabulary that overlaps with the Uptime tiers.
+    </li>
+    <li>
+      <b>datacenters.lbl.gov.</b> The US Department of Energy's Center of Expertise for Energy Efficiency in Data Centers:
+      measurements, case studies, and the efficiency argument in far more depth than one chapter allows.
+    </li>
+  </ul>
+  <div class="callout">
+    <div class="ct">Where this connects</div>
+    <p>
+      Chapter 30 is the only chapter in this book that is mostly about concrete, and it still rhymes with the rest.
+      The <b>PUE</b> discussion is chapter 28's monitoring argument at building scale: measure at the aisle, the rack and the
+      device, or you are guessing. The <b>heat budget</b> is chapter 29's performance work in a different unit — watts in,
+      watts out, and a limit you can compute. The <b>UPS and generator</b> advice is chapter 20's fault-tolerance thinking
+      moved one layer down: a component you have not tested is a component you do not have. And the <b>tool box</b> is the
+      same habit as every checklist in this book — the professional difference is rarely knowledge, it is preparation.
+    </p>
+    <p>
+      If your servers live in somebody else's building, most of this chapter is still yours to read: you own the racks, the
+      power budget you were sold, the aisle discipline inside your cages, and the question you ask before signing — how is it
+      cooled, how is it powered, and what happens on the day the utility fails?
+    </p>
+  </div>
+</section>
+
+
 <section id="lab">
   <h2><span class="num">LIVE DEMO</span>Shell lab — practice the chapter's commands</h2>
   <p class="section-lead">
@@ -30393,22 +31164,22 @@ Overhead  Shared Object            Symbol
 </section>
 
 <section id="quiz">
-  <h2><span class="num">SELF-CHECK</span>One hundred and forty-five questions, twenty-nine chapters</h2>
+  <h2><span class="num">SELF-CHECK</span>One hundred and fifty questions, thirty chapters</h2>
   <p class="section-lead">If these are easy, the chapter did its job.</p>
   <div class="demo">
-    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 145</span></div>
+    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 150</span></div>
     <div class="body" id="quizbody"></div>
   </div>
 </section>
 
 <footer>
   <p>
-    <strong>About this page.</strong> An independent study summary of Chapters 1–29 — “Where to Start”,
+    <strong>About this page.</strong> An independent study summary of Chapters 1–30 — “Where to Start”,
     “Booting and System Management Daemons”, “Access Control and Rootly Powers”, “Process Control”,
     “The Filesystem”, “Software Installation and Management”, “Scripting and the Shell”, “User Management”,
-    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security”, “Monitoring” and “Performance Analysis” — from <em>UNIX and Linux System Administration
+    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security”, “Monitoring”, “Performance Analysis” and “Data Center Basics” — from <em>UNIX and Linux System Administration
     Handbook</em>, 5th edition (Nemeth, Snyder, Hein, Whaley, Mackin; Addison-Wesley Professional, 2017),
-    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1090.
+    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1104.
   </p>
   <p>
     The prose here is written for this page rather than excerpted from the book, and the diagrams are
@@ -30548,7 +31319,24 @@ Overhead  Shared Object            Symbol
   cfq, deadline and noop · /sys/block/sda/queue/scheduler and elevator= · perf_events, linux-tools, perf top and its
   columns · triage: ps auxww, the 50% rule, more than two or three at 10%, uptime, vmstat paging, disk traffic without
   paging, kill -STOP and -CONT, renice, ionice -c 3, ulimit -m and its kilobyte units · network overload and the
-  synchronised cron job · slow NFS, Kerberos and DNS, gethostent, forward and reverse lookups · the recommended reading.</p>
+  synchronised cron job · slow NFS, Kerberos and DNS, gethostent, forward and reverse lookups · the recommended reading.<br>
+  Chapter 30: data center basics · the six components: secure space, racks, power and standby power, cooling, connectivity,
+  on-site staff · the shotgun marriage of IT and facilities · the raised floor used for power feeds and cooled air only ·
+  overhead copper and fibre · 19-inch single-rail telco racks, two back to back · Chatsworth Products · UPSs and their
+  Ethernet/USB monitoring cables · clean shutdowns · generators from 5 kW to 2,500 kW, 72 hours of fuel, multiple fuel
+  suppliers, redundant feeds · winter diesel/Jet A-1 and algicide · six-month tests and annual preventive maintenance · plan
+  power per rack, not per square metre · Table 30.1 tiers 40/25/20/16/12/8/6 kW · zone by power tier · kVA = kW / 0.85 ·
+  measure the real draw with a Kill A Watt or a clamp ammeter · PUE = facility / IT, 1.4 or better, 2.0–3.0 a decade ago,
+  Google at 1.12 · why efficient servers raise PUE · meter at aisle, rack and device · power cost and cheap hydro ·
+  switched PDUs for remote power cycling · ASHRAE 18–27 °C inlet, 8–60% relative humidity · load components: envelope,
+  gear, lights, people · 3.412 BTUH per watt · the 25 × 450 W worked example: 62,861 BTUH, 5.24 tons, 7.86 with margin ·
+  Fluke 902 and Fluke 62 · hot and cold aisles, perforated tiles, exhausts back to back · power under cold aisles, network
+  under hot · in-row cooling without a raised floor · CRAC refrigerant loops · Sensaphone environmental monitoring ·
+  uptime tiers Table 30.2: N, N+1, 2N · 99.671% versus 99.995%, 29 hours versus 26 minutes · compartmentalisation ·
+  Uptime Institute certification of design, construction and operations · site selection: fire, tornado, hurricane,
+  earthquake, flood, airports, freeways, refineries, tank farms · USGS and Uptime risk maps · fence at least 25 ft out ·
+  100% perimeter video including roofs · unmarked buildings · guards, multifactor badges, pre-enrolled visitors · the
+  unannounced vendor · per-rack cages and cameras · the tool box in Table 30.3 · the recommended reading.</p>
 </footer>
 
 </div>
@@ -31470,6 +32258,26 @@ const quiz = [
    a:['The CPU is throttled','A dependency is slow: DNS, NFS, Kerberos or LDAP lookups that block — forward and reverse DNS misconfiguration explains a surprising number of these','The disk is failing','The kernel needs tuning'],
    correct:1,
    why:'Systems consult remote services constantly, and a resolver that does not answer adds its timeout to every command that resolves a name. Measure the dependency — time getent hosts, check /etc/resolv.conf — before tuning the host, which is not where the problem is.'},
+  {q:'A raised floor in a data center should be used for exactly two things. Which two?',
+   a:['Cable management and airflow','Hiding electrical feeds and distributing cooled air — copper and fibre go in overhead raceways','Cooling and water piping','Aesthetics and access to the plenum'],
+   correct:1,
+   why:'Running network cabling under the floor is what produces the rat\'s nest nobody can trace. Power feeds and cooled air belong below; copper and fibre belong overhead in raceways designed for them, where you can see them and are therefore motivated to keep them tidy.'},
+  {q:'Why does a data center need both a UPS and a generator?',
+   a:['The UPS is a legal requirement and the generator is a courtesy','The UPS bridges the seconds until the generator starts and covers short outages, giving hosts time to shut down cleanly; the generator carries the load for as long as fuel lasts — plan on 72 hours','The generator is only for the cooling plant','They are redundant copies of the same function'],
+   correct:1,
+   why:'UPS runtime is minutes to a couple of hours; generator runtime is limited by fuel, and the chapter\'s planning figure is 72 hours. A UPS alone does not survive a multi-day utility outage, and a generator alone does not survive the ten seconds before it comes online. Also test the generator — every six months, with preventive maintenance annually.'},
+  {q:'A facility pulls 140 kW at the meter and its IT equipment draws 100 kW. What is its PUE, and what does improving server efficiency do to it?',
+   a:['1.4, and replacing servers with efficient ones lowers the PUE','1.4, and replacing servers with efficient ones makes the PUE worse — the IT load falls while the cooling and other overhead stay roughly the same','0.71, and efficiency has no effect','2.4, and efficiency improves it'],
+   correct:1,
+   why:'PUE = total facility power / IT power = 140/100 = 1.4, which is the good-modern end of the scale. If the servers use less power, the IT number shrinks faster than the overhead does, so the ratio rises even though the bill falls. PUE measures the plant, not the servers.'},
+  {q:'Why does 1 W of server power become about 3.412 BTUH of cooling load?',
+   a:['Because of losses in the power supply','Because practically all electrical energy a computer consumes ends up as heat, and 1 W equals 3.412 BTU per hour — so the heat budget is a power budget in different units','Because the fans add energy to the air','Because alternating current is less efficient than direct current'],
+   correct:1,
+   why:'That is the whole insight: watts in, BTUH out, at 3.412. Divide BTUH by 12,000 for tons, then add about 50% for growth and error — which is how 62,861 BTUH becomes 5.24 tons and then 7.86 tons of installed cooling.'},
+  {q:'What distinguishes a Tier 4 facility from a Tier 3 one, and what does the extra cost buy?',
+   a:['Tier 4 adds a second generator; the difference is roughly 29 hours a year','Tier 4 requires 2N power and cooling, dual simultaneously active feeds and compartmentalisation — taking downtime from about 1.6 hours to about 26 minutes a year','Tier 4 is a marketing label with no technical definition','Tier 4 means the facility is certified by ISO rather than Uptime'],
+   correct:1,
+   why:'Tier 3 is N+1 with dual switchable feeds, about 99.982%; Tier 4 is 2N everywhere with dual simultaneous feeds and compartmentalisation, 99.995% — 26 minutes. The certifier is the Uptime Institute, which certifies design, construction and operations; and no tier survives bad administration.'},
 ];
 
 
@@ -38620,6 +39428,234 @@ quiz.forEach((item, i) => {
   }
 
   caseEl.addEventListener('change', render);
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 30 · kW, kVA, PUE and the power bill ---------- */
+(function(){
+  const racksEl = document.getElementById('kvaracks');
+  const tierEl  = document.getElementById('kvatier');
+  const loadEl  = document.getElementById('kvaload');
+  const pueEl   = document.getElementById('kvapue');
+  const outEl   = document.getElementById('kvaout');
+  if(!racksEl || !outEl) return;
+
+  const ups = [10,15,20,30,40,60,80,100,120,160,200,250,300,400,500,600,750,1000,1200];
+
+  function kw(n){ return n.toFixed(n >= 100 ? 0 : 1) + ' kW'; }
+
+  function render(){
+    const racks = Number(racksEl.value);
+    const perRack = Number(tierEl.value);
+    const load = Number(loadEl.value) / 100;
+    const pue = Number(pueEl.value);
+
+    const it = racks * perRack * load;            // kW actually drawn
+    const kva = it / 0.85;                        // book's rule of thumb
+    const facility = it * pue;
+    const overhead = facility - it;
+
+    let pick = null;
+    for(const u of ups){ if(u >= kva){ pick = u; break; } }
+
+    const kwh = facility * 8760;
+    const cost = kwh * 0.20;                      // $ per kWh — edit for your tariff
+
+    const lines = [];
+    lines.push(racks + ' racks × ' + perRack + ' kW label × ' + (load * 100) + '% = ' + kw(it) + ' of real IT load');
+    lines.push('  (that is ' + kw(perRack * load) + ' per rack, which is the number to plan with — not square metres)');
+    lines.push('');
+    lines.push('kVA = kW / 0.85 → ' + kw(it) + ' / 0.85 = ' + kva.toFixed(1) + ' kVA');
+    if(pick){
+      lines.push('  smallest standard UPS that covers it: ' + pick + ' kVA');
+      lines.push('  N+1 for that UPS means two of them: 2 × ' + pick + ' kVA');
+    } else {
+      lines.push('  no single standard UPS covers this: split the room across several modules,');
+      lines.push('  each with its own N+1 pair. Ask facilities how the room is actually segmented.');
+    }
+    lines.push('');
+    lines.push('facility power at PUE ' + pue + ': ' + kw(facility) + '  (IT ' + kw(it) + ' + overhead ' + kw(overhead) + ')');
+    lines.push('  overhead is ' + (pue > 0 ? ((overhead / facility) * 100).toFixed(0) : 0) + '% of the bill and computes nothing');
+    lines.push('  annual energy: ' + Math.round(kwh).toLocaleString('en-US') + ' kWh');
+    lines.push('  annual cost at $0.20/kWh: $' + Math.round(cost).toLocaleString('en-US'));
+    lines.push('  the same energy at a cheap hydro site ($0.06/kWh): $' + Math.round(kwh * 0.06).toLocaleString('en-US'));
+    lines.push('');
+
+    if(load >= 0.9){
+      lines.push('warning: you are sizing to the label. Nameplate watts are maxima; measured draw is usually well below.');
+      lines.push('  Size on the meter (Kill A Watt, clamp ammeter) or you will buy a UPS nobody needs.');
+    } else {
+      lines.push('note: the ' + kw(perRack) + ' tier is a planning allowance, not a measurement. Confirm it with a meter.');
+    }
+    if(pue >= 1.8){
+      lines.push('note: at PUE ' + pue + ' you are paying for roughly as much overhead as IT. Cooling and airflow are the place to look.');
+    }
+    if(pick && kva > 0.8 * pick && kva <= pick){
+      lines.push('note: ' + pick + ' kVA leaves almost no headroom; the next size up is cheaper than a capacity incident.');
+    }
+    lines.push('reminder: improve server efficiency and the IT load falls — so PUE goes <i>up</i> while the bill goes down.');
+
+    outEl.innerHTML = lines.join('\n');
+  }
+
+  [racksEl, tierEl, loadEl, pueEl].forEach(function(el){ el.addEventListener('change', render); });
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 30 · cooling load calculator ---------- */
+(function(){
+  const serversEl = document.getElementById('hservers');
+  const wattsEl   = document.getElementById('hwatts');
+  const fixEl     = document.getElementById('hfix');
+  const peopleEl  = document.getElementById('hpeople');
+  const envEl     = document.getElementById('henv');
+  const cracEl    = document.getElementById('hcrac');
+  const outEl     = document.getElementById('heatout');
+  if(!serversEl || !outEl) return;
+
+  const BTUH_PER_W = 3.412;
+  const BTUH_PER_TON = 12000;
+  const MARGIN = 1.5;
+
+  function n(x){ return Math.round(x).toLocaleString('en-US'); }
+
+  function render(){
+    const servers = Number(serversEl.value);
+    const watts = Number(wattsEl.value);
+    const fixtures = Number(fixEl.value);
+    const people = Number(peopleEl.value);
+    const env = Number(envEl.value);
+    const crac = Number(cracEl.value);
+
+    const gearW = servers * watts;
+    const lightW = fixtures * 160;
+    const gearBTUH = gearW * BTUH_PER_W;
+    const lightBTUH = lightW * BTUH_PER_W;
+    const peopleBTUH = people * 300;
+    const total = gearBTUH + lightBTUH + peopleBTUH + env;
+    const tons = total / BTUH_PER_TON;
+    const sized = tons * MARGIN;
+    const headroom = crac - sized;
+
+    const lines = [];
+    lines.push('heat sources, in BTUH');
+    lines.push('  gear     ' + n(servers) + ' × ' + watts + ' W × 3.412 = ' + n(gearBTUH) + '   (' + n(gearW) + ' W)');
+    lines.push('  lights   ' + fixtures + ' × 160 W × 3.412 = ' + n(lightBTUH));
+    lines.push('  people   ' + people + ' × 300 BTUH      = ' + n(peopleBTUH));
+    lines.push('  envelope (HVAC estimate)     = ' + n(env));
+    lines.push('  ---------------------------------------------------');
+    lines.push('  total                        = ' + n(total) + ' BTUH');
+    lines.push('');
+    lines.push('tons = BTUH / 12,000 = ' + n(total) + ' / 12,000 = ' + tons.toFixed(2) + ' tons');
+    lines.push('with the 50% margin: ' + tons.toFixed(2) + ' × 1.5 = ' + sized.toFixed(2) + ' tons to install');
+    lines.push('');
+    lines.push('installed cooling: ' + crac + ' tons  →  ' +
+      (headroom >= 0 ? 'headroom ' + headroom.toFixed(2) + ' tons' : 'SHORT by ' + Math.abs(headroom).toFixed(2) + ' tons'));
+    lines.push('  the room would run at ' + ((sized / crac) * 100).toFixed(0) + '% of installed capacity in the sized case');
+    lines.push('');
+
+    if(headroom < 0){
+      lines.push('verdict: undersized. On a hot day the room will drift above the ASHRAE inlet range (18–27 °C)');
+      lines.push('  and the gear will either throttle or shut down. Add cooling or remove load — not later, now.');
+    } else if(sized / crac > 0.8){
+      lines.push('verdict: fits, but with little margin. The next rack you install is the one that tips it over.');
+    } else {
+      lines.push('verdict: fits with margin. Re-run this estimate whenever the rack count or the workload changes.');
+    }
+    lines.push('');
+    lines.push('sanity checks: ' + n(gearBTUH) + ' BTUH of gear is ' + ((gearBTUH / total) * 100).toFixed(0) +
+      '% of the load; the room and lights are the rest.');
+    lines.push('  labels are maxima — measure the real draw before you trust the ' + watts + ' W figure.');
+
+    outEl.innerHTML = lines.join('\n');
+  }
+
+  [serversEl, wattsEl, fixEl, peopleEl, envEl, cracEl].forEach(function(el){ el.addEventListener('change', render); });
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 30 · nines into downtime ---------- */
+(function(){
+  const selEl = document.getElementById('tieravail');
+  const outEl = document.getElementById('tiertable');
+  if(!selEl || !outEl) return;
+
+  const YEAR_MIN = 525600;
+
+  function hm(min){
+    if(min >= 1440){
+      const d = Math.floor(min / 1440);
+      const h = Math.round((min - d * 1440) / 60);
+      return d + ' d ' + h + ' h';
+    }
+    if(min >= 60){
+      const h = Math.floor(min / 60);
+      const m = Math.round(min - h * 60);
+      return h + ' h ' + m + ' min';
+    }
+    if(min >= 1) return min.toFixed(1) + ' min';
+    return (min * 60).toFixed(0) + ' s';
+  }
+
+  function tierFor(a){
+    if(a >= 99.995) return { t: '4', note: '2N power and cooling, dual simultaneous feeds, compartmentalised' };
+    if(a >= 99.982) return { t: '3', note: 'N+1 everywhere, dual switchable feeds, concurrently maintainable' };
+    if(a >= 99.741) return { t: '2', note: 'generator plus redundant UPS and HVAC, but one path into the room' };
+    if(a >= 99.671) return { t: '1', note: 'UPS only; a utility outage ends the conversation' };
+    return { t: 'none', note: 'below tier 1 — this is an office with a server in it, and that is fine if you know it' };
+  }
+
+  function render(){
+    const a = Number(selEl.value);
+    const frac = 1 - a / 100;
+    const year = frac * YEAR_MIN;
+    const month = year / 12;
+    const week = year / 52.143;
+    const day = frac * 1440;
+    const dead = a.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+    const ti = tierFor(a);
+
+    const rows = [
+      ['per year',  hm(year),  'what an SLA actually promises'],
+      ['per month', hm(month), 'usually what users experience'],
+      ['per week',  hm(week),  'what an on-call rotation feels'],
+      ['per day',   hm(day),   'what your monitoring budget must cover']
+    ];
+
+    let html = '<table><thead><tr><th>Availability ' + dead + '%</th><th>Allowed downtime</th><th>Read as</th></tr></thead><tbody>';
+    html += '<tr><td><b>per year</b></td><td><b>' + hm(year) + '</b></td><td>525,600 minutes × ' + (frac * 100).toFixed(3) + '%</td></tr>';
+    for(let i = 1; i < rows.length; i++){
+      html += '<tr><td>' + rows[i][0] + '</td><td>' + rows[i][1] + '</td><td>' + rows[i][2] + '</td></tr>';
+    }
+    html += '</tbody></table>';
+
+    let note;
+    if(ti.t === 'none'){
+      note = '<b>No physical tier matches this target.</b> ' + ti.note + '.';
+    } else {
+      note = '<b>The matching physical tier is Tier ' + ti.t + '</b> — ' + ti.note + '.';
+    }
+    if(a >= 99.999){
+      note += ' At five nines the building is not your problem any more: the application, the change process and the humans are.';
+    } else if(a >= 99.995){
+      note += ' Tier 4 is about 26 minutes a year, and it costs accordingly.';
+    } else if(a >= 99.9){
+      note += ' Remember that 99.9% is still about nine hours a year — enough to lose a customer.';
+    }
+
+    outEl.innerHTML = html +
+      '<p class="small" style="margin-top:12px;white-space:normal">' + note + '</p>' +
+      '<p class="small" style="margin-top:8px;white-space:normal;color:#6c7f9c">A certificate is a statement about the plant, not about your operations. ' +
+      'Plenty of Tier 4 rooms have been taken down by a mis-typed change window.</p>';
+  }
+
+  selEl.addEventListener('change', render);
   render();
 })();
 </script>
