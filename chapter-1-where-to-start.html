@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapters 1–28 | UNIX &amp; Linux System Administration Handbook</title>
+<title>Chapters 1–29 | UNIX &amp; Linux System Administration Handbook</title>
 <style>
 :root{
   --bg:#080e19; --bg2:#0b1322; --panel:#101b2d; --panel2:#152238;
@@ -554,6 +554,18 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a href="#snmp"><em>28.9</em>SNMP</a>
     <a href="#monttips"><em>28.10</em>Tips</a>
     <a href="#reading28"><em>28.11</em>Further reading</a>
+    <p>Chapter 29 · Performance</p>
+    <a href="#ch29top"><em>29</em>Overview</a>
+    <a href="#ch29"><em>—</em>The chapter in one screen</a>
+    <a href="#perfphilo"><em>29.1</em>Philosophy</a>
+    <a href="#improve"><em>29.2</em>Ways to improve</a>
+    <a href="#factors"><em>29.3–4</em>Resources &amp; stolen CPU</a>
+    <a href="#method"><em>29.5</em>The method</a>
+    <a href="#checkup"><em>29.6</em>CPU checkup</a>
+    <a href="#memory"><em>29.6</em>Memory</a>
+    <a href="#diskiostat"><em>29.6</em>Disk, sar, perf</a>
+    <a href="#slow"><em>29.7</em>“It got slow”</a>
+    <a href="#reading29"><em>29.8</em>Further reading</a>
     <p>Interactive</p>
     <a href="#lab"><em>&#9654;</em>Shell lab</a>
     <a href="#quiz"><em>?</em>Self-check quiz</a>
@@ -564,10 +576,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
 <div class="wrap">
 
 <header class="hero" id="top">
-  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–28</div>
+  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–29</div>
   <h1>Where to Start <span class="thin">&amp; how a system boots</span></h1>
   <p class="lede">
-    Twenty-eight chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
+    Twenty-nine chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
     orientation briefing, the boot chapter (firmware, GRUB, systemd, rescue), access control (who may do what,
     and how root's powers are handed out), process control (signals, ps, top, /proc, schedulers), the
     filesystem (one namespace, seven file types, the attributes that decide everything), software (PXE,
@@ -589,14 +601,16 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     PKI, SSH keys and tunnels, firewalls and VPNs, the standards worth reading, and the nine-step plan for the day it
     has already happened; and finally monitoring — the harvest-evaluate-act pipeline, the culture that says no host
     goes live unmonitored, Nagios and Icinga and Prometheus, StatsD and Carbon retention, ping and sar and collectd,
-    file-integrity and intrusion detection, SNMP’s MIB tree, and the seven tips that keep an on-call rotation alive.
-    This page is an original study summary of all twenty-eight.
+    file-integrity and intrusion detection, SNMP’s MIB tree, and the seven tips that keep an on-call rotation alive; and finally performance — the four resources and the queues in
+    front of them, stolen CPU cycles, vmstat and mpstat and iostat, paging and the OOM killer, fio and sar and perf,
+    the I/O scheduler, and the triage that answers “my server just got really slow”.
+    This page is an original study summary of all twenty-nine.
   </p>
   <div class="hero-meta">
     <span class="pill">Book: <b>Nemeth · Snyder · Hein · Whaley · Mackin</b></span>
     <span class="pill">Publisher: <b>Addison-Wesley, 2017</b></span>
-    <span class="pill">Pages <b>3–1069</b></span>
-    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11</b></span>
+    <span class="pill">Pages <b>3–1090</b></span>
+    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8</b></span>
   </div>
 </header>
 
@@ -740,6 +754,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a class="toc-card" href="#montplatforms"><span>28.3</span><b>Platforms</b><i>Checkers, time series, charts.</i></a>
     <a class="toc-card" href="#datacollection"><span>28.4</span><b>StatsD &amp; Carbon</b><i>Counters, gauges, retention.</i></a>
     <a class="toc-card" href="#snmp"><span>28.9</span><b>SNMP</b><i>MIBs, OIDs, community strings.</i></a>
+    <a class="toc-card" href="#factors"><span>29.3</span><b>Four resources</b><i>CPU, memory, disk, network.</i></a>
+    <a class="toc-card" href="#checkup"><span>29.6</span><b>Reading the numbers</b><i>vmstat, mpstat, iostat.</i></a>
+    <a class="toc-card" href="#memory"><span>29.6</span><b>Paging</b><i>Soft faults, hard faults, swap.</i></a>
+    <a class="toc-card" href="#slow"><span>29.7</span><b>Triage</b><i>Five questions, in order.</i></a>
   </div>
 </section>
 
@@ -29418,6 +29436,889 @@ iso.3.6.1.4.1.2021.10.1.3.2 = STRING: "0.08"</code></pre>
 </section>
 
 
+<div class="chapband" id="ch29top">
+  <span>Chapter twenty-nine · Section Four</span>
+  <h2>Performance Analysis</h2>
+  <p>Not witchcraft, but science and art: measure before you change anything, change one thing at a time, and remember
+  that the bottleneck is usually the disk. An original study summary of chapter 29 (pages 1070–1090).</p>
+  <div class="meta">
+    <span class="pill">Sections <b>29.1 – 29.8</b></span>
+    <span class="pill">Core idea <b>measure, don't tweak</b></span>
+    <span class="pill">Interactive <b>memory, IOPS, triage</b></span>
+  </div>
+</div>
+
+<section id="ch29">
+  <h2><span class="num">OVERVIEW</span>The chapter in one screen</h2>
+  <p class="section-lead">Performance analysis is often treated as a form of system administration witchcraft. The chapter
+  opens by denying the charge, then spends twenty pages showing what a discipline it actually is.</p>
+  <p>
+    The <b>science</b> half is careful quantitative measurement and the scientific method. The <b>art</b> half is balance:
+    optimising for one application or user usually makes another suffer, and you will not make everyone happy. Nor are
+    today's problems fundamentally new. Systems have become more complex, and the cloud has inserted several layers of
+    abstraction between your server and the hardware that actually provides its CPU cycles and storage, but the baseline
+    determinants of performance — and the abstractions used to measure them — are unchanged.
+  </p>
+  <p>
+    There is one sour joke worth keeping: improvements in system performance correlate strongly with the community's ability
+    to invent applications that consume all of it. The cloud does not exempt you from any of this. If anything, per-minute
+    billing makes operational efficiency a line item, so knowing how to measure and evaluate performance has become more
+    important than ever. The chapter concerns servers; for a laptop the answer to “how do I make it faster?” is usually
+    “buy a newer one”, and users enjoy that answer.
+  </p>
+</section>
+
+<section id="perfphilo">
+  <h2><span class="num">29.1</span>Performance tuning philosophy</h2>
+  <p class="section-lead">There is no magic kernel variable. There is a baseline, one change, and a rollback plan.</p>
+  <p>
+    UNIX and Linux differ from most mainstream operating systems in how much they tell you about themselves: every level
+    generates detailed data, administrators control a wide range of tunables, and the source is usually available when the
+    instrumentation is not enough. That is why performance-conscious sites tend to run them. It does not make tuning easy.
+    Users and administrators alike imagine that the right “magic” would double performance, and it rarely exists.
+  </p>
+  <p>
+    The most persistent fantasy involves tweaking paging and buffer-pool variables. Modern kernels are pretuned to give
+    reasonable — not optimal — performance across a wide range of loads, and optimising for one metric (buffer
+    utilisation, say) tends to distort behaviour against every other metric and load condition. Meanwhile the most serious
+    problems usually live inside applications, not the kernel. Administrators say “it must be a network problem”; developers
+    assume it must be somebody else's subsystem. Given how modern applications are built, many problems can only be solved
+    by developers, administrators, server engineers, DBAs, storage administrators and network architects working together,
+    which is far more productive than “everything looks fine here”.
+  </p>
+  <div class="callout">
+    <b>Take the internet with a tablespoon of salt.</b> For every superficially convincing performance theory there is a
+    chorus of “I increased my buffer cache tenfold like Joe said and it feels much faster!!!” — from people who never ran a
+    controlled experiment. Popularity is not evidence.
+  </div>
+  <p>The chapter's rules of engagement, which are worth memorising because they outrank any specific tool:</p>
+  <ul>
+    <li><b>Collect and review history.</b> If the system was fine a week ago, what changed? Baselines and trends are the
+      first thing to reach for, and logs may already show a hardware problem developing.</li>
+    <li><b>Use the monitoring tools from chapter 28.</b> Trend collection is not optional background; it is the evidence
+      base.</li>
+    <li><b>Tune so that results are comparable to the baseline.</b> A change you cannot measure is a belief.</li>
+    <li><b>Do not intentionally overload systems or networks.</b> The kernel gives each process an illusion of infinite
+      resources; once 100% is in use, maintaining that illusion consumes a sizable fraction of the machine.</li>
+    <li><b>Remember the observer effect.</b> The more you collect, the more you disturb. Routine observation belongs to
+      something light such as <span style="font-family:var(--mono)">sar</span> or
+      <span style="font-family:var(--mono)">vmstat</span>; bring out the heavy tools when those hint at something.</li>
+    <li><b>Change one thing at a time, and write down each change.</b> Observe, record, think, then touch the next knob.</li>
+    <li><b>Always have a rollback plan</b> for the fix that makes things worse — because some of them will.</li>
+  </ul>
+</section>
+
+<section id="improve">
+  <h2><span class="num">29.2</span>Ways to improve performance</h2>
+  <p class="section-lead">In rough order of effectiveness — and note where the list starts.</p>
+  <ol>
+    <li><b>Ensure enough memory.</b> Memory size has an outsized influence, because a shortage turns every allocation into
+      disk I/O. In the cloud, changing the instance size is usually a few clicks, though memory tends to be bundled with
+      other resources into a profile.</li>
+    <li><b>Remove mechanical operations from storage.</b> SSDs deliver large gains precisely because no armature has to
+      move; they can be installed in place of disks, or selected in place of them in a cloud.</li>
+    <li><b>Spread traffic across servers</b> with a load balancer — physical or virtual — using an algorithm such as
+      “most responsive” or round robin. Balancers also add redundancy, and they are close to mandatory if traffic spikes are
+      a possibility.</li>
+    <li><b>Check the configuration</b> of the system and of each application. Spreading data across disks, avoiding
+      on-the-fly DNS lookups, and running multiple server instances can each produce enormous improvements.</li>
+    <li><b>Fix usage problems:</b> too many services at once, inefficient code, batch jobs at excessive priority, big jobs
+      at the wrong time of day — and unwanted daemons at all times of day.</li>
+    <li><b>Organise disks and filesystems</b> so load is balanced and throughput maximised. Databases may want striped RAID;
+      ask the vendor. Choose an appropriate Linux I/O scheduler. Remember that different workloads respond differently to
+      being spread across disks, and that RAID comes in many forms — work out which one, if any, your application wants.</li>
+    <li><b>Monitor the network</b> for saturation and errors; <span style="font-family:var(--mono)">netstat</span> on
+      FreeBSD and <span style="font-family:var(--mono)">ss</span> on Linux have the details.</li>
+    <li><b>Recognise fundamental inadequacy.</b> You cannot tune your way out of a system that was never sized for the
+      demand.</li>
+  </ol>
+  <p>
+    The order is the message. Memory, SSDs and load balancing change outcomes; the rest ranges from noticeable to
+    negligible. Algorithmic and data-structure work produces the biggest wins of all, but unless you own the software that
+    is out of your hands.
+  </p>
+</section>
+
+<section id="factors">
+  <h2><span class="num">29.3</span>Factors that affect performance</h2>
+  <p class="section-lead">Four resources, and one symptom: a process waiting for something it cannot have.</p>
+  <p>
+    Perceived performance is set by the capacity of the system's resources and by how efficiently they are allocated and
+    shared. “Resource” is vague — it can mean a cached context on the CPU die or an entry in the memory controller's address
+    table — but to a first approximation only four matter: <b>CPU utilisation</b> (including stolen cycles), <b>memory</b>,
+    <b>storage I/O</b> and <b>network I/O</b>. If resources remain after every active process has taken what it wants,
+    performance is as good as it gets. If they do not, processes take turns, and the ones that cannot run sit waiting. Time
+    spent waiting is the basic measure of performance degradation.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Four resources with a queue in front of each: run queue for CPU, reclaim for memory, device queue for disk, buffers and bandwidth for network; waiting is the shared symptom">
+      <defs><marker id="arw37" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">every resource has a queue; the queue length is the performance problem</text>
+
+        <rect x="26" y="42" width="196" height="150" rx="9" fill="#38bdf8" opacity=".06" stroke="#38bdf8"/>
+        <text x="124" y="64" class="tiny m" text-anchor="middle" fill="#38bdf8">cpu</text>
+        <text x="124" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">run queue (r in vmstat)</text>
+        <text x="124" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">context switches, interrupts</text>
+        <text x="124" y="122" class="tiny" text-anchor="middle" fill="#8aa0bd">us / sy / st in top</text>
+        <text x="124" y="144" class="tiny" text-anchor="middle" fill="#6c7f9c">symptom: load average &gt; cores,</text>
+        <text x="124" y="160" class="tiny" text-anchor="middle" fill="#6c7f9c">id near zero</text>
+        <text x="124" y="180" class="tiny" text-anchor="middle" fill="#6c7f9c">cure: fewer, better, or more CPUs</text>
+
+        <rect x="240" y="42" width="196" height="150" rx="9" fill="#a78bfa" opacity=".06" stroke="#a78bfa"/>
+        <text x="338" y="64" class="tiny m" text-anchor="middle" fill="#a78bfa">memory</text>
+        <text x="338" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">free pages, reclaim, swap</text>
+        <text x="338" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">si / so, hard faults</text>
+        <text x="338" y="122" class="tiny" text-anchor="middle" fill="#8aa0bd">page-table walks, OOM killer</text>
+        <text x="338" y="144" class="tiny" text-anchor="middle" fill="#6c7f9c">symptom: constant page-outs,</text>
+        <text x="338" y="160" class="tiny" text-anchor="middle" fill="#6c7f9c">everything suddenly slow</text>
+        <text x="338" y="180" class="tiny" text-anchor="middle" fill="#6c7f9c">cure: more RAM, smaller working set</text>
+
+        <rect x="454" y="42" width="196" height="150" rx="9" fill="#f5b544" opacity=".06" stroke="#f5b544"/>
+        <text x="552" y="64" class="tiny m" text-anchor="middle" fill="#f5b544">storage i/o</text>
+        <text x="552" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">device queue, await, %util</text>
+        <text x="552" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">seeks per second (HDD)</text>
+        <text x="552" y="122" class="tiny" text-anchor="middle" fill="#8aa0bd">wa in top / vmstat</text>
+        <text x="552" y="144" class="tiny" text-anchor="middle" fill="#6c7f9c">symptom: wa high, iostat tps at</text>
+        <text x="552" y="160" class="tiny" text-anchor="middle" fill="#6c7f9c">its ceiling</text>
+        <text x="552" y="180" class="tiny" text-anchor="middle" fill="#6c7f9c">cure: SSD, split, cache, tune</text>
+
+        <rect x="668" y="42" width="206" height="150" rx="9" fill="#4ade80" opacity=".06" stroke="#4ade80"/>
+        <text x="771" y="64" class="tiny m" text-anchor="middle" fill="#4ade80">network i/o</text>
+        <text x="771" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">bandwidth, retransmits</text>
+        <text x="771" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">errors, drops</text>
+        <text x="771" y="122" class="tiny" text-anchor="middle" fill="#8aa0bd">ss / netstat, tcpdump</text>
+        <text x="771" y="144" class="tiny" text-anchor="middle" fill="#6c7f9c">symptom: fast locally, slow</text>
+        <text x="771" y="160" class="tiny" text-anchor="middle" fill="#6c7f9c">over the wire</text>
+        <text x="771" y="180" class="tiny" text-anchor="middle" fill="#6c7f9c">cure: segment, spread, upgrade</text>
+
+        <rect x="26" y="208" width="848" height="106" rx="8" class="box"/>
+        <text x="42" y="228" class="tiny m" fill="#f87171">the counter-intuitive part</text>
+        <text x="42" y="248" class="tiny" fill="#8aa0bd">CPU is the resource everyone watches and, in everyday work, one of the least important. A process using 90%+ of its CPU</text>
+        <text x="42" y="264" class="tiny" fill="#8aa0bd">is CPU bound, but a faster CPU only helps if CPU is the constraint. Disk is the usual bottleneck: a seek costs milliseconds,</text>
+        <text x="42" y="280" class="tiny" fill="#8aa0bd">which is millions of CPU instructions, so one disk I/O dwarfs everything else the machine could have done meanwhile.</text>
+        <text x="42" y="300" class="tiny" fill="#6c7f9c">And because of virtual memory, a memory shortage is a disk problem in disguise: pages go out and come back.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 133.</b> The four resources, each with the queue that reveals it and the symptom it produces. The
+    diagnostic question is never “what is busy?” but “what is waiting, and for which of these four?”.</figcaption>
+  </figure>
+  <p>
+    CPU is easy to measure historically because a fixed amount was always available; in dynamically allocated cloud
+    environments even that is no longer true. A process using more than 90% of its allocated CPU is entirely CPU bound and
+    is consuming essentially all the computing power it has. Given infinite amounts of everything else — or a numerical
+    simulation, which needs nothing else — a faster CPU is dramatic. In the everyday world, CPU is relatively unimportant.
+  </p>
+  <p>
+    <b>Disk bandwidth</b> is the common bottleneck, because mechanical disks are mechanical. Locating a block, fetching it
+    and waking the waiting process costs milliseconds, and that delay overshadows every other source of degradation; each
+    access is a stall worth millions of instructions. SSDs are the direct answer. And because of virtual memory, disk and
+    memory are coupled: when physical memory runs short, pages are written out so they can be reused, which makes using
+    memory as expensive as using disk. Avoid the trap by ensuring every system has adequate RAM.
+  </p>
+  <p>
+    <b>Network bandwidth</b> resembles disk bandwidth because latency dominates, but networks are atypical in involving
+    whole communities rather than single machines, and they are especially vulnerable to hardware faults and overloaded
+    servers.
+  </p>
+</section>
+
+<section id="stolen">
+  <h2><span class="num">29.4</span>Stolen CPU cycles</h2>
+  <p class="section-lead">The cloud promises that your server always has the resources it needs. Some of that promise is
+  smoke and mirrors, and Linux will tell you exactly how much.</p>
+  <p>
+    Even in a well-run virtualisation environment, contention is real, and CPU is the resource most often affected. Cycles
+    can go missing in two distinct ways. First, the <b>hypervisor enforces a quota</b> based on the CPU you contracted for:
+    go over it and your virtual machine is throttled, which you fix by buying a larger instance or asking for more
+    allocation. Second, the <b>physical host is oversubscribed</b> — every VM may be under its own quota while there simply
+    are not enough physical cycles to go around. On a cloud provider, the fix can be as crude as stopping and starting the
+    instance so it lands on different hardware; in your own data centre it may mean buying more hosts.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 310" role="img" aria-label="Two virtual machines on one physical host; VM A is at its quota and VM B is starved because the host is oversubscribed, which appears as stolen time in top">
+      <defs><marker id="arw38" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">the same symptom, two different causes — and two different fixes</text>
+
+        <rect x="26" y="42" width="420" height="120" rx="9" fill="#38bdf8" opacity=".05" stroke="#38bdf8"/>
+        <text x="236" y="64" class="tiny m" text-anchor="middle" fill="#38bdf8">your virtual machine</text>
+        <rect x="52" y="78" width="150" height="60" rx="6" class="box"/>
+        <text x="127" y="98" class="tiny" text-anchor="middle">app process</text>
+        <text x="127" y="116" class="tiny" text-anchor="middle" fill="#8aa0bd">wants 100% of a core</text>
+        <rect x="240" y="78" width="180" height="60" rx="6" fill="#f87171" opacity=".07" stroke="#f87171"/>
+        <text x="330" y="98" class="tiny" text-anchor="middle" fill="#f87171">quota: 50% of a core</text>
+        <text x="330" y="116" class="tiny" text-anchor="middle" fill="#8aa0bd">throttled by the hypervisor</text>
+
+        <rect x="26" y="180" width="420" height="96" rx="9" fill="#a78bfa" opacity=".05" stroke="#a78bfa"/>
+        <text x="236" y="202" class="tiny m" text-anchor="middle" fill="#a78bfa">the physical host</text>
+        <text x="46" y="224" class="tiny" fill="#8aa0bd">VM A (yours, 50% quota) · VM B (50% quota) · VM C, D, E … all at quota</text>
+        <text x="46" y="244" class="tiny" fill="#8aa0bd">total demand &gt; physical cores → somebody waits, whoever they are</text>
+        <text x="46" y="262" class="tiny" fill="#6c7f9c">the hypervisor cannot invent cycles; it can only divide them</text>
+
+        <line x1="236" y1="164" x2="236" y2="176" stroke="#8aa0bd" marker-end="url(#arw38)"/>
+
+        <rect x="470" y="42" width="404" height="120" rx="9" class="box"/>
+        <text x="486" y="62" class="tiny m" fill="#2dd4bf">what top shows</text>
+        <text x="486" y="84" class="tiny" fill="#8aa0bd" style="font-family:var(--mono)">%Cpu: 41.6 us, 42.2 sy, 0.0 ni,</text>
+        <text x="486" y="102" class="tiny" fill="#8aa0bd" style="font-family:var(--mono)">      0.0 id, 0.0 wa, 16.2 st</text>
+        <text x="486" y="126" class="tiny" fill="#f87171">16.2% of the time this VM was ready</text>
+        <text x="486" y="144" class="tiny" fill="#f87171">to run and could not — the host took it</text>
+
+        <rect x="470" y="180" width="404" height="96" rx="9" class="box"/>
+        <text x="486" y="200" class="tiny m" fill="#f5b544">what to do about it</text>
+        <text x="486" y="222" class="tiny" fill="#8aa0bd">quota → buy a bigger instance, or raise the allocation</text>
+        <text x="486" y="240" class="tiny" fill="#8aa0bd">oversubscription → move the VM, or add host capacity</text>
+        <text x="486" y="260" class="tiny" fill="#6c7f9c">either way: alert on st, because nobody else will</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 134.</b> Stolen time, which Linux exposes as <b>st</b> in top, vmstat and mpstat. On a virtual
+    server it is the one number that explains “the CPU is not busy but nothing is happening”.</figcaption>
+  </figure>
+  <p>
+    The chapter's <span style="font-family:var(--mono)">top</span> sample makes it concrete: 41.6% user, 42.2% system,
+    0.0% idle, and <b>16.2% st</b>. One sixth of the time the system was ready to work and could not, because the hypervisor
+    had given those cycles to somebody else. That waiting maps directly onto lost throughput, and it is worth monitoring
+    deliberately on virtual servers so workloads are not quietly starved. It is also a useful reminder for chapter 28: a
+    check that only looks at CPU utilisation will call this machine healthy.
+  </p>
+</section>
+
+<section id="method">
+  <h2><span class="num">29.5</span>Analysis of performance problems</h2>
+  <p class="section-lead">Five steps, and the first one is not “open top”.</p>
+  <p>
+    Isolating a performance problem in a complex system is hard, and the reports you get are anecdotal — “the web server
+    has been painfully sluggish since all those AJAX calls” — which may be true, false, or a description of a symptom with
+    the cause attached by guesswork. Note it, then investigate for yourself. A rigorous, transparent application of the
+    scientific method produces conclusions other people can check, which raises both your credibility and the chance the
+    fix works.
+  </p>
+  <p>
+    Being scientific does not mean gathering everything yourself. External evidence is usually the fastest route, and there
+    is no virtue in spending an afternoon rediscovering a FAQ entry. The chapter's five steps:
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>What it means in practice</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Formulate the question</td><td>Ask something specific in a defined area, or state a tentative conclusion. Name the technology, the components, the alternatives and the outcome you care about — “is checkout latency from the app or the database?”</td></tr>
+        <tr><td>2 · Gather and classify evidence</td><td>Systematic search of documentation, known issues, vendor notes, white papers and forums, plus telemetry from your own systems — and instrumentation where it is missing.</td></tr>
+        <tr><td>3 · Critically appraise it</td><td>Check every source for relevance and validity. Note how good each one is; a forum post and a vendor's benchmark are not the same grade of evidence.</td></tr>
+        <tr><td>4 · Summarise, numerically and graphically</td><td>Combine sources into a short narrative and, wherever possible, a chart. Data that looks equivocal in a table often becomes decisive when plotted.</td></tr>
+        <tr><td>5 · State the conclusion</td><td>Answer the question concisely and grade the strength of the evidence behind it. “Probably” is a legitimate finding; pretending otherwise is not.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="checkup">
+  <h2><span class="num">29.6</span>System performance checkup</h2>
+  <p class="section-lead">Enough generalities. Here are the numbers, where they live, and what they lie about.</p>
+  <h3>Taking stock of the equipment</h3>
+  <p>
+    Before measuring, know what you are measuring. An inventory of CPU and memory frames every other number and sets
+    realistic expectations about the ceiling. On Linux, <span style="font-family:var(--mono)">/proc</span> holds the
+    operating system's view — <span style="font-family:var(--mono)">/proc/cpuinfo</span> for the CPU,
+    <span style="font-family:var(--mono)">/proc/meminfo</span> for memory,
+    <span style="font-family:var(--mono)">/proc/diskstats</span> for block devices — with more detail in
+    <span style="font-family:var(--mono)">/sys</span>.
+  </p>
+  <pre><code>$ cat /proc/cpuinfo
+processor       : 0
+vendor_id       : GenuineIntel
+cpu family      : 6
+model           : 15
+model name      : Intel(R) Xeon(R) CPU E5310 @ 1.60GHz
+stepping        : 11
+cpu MHz         : 1600.003
+cache size      : 4096 KB
+physical id     : 0
+cpu cores       : 2
+siblings        : 2
+...</code></pre>
+  <p>
+    Four fields identify the chip exactly: <span style="font-family:var(--mono)">vendor_id</span>,
+    <span style="font-family:var(--mono)">cpu family</span>, <span style="font-family:var(--mono)">model</span> and
+    <span style="font-family:var(--mono)">model name</span> — some of them cryptic enough to need an online decoder.
+    There is one entry per core the OS can see. <span style="font-family:var(--mono)">physical id</span> is unique per
+    socket, <span style="font-family:var(--mono)">core id</span> per core within a socket, and hyperthreaded cores carry
+    <span style="font-family:var(--mono)">ht</span> in the flags; <span style="font-family:var(--mono)">siblings</span>
+    then tells you how many contexts share the physical core.
+  </p>
+  <p>
+    <b>dmidecode</b> dumps the SMBIOS/DMI tables on both FreeBSD and Linux. Its most useful form is
+    <span style="font-family:var(--mono)">-t type</span>, with types 1 (system), 2 (base board), 3 (chassis), 4
+    (processor), 7 (cache), 8 (port connectors), 9 (slots), 11 (OEM strings), 12 (configuration options), 13 (BIOS
+    language), 16 (memory array), 17 (memory devices), 19 (mapped addresses), 32 (boot) and 38 (IPMI):
+  </p>
+  <pre><code>$ sudo dmidecode -t 4
+# dmidecode 2.11
+SMBIOS 2.2 present.
+Handle 0x0004, DMI type 4, 32 bytes.
+Processor Information
+        Socket Designation: PGA 370
+        Type: Central Processor
+        Family: Celeron
+        Manufacturer: GenuineIntel
+        ID: 65 06 00 00 FF F9 83 01
+        Signature: Type 0, Family 6, Model 6, Stepping 5</code></pre>
+  <p>
+    Network facts are scattered; <span style="font-family:var(--mono)">ip a</span> on Linux and
+    <span style="font-family:var(--mono)">ifconfig -a</span> on FreeBSD are the best sources for addresses and MAC
+    addresses per interface.
+  </p>
+  <h3>Gathering performance data</h3>
+  <p>
+    Most tools report the present, and the present is not representative: load changes through the day. Take a
+    cross-section before acting, and collect for a month or more if you can — the useful patterns only appear over time.
+    Above all, collect during peak use, because limits and misconfigurations are visible mainly when the machine is under
+    load. This is chapter 28's argument, restated for a different purpose: without history, you have no baseline, and
+    without a baseline you cannot tell a regression from a Tuesday.
+  </p>
+  <h3>Analyzing CPU usage</h3>
+  <p>
+    Three kinds of CPU data matter: overall utilisation (is CPU itself the bottleneck?), load average (how many pieces is
+    the pie being cut into?), and per-process consumption (who is eating it?). <b>vmstat</b> gives the summary; it takes
+    an interval and a count, and runs forever if you omit the count:
+  </p>
+  <pre><code>$ vmstat 5 5
+procs ----------memory---------- -swap- ---io-- -system-- ----cpu----
+ r  b   swpd    free    buff   cache    si   so    bi    bo    in    cs  us sy id wa
+ 1  0    820 2606356  428776  487092     0    0  4741    65  1063  4857  25  1 73  0
+ 1  0    820 2570324  428812  510196     0    0  4613    11  1054  4732  25  1 74  0
+ 1  0    820 2539028  428852  535636     0    0  5099    13  1057  5219  90  1  9  0
+ 1  0    820 2472340  428920  581588     0    0  4536    10  1056  4686  87  3 10  0
+ 3  0    820 2440276  428960  605728     0    0  4818    21  1060  4943  20  3 77  0</code></pre>
+  <p>
+    The CPU columns on the right are the ones to read first: <b>us</b> user, <b>sy</b> system, <b>id</b> idle and
+    <b>wa</b> waiting for I/O. Heavy user time means computation; heavy system time means many system calls or lots of I/O.
+    A rule of thumb that has aged well for general-purpose compute servers: about half of non-idle time in user space and
+    half in system space, with an idle percentage that is not zero. A server dedicated to one CPU-intensive application
+    should spend most of its time in user space.
+  </p>
+  <p>
+    <b>cs</b> is context switches per interval and <b>in</b> is interrupts; extraordinarily high values in either usually
+    mean a misbehaving or misconfigured device. Observe these as averages over time, because short intervals are
+    inconsistent — notice in the sample above how the machine flip-flops between 90% user and 20% user within twenty
+    seconds. On multiprocessor systems most tools average across CPUs; <b>mpstat -P ALL</b> on Linux shows each one, which
+    is how you discover that a supposedly parallel workload is pinned to a single core:
+  </p>
+  <pre><code>linux$ mpstat -P ALL
+08:13:38 PM  CPU  %user  %nice   %sys  %iowait   %irq   %soft  %idle  intr/s
+08:13:38 PM    0   1.02   0.00   0.49     1.29   0.04    0.38  96.79  473.93
+08:13:38 PM    1   0.28   0.00   0.22     0.71   0.00    0.01  98.76  232.86
+08:13:38 PM    2   0.42   0.00   0.36     1.32   0.00    0.05  97.84  293.85
+08:13:38 PM    3   0.38   0.00   0.30     0.94   0.01    0.05  98.32  295.02</code></pre>
+  <p>
+    The second statistic is the <b>load average</b>: the average number of runnable processes, reported over 1, 5 and 15
+    minutes by <span style="font-family:var(--mono)">uptime</span>. It tells you how many processes are dividing the pie.
+    With one runnable process, that process is usually bound by a single resource — often disk bandwidth or CPU — and the
+    peak demand for that resource determines everything. With several processes mixing CPU, disk and memory demands, no
+    single constraint dominates, and average consumption measures become more meaningful.
+  </p>
+  <pre><code>$ uptime
+11:10am up 34 days, 18:42, 5 users, load average: 0.95, 0.38, 0.31</code></pre>
+  <p>
+    Load average is an excellent baseline metric: if a bad day looks like a normal day, look elsewhere — the network, for
+    instance — and if it is above the norm, look at the processes on the box. <b>ps aux</b> ranks them, and on a busy system
+    one or two processes often account for at least 70% of the CPU. Deferring those or reducing their priority frees the
+    CPU for everyone else. <b>top</b> shows the same information live and over time, which makes it the better interactive
+    tool — but refresh it judiciously, since top can itself become a CPU hog.
+  </p>
+</section>
+
+<section id="memory">
+  <h2><span class="num">29.6</span>Understanding memory, and what paging costs</h2>
+  <p class="section-lead">Virtual memory is a magic trick paid for in disk seeks. When the trick cannot keep up, everything
+  slows at once.</p>
+  <p>
+    The kernel manages memory in <b>pages</b>, usually 4 KiB or larger, allocating virtual pages to processes and mapping
+    each to real storage — RAM, or backing store on disk. A <b>page table</b> records the mappings. Because the kernel can
+    promise more virtual memory than there is RAM by using <b>swap</b>, it may have to shuffle pages back and forth as
+    different ones are touched; that is <b>paging</b>. It keeps recently used pages resident and evicts the
+    <b>least recently used</b>, approximated with a cache-like algorithm rather than a true LRU list, because tracking
+    every reference would cost more than it saves.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 340" role="img" aria-label="Virtual pages mapped through a page table onto RAM and swap, with active and inactive lists, and the difference between a soft fault and a hard fault">
+      <defs><marker id="arw39" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">a process sees addresses; the kernel sees pages, and a problem</text>
+
+        <rect x="26" y="40" width="180" height="150" rx="8" fill="#38bdf8" opacity=".06" stroke="#38bdf8"/>
+        <text x="116" y="62" class="tiny m" text-anchor="middle" fill="#38bdf8">process address space</text>
+        <text x="116" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">virtual page 0</text>
+        <text x="116" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">virtual page 1</text>
+        <text x="116" y="122" class="tiny" text-anchor="middle" fill="#8aa0bd">virtual page 2</text>
+        <text x="116" y="140" class="tiny" text-anchor="middle" fill="#8aa0bd">…</text>
+        <text x="116" y="164" class="tiny" text-anchor="middle" fill="#6c7f9c">the process never sees RAM</text>
+
+        <rect x="250" y="40" width="150" height="150" rx="8" fill="#a78bfa" opacity=".06" stroke="#a78bfa"/>
+        <text x="325" y="62" class="tiny m" text-anchor="middle" fill="#a78bfa">page table</text>
+        <text x="325" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">which virtual page</text>
+        <text x="325" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">lives where</text>
+        <text x="325" y="128" class="tiny" text-anchor="middle" fill="#8aa0bd">present? dirty? aged?</text>
+        <text x="325" y="156" class="tiny" text-anchor="middle" fill="#6c7f9c">walked on every miss</text>
+
+        <rect x="444" y="40" width="200" height="150" rx="8" fill="#f5b544" opacity=".06" stroke="#f5b544"/>
+        <text x="544" y="62" class="tiny m" text-anchor="middle" fill="#f5b544">RAM</text>
+        <text x="544" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">active list: recently used</text>
+        <text x="544" y="104" class="tiny" text-anchor="middle" fill="#8aa0bd">inactive list: eviction candidates</text>
+        <text x="544" y="126" class="tiny" text-anchor="middle" fill="#8aa0bd">dirty pages must be written</text>
+        <text x="544" y="144" class="tiny" text-anchor="middle" fill="#8aa0bd">before reuse; clean ones are free</text>
+        <text x="544" y="170" class="tiny" text-anchor="middle" fill="#6c7f9c">file cache and anonymous pages</text>
+
+        <rect x="688" y="40" width="186" height="150" rx="8" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="781" y="62" class="tiny m" text-anchor="middle" fill="#f87171">swap</text>
+        <text x="781" y="86" class="tiny" text-anchor="middle" fill="#8aa0bd">pages evicted to disk</text>
+        <text x="781" y="108" class="tiny" text-anchor="middle" fill="#8aa0bd">cheap in space,</text>
+        <text x="781" y="126" class="tiny" text-anchor="middle" fill="#8aa0bd">expensive in time</text>
+        <text x="781" y="150" class="tiny" text-anchor="middle" fill="#8aa0bd">si = paged in</text>
+        <text x="781" y="168" class="tiny" text-anchor="middle" fill="#8aa0bd">so = paged out</text>
+
+        <line x1="210" y1="115" x2="244" y2="115" stroke="#8aa0bd" marker-end="url(#arw39)"/>
+        <line x1="404" y1="115" x2="438" y2="115" stroke="#8aa0bd" marker-end="url(#arw39)"/>
+        <line x1="648" y1="115" x2="682" y2="115" stroke="#8aa0bd" marker-end="url(#arw39)"/>
+
+        <rect x="26" y="212" width="410" height="112" rx="8" class="box"/>
+        <text x="42" y="232" class="tiny m" fill="#4ade80">soft fault — cheap</text>
+        <text x="42" y="252" class="tiny" fill="#8aa0bd">the process touches a page that is still in RAM, on the inactive list.</text>
+        <text x="42" y="270" class="tiny" fill="#8aa0bd">The kernel re-maps it, resets its age, moves it back to active.</text>
+        <text x="42" y="288" class="tiny" fill="#8aa0bd">No I/O. A bookkeeping cost, measured in microseconds.</text>
+        <text x="42" y="310" class="tiny" fill="#6c7f9c">vmstat “flt” on FreeBSD; faults on Linux</text>
+
+        <rect x="456" y="212" width="418" height="112" rx="8" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="472" y="232" class="tiny m" fill="#f87171">hard fault — expensive</text>
+        <text x="472" y="252" class="tiny" fill="#8aa0bd">the page is not resident: it was paged out, or has never been read.</text>
+        <text x="472" y="270" class="tiny" fill="#8aa0bd">The process blocks while the kernel reads it from disk — a seek, then</text>
+        <text x="472" y="288" class="tiny" fill="#8aa0bd">a transfer, then a wake-up. Milliseconds, not microseconds.</text>
+        <text x="472" y="310" class="tiny" fill="#6c7f9c">this is why “the machine is slow” often means “the machine is swapping”</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 135.</b> Paging in one picture. The kernel tries to stay ahead of demand — page-outs are not
+    one-for-one with allocations — because the goal is that a process never waits for an eviction when it asks for memory.
+    </figcaption>
+  </figure>
+  <p>
+    When memory runs low the kernel guesses which inactive pages are least recently used. Modified (<b>dirty</b>) pages
+    must be written out before their memory can be reused; clean pages are recycled immediately. A reference to an inactive
+    page produces a <b>soft fault</b> (re-map it, no I/O); a reference to a non-resident page produces a <b>hard fault</b>,
+    which requires a disk read. If paging rises sharply whenever the system is busy, more RAM is the answer.
+  </p>
+  <p>
+    <b>Swappiness</b> — <span style="font-family:var(--mono)">/proc/sys/vm/swappiness</span> — tells the kernel how to
+    balance reclaiming swap-backed against file-backed pages: 0 focuses entirely on file-backed pages, 100 balances the two
+    equally, and the default is 60. If you find yourself reaching for it, the chapter observes drily, it is probably time to
+    buy memory instead. If the kernel cannot reclaim enough, Linux's <b>out-of-memory killer</b> picks a process and kills
+    it; the kernel tries to choose the least important user process, but a machine in that state is spending its resources
+    on memory housekeeping rather than work, and the OOM killer is a symptom, not a solution.
+  </p>
+  <div class="demo" id="memcalc">
+    <div class="head"><h4>Live demo · does the working set fit?</h4><span class="hint">RAM, swap, and the price of a hard fault</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">RAM</span>
+        <select id="memram" aria-label="RAM in GB">
+          <option value="4">4 GB</option>
+          <option value="8">8 GB</option>
+          <option value="16" selected>16 GB</option>
+          <option value="32">32 GB</option>
+          <option value="64">64 GB</option>
+        </select>
+        <span class="small">working set</span>
+        <select id="memwork" aria-label="working set in GB">
+          <option value="2">2 GB</option>
+          <option value="6">6 GB</option>
+          <option value="12">12 GB</option>
+          <option value="20" selected>20 GB</option>
+          <option value="40">40 GB</option>
+          <option value="80">80 GB</option>
+        </select>
+        <span class="small">swap</span>
+        <select id="memswap" aria-label="swap in GB">
+          <option value="0">none</option>
+          <option value="2">2 GB</option>
+          <option value="8" selected>8 GB</option>
+          <option value="32">32 GB</option>
+        </select>
+        <span class="small">backing store</span>
+        <select id="memdisk" aria-label="backing store type">
+          <option value="hdd">HDD — ~8 ms per fault</option>
+          <option value="ssd" selected>SSD — ~0.1 ms per fault</option>
+        </select>
+      </div>
+      <div class="demoout" id="memout"></div>
+    </div>
+  </div>
+  <h3>Analyzing memory usage</h3>
+  <p>
+    Two numbers summarise everything: the total amount of <b>active virtual memory</b> (total demand) and the current
+    <b>paging rate</b> (how much of that demand is being actively served from disk). Your goal is to reduce activity or add
+    memory until paging is acceptable — and occasional paging is normal, so do not try to eliminate it.
+    <span style="font-family:var(--mono)">swapon -s</span> reports swap usage in kilobytes, and since neither it nor
+    <span style="font-family:var(--mono)">free</span> counts core memory, total virtual memory is something you compute:
+  </p>
+  <pre><code>linux$ swapon -s
+Filename                                Type            Size    Used    Priority
+/dev/hdb1                               partition       4096532 0       -1
+/dev/hda2                               partition       4096564 0       -2
+
+# total virtual memory
+VM = size of real memory + amount of swap space used</code></pre>
+  <p>
+    On FreeBSD, <span style="font-family:var(--mono)">vmstat</span> shows <b>avm</b> (active virtual memory) and
+    <b>fre</b> (free), and its page columns have their own vocabulary: <b>flt</b> total page faults, <b>re</b> pages
+    reclaimed, <b>pi</b> kilobytes paged in, <b>po</b> kilobytes paged out, <b>fr</b> kilobytes put on the free list,
+    <b>sr</b> pages scanned by the clock algorithm. A non-zero <b>w</b> column — runnable but swapped — is close to a
+    verdict of its own: memory is pitifully inadequate for the current load.
+  </p>
+  <pre><code>freebsd$ vmstat 5 5
+procs     memory            page                       disks      faults
+ r  b  w  avm   fre   flt  re  pi  po  fr  sr  da0 cd0   in    sy
+ 0  0  0 412M  1.8G    97   0   1   0 200   6    0   0   51   359
+ 0  0  0 412M  1.8G     1   0   0   0   0   7    0   0    5    27
+ 0  0  0 412M  1.8G     0   0   0   0   0   7    0   0    4    25</code></pre>
+  <p>
+    Linux condenses paging to <b>si</b> and <b>so</b> — pages swapped in and out. Those two columns are the ones to read.
+    A page-in is a page recovered from swap, a page-out is data forced out to swap. A constant stream of page-outs means
+    you would benefit from physical memory; occasional paging that nobody notices can be ignored; in between, the answer
+    depends on whether you are optimising for interactive use or for a server workload.
+  </p>
+</section>
+
+<section id="diskiostat">
+  <h2><span class="num">29.6</span>Disk I/O, fio, sar and the scheduler</h2>
+  <p class="section-lead">The numbers that matter on a disk are transfers per second and the latency behind them.</p>
+  <p>
+    <b>iostat</b> works like <span style="font-family:var(--mono)">vmstat</span> — optional interval and count, first line a
+    summary since boot — and reports per-device <b>tps</b> (transfers per second), <b>kB_read/s</b>,
+    <b>kB_wrtn/s</b>, and the cumulative totals:
+  </p>
+  <pre><code>linux$ iostat
+Device:            tps    kB_read/s    kB_wrtn/s    kB_read    kB_wrtn
+sda               0.41         8.20         1.39     810865     137476
+dm-0              0.39         7.87         1.27     778168     125776
+dm-1              0.02         0.03         0.04       3220       3964
+dm-2              0.01         0.23         0.06      22828       5652</code></pre>
+  <p>
+    The cost of <b>seeking</b> dominates mechanical disk performance; rotational speed and bus speed matter comparatively
+    little. A modern disk streams hundreds of megabytes per second from contiguous sectors, yet can only manage roughly 100
+    to 300 seeks per second. Move one sector per seek and you realise less than 5% of the drive's peak throughput. SSDs
+    escape this entirely because nothing physical moves — which is why an SSD fixes workloads that no amount of tuning can.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Random 4 KiB versus sequential I/O on a hard disk and an SSD, showing IOPS, throughput and the percentage of peak achieved; plus the scheduler choice for each device">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">why the same drive is 300× slower when the access pattern is wrong</text>
+
+        <text x="26" y="52" class="tiny m" fill="#8aa0bd">7200 rpm hard disk</text>
+        <rect x="26" y="62" width="380" height="30" rx="4" fill="#f5b544" opacity=".18" stroke="#f5b544"/>
+        <text x="36" y="82" class="tiny" fill="#f5b544">random 4 KiB: ~120 IOPS ≈ 0.5 MB/s — about 0.3% of peak</text>
+        <rect x="26" y="98" width="380" height="30" rx="4" fill="#4ade80" opacity=".12" stroke="#4ade80"/>
+        <text x="36" y="118" class="tiny" fill="#4ade80">sequential: ~150 MB/s</text>
+        <text x="26" y="148" class="tiny" fill="#6c7f9c">one seek ≈ 8 ms ≈ millions of CPU instructions</text>
+
+        <text x="440" y="52" class="tiny m" fill="#8aa0bd">SATA SSD</text>
+        <rect x="440" y="62" width="380" height="30" rx="4" fill="#4ade80" opacity=".12" stroke="#4ade80"/>
+        <text x="450" y="82" class="tiny" fill="#4ade80">random 4 KiB: ~90,000 IOPS ≈ 350 MB/s</text>
+        <rect x="440" y="98" width="380" height="30" rx="4" fill="#4ade80" opacity=".12" stroke="#4ade80"/>
+        <text x="450" y="118" class="tiny" fill="#4ade80">sequential: ~500 MB/s</text>
+        <text x="440" y="148" class="tiny" fill="#6c7f9c">latency of 0.1 ms, not 8 ms — no armature</text>
+
+        <rect x="26" y="172" width="848" height="66" rx="8" class="box"/>
+        <text x="42" y="192" class="tiny m" fill="#38bdf8">the arithmetic that explains half of all “database is slow” tickets</text>
+        <text x="42" y="212" class="tiny" fill="#8aa0bd">tps × block size = throughput. 120 × 4 KiB = 480 KiB/s. The bus can do 150 MB/s; the drive can find 120 sectors per second.</text>
+        <text x="42" y="230" class="tiny" fill="#8aa0bd">Split the filesystems that are used together (data and logs), spread swap, and put the busy file on its own device.</text>
+
+        <text x="26" y="264" class="tiny m" fill="#a78bfa">the scheduler follows the hardware</text>
+        <text x="26" y="284" class="tiny" fill="#8aa0bd">cfq — default, fair sharing, good for mechanical disks on general-purpose servers</text>
+        <text x="26" y="302" class="tiny" fill="#8aa0bd">deadline — minimises latency by reordering requests</text>
+        <text x="26" y="320" class="tiny" fill="#8aa0bd">noop — a FIFO, best for SSDs and some SANs, where reordering by the kernel buys nothing</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 136.</b> IOPS × block size is throughput, and the seek is the tax. The scheduler list is not
+    folklore: on an SSD there is nothing to reorder, and on a SAN the device has already done it.</figcaption>
+  </figure>
+  <div class="demo" id="iocalc">
+    <div class="head"><h4>Live demo · IOPS, throughput and the seek tax</h4><span class="hint">change the device, block size and queue depth</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">device</span>
+        <select id="iodev" aria-label="device type">
+          <option value="hdd" selected>7200 rpm HDD</option>
+          <option value="sata">SATA SSD</option>
+          <option value="nvme">NVMe SSD</option>
+        </select>
+        <span class="small">I/O size</span>
+        <select id="ioblock" aria-label="block size">
+          <option value="4">4 KiB random</option>
+          <option value="16">16 KiB random</option>
+          <option value="128">128 KiB</option>
+          <option value="1024">1 MiB sequential</option>
+        </select>
+        <span class="small">queue depth</span>
+        <select id="ioqd" aria-label="queue depth">
+          <option value="1" selected>1</option>
+          <option value="4">4</option>
+          <option value="16">16</option>
+          <option value="32">32</option>
+        </select>
+      </div>
+      <div id="iochart" style="margin-bottom:12px"></div>
+      <div class="demoout" id="ioout"></div>
+    </div>
+  </div>
+  <h3>fio: measuring the storage subsystem</h3>
+  <p>
+    <b>fio</b> (github.com/axboe/fio) tests storage performance on Linux and FreeBSD, and it earns its keep wherever storage
+    is shared — a SAN, for instance — because it can tell you what you are actually getting rather than what the array
+    claims. Three numbers are worth quantifying: throughput in <b>IOPS</b> (read, write, mixed), <b>average latency</b>, and
+    <b>maximum latency</b>. The distribution of tests ships in the <span style="font-family:var(--mono)">examples</span>
+    directory:
+  </p>
+  <pre><code>$ fio read-write.fio
+ReadWriteTest: (g=0): rw=rw, bs=4K-4K/4K-4K/4K-4K, eng=posixaio, depth=1
+read : io=1024.7MB, bw=91326KB/s, iops=20601, runt= 9213msec
+  slat (usec): min=0, max=73, avg= 2.30, stdev= 0.23
+  clat (usec): min=0, max=2214, avg=20.30, stdev=101.20
+  clat percentiles (usec):
+   |  1.00th=[    4],  5.00th=[    6], 10.00th=[    7], 20.00th=[    7],
+   | 50.00th=[    7], 90.00th=[    8], 95.00th=[   10], 99.00th=[  668],
+   | 99.90th=[ 1208], 99.99th=[ 1256]
+READ: io=1024.7MB, aggrb=91326KB/s
+WRITE: io=1023.4MB, aggrb=98202KB/s</code></pre>
+  <p>
+    There is no universally correct value for any of these. Establish a benchmark, change something, and measure again —
+    which is the whole philosophy of the chapter applied to a disk. Note how the percentiles tell a different story from the
+    average: 90% of operations finished in 8 microseconds while the 99th percentile took 668 — and that tail is what users
+    feel.
+  </p>
+  <h3>sar: history, at last</h3>
+  <p>
+    <b>sar</b> has survived multiple UNIX epochs despite its obscure syntax. At first glance it shows what vmstat and
+    iostat show, with one crucial difference: it can report on <i>past</i> data as well as current. With no options it shows
+    today's CPU utilisation at ten-minute intervals since midnight, because a companion script,
+    <span style="font-family:var(--mono)">sal</span>, collects samples from cron and stores them in binary under
+    <span style="font-family:var(--mono)">/var/log</span>.
+  </p>
+  <pre><code>linux$ sar
+Linux 4.4.0-66-generic (nuerbull)     03/19/17     _x86_64_    (4 CPU)
+19:10:01     CPU     %user     %nice   %system   %iowait    %steal     %idle
+19:12:01     all      0.02      0.00      0.01      0.00      0.00     99.97
+19:14:01     all      0.01      0.00      0.01      0.00      0.00     99.98
+
+$ sar -d          # this day's disk activity
+$ sar -n DEV      # network interfaces
+$ sar -A          # everything it has</code></pre>
+  <p>
+    sar has limits, but for quick historical questions it is unbeatable — and it is the tool that answers “what was the
+    machine doing when the batch job ran last night?”. The Linux package is called
+    <span style="font-family:var(--mono)">sysstat</span>. For a long-term commitment to performance monitoring, chapter 28's
+    advice applies: set up a real collection and graphing platform rather than relying on ten-minute binary files.
+  </p>
+  <h3>Choosing a Linux I/O scheduler</h3>
+  <p>
+    The I/O scheduler mediates among processes competing for the disk, ordering and timing requests to get the best overall
+    result. Three algorithms exist in current kernels. <b>Completely Fair Queuing</b> is the default and usually the right
+    choice for mechanical disks on general-purpose servers — it distributes access to bandwidth fairly, and it surely wins
+    a prize for marketing. <b>Deadline</b> tries to minimise latency for each request by reordering. <b>NOOP</b> is a simple
+    FIFO that assumes requests are already optimised by the driver or the device, which is why it is the best choice for
+    SSDs (no variable retrieval latency to optimise) and often for SANs.
+  </p>
+  <pre><code>$ cat /sys/block/sda/queue/scheduler
+noop deadline [cfq]
+
+$ sudo sh -c "echo noop > /sys/block/sda/queue/scheduler"
+$ cat /sys/block/sda/queue/scheduler
+[noop] deadline cfq
+
+# and make it survive a reboot: elevator=noop on the kernel command line in grub.conf</code></pre>
+  <p>
+    The active scheduler is the one in brackets. Setting it this way lasts until the next boot; the
+    <span style="font-family:var(--mono)">elevator=</span> kernel argument makes it stick, and that belongs in the boot
+    loader's configuration (chapter 2). Trial and error is legitimate here — run each and measure.
+  </p>
+  <h3>perf: profiling in detail</h3>
+  <p>
+    Kernels from 2.6 onward expose the <b>perf_events</b> interface, and the <span style="font-family:var(--mono)">perf</span>
+    command reads it to profile anything: hardware counters, kernel modules, the kernel itself, shared libraries and
+    applications. Install the matching tools on Debian and Ubuntu with:
+  </p>
+  <pre><code>$ sudo apt-get install linux-tools-common linux-tools-generic linux-tools-`uname -r`
+$ sudo perf top
+
+Samples: 161K of event 'cpu-clock', Event count (approx.): 21695432426
+Overhead  Shared Object            Symbol
+   4.63%  [kernel]                 [k] 0x00007fff8183d3b5
+   2.15%  [kernel]                 [k] finish_task_switch
+   2.04%  [kernel]                 [k] entry_SYSCALL_64_after_swapgs
+   2.03%  [kernel]                 [k] str2hashbuf_signed
+   1.21%  libc-2.23.so             [.] strlen
+   1.19%  [kernel]                 [k] __d_lookup_rcu
+   1.06%  [kernel]                 [k] _raw_spin_lock
+   0.86%  find                     [.] fts_read</code></pre>
+  <p>
+    <b>Overhead</b> is the share of sampled time in that function, <b>Shared Object</b> is where it lives, and
+    <b>Symbol</b> is the function name where symbols have not been stripped. <span style="font-family:var(--mono)">perf
+    top</span> is the top-like way in; the rest of perf is a deep tool worth a weekend of its own.
+  </p>
+</section>
+
+<section id="slow">
+  <h2><span class="num">29.7</span>Help! My server just got really slow!</h2>
+  <p class="section-lead">Transient problems are usually easier than chronic ones: something is eating a resource right now,
+  and you can often find it in two commands.</p>
+  <p>
+    Earlier sections dealt with average behaviour, and their solutions are configuration and upgrades. But even a correctly
+    configured system is sometimes sluggish, usually because one greedy process is consuming enough CPU, disk or network
+    bandwidth to hurt everyone else. Occasionally the greed is deliberate — a denial-of-service attack — but mostly it is
+    just a job that was started at the wrong time.
+  </p>
+  <p>
+    Start with <span style="font-family:var(--mono)">ps auxww</span> or <span style="font-family:var(--mono)">top</span> and
+    look for obvious runaways. Any single process using more than 50% of the CPU is a suspect. If no one process dominates,
+    count how many are using at least 10%: more than two or three (not counting <span style="font-family:var(--mono)">ps</span>
+    itself) means the load average is probably high, which is itself the cause of poor performance. Confirm with
+    <span style="font-family:var(--mono)">uptime</span>, and use <span style="font-family:var(--mono)">vmstat</span> or
+    <span style="font-family:var(--mono)">top</span> to see whether the CPU is ever idle.
+  </p>
+  <p>
+    If CPU contention is not the story, look at paging with <span style="font-family:var(--mono)">vmstat</span>. All disk
+    activity is interesting: a lot of page-outs suggests memory contention, while disk traffic without paging suggests a
+    process monopolising the disk with constant reads or writes. There is no direct way to tie disk operations to
+    processes, but <span style="font-family:var(--mono)">ps</span> narrows the field — anything generating disk traffic is
+    using some CPU — and you can often guess. To test the guess, suspend the suspect with
+    <span style="font-family:var(--mono)">kill -STOP</span> and see whether the system recovers; then
+    <span style="font-family:var(--mono)">kill -CONT</span> to let it continue.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 360" role="img" aria-label="A triage flow for a slow server: check load and CPU, then stolen time, then I/O wait and paging, then the network, then remote services such as DNS and NFS">
+      <defs><marker id="arw40" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2dd4bf"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">five questions, in order, each with its own tool</text>
+
+        <rect x="26" y="40" width="196" height="58" rx="8" class="box"/>
+        <text x="124" y="62" class="tiny m" text-anchor="middle">1 · is the CPU busy?</text>
+        <text x="124" y="80" class="tiny" text-anchor="middle" fill="#8aa0bd">top, ps auxww, uptime</text>
+        <text x="124" y="92" class="tiny" text-anchor="middle" fill="#6c7f9c">id near zero? one process &gt; 50%?</text>
+
+        <rect x="250" y="40" width="196" height="58" rx="8" fill="#a78bfa" opacity=".07" stroke="#a78bfa"/>
+        <text x="348" y="62" class="tiny m" text-anchor="middle" fill="#a78bfa">2 · is it stolen?</text>
+        <text x="348" y="80" class="tiny" text-anchor="middle" fill="#8aa0bd">st in top / vmstat / mpstat</text>
+        <text x="348" y="92" class="tiny" text-anchor="middle" fill="#6c7f9c">busy but making no progress</text>
+
+        <rect x="474" y="40" width="196" height="58" rx="8" fill="#f5b544" opacity=".07" stroke="#f5b544"/>
+        <text x="572" y="62" class="tiny m" text-anchor="middle" fill="#f5b544">3 · is it waiting on I/O?</text>
+        <text x="572" y="80" class="tiny" text-anchor="middle" fill="#8aa0bd">wa, iostat, si/so</text>
+        <text x="572" y="92" class="tiny" text-anchor="middle" fill="#6c7f9c">disk or paging, not CPU</text>
+
+        <rect x="698" y="40" width="176" height="58" rx="8" fill="#4ade80" opacity=".07" stroke="#4ade80"/>
+        <text x="786" y="62" class="tiny m" text-anchor="middle" fill="#4ade80">4 · is it the network?</text>
+        <text x="786" y="80" class="tiny" text-anchor="middle" fill="#8aa0bd">ss, netstat, tcpdump</text>
+        <text x="786" y="92" class="tiny" text-anchor="middle" fill="#6c7f9c">fast locally, slow remotely</text>
+
+        <line x1="226" y1="69" x2="244" y2="69" stroke="#2dd4bf" marker-end="url(#arw40)"/>
+        <line x1="450" y1="69" x2="468" y2="69" stroke="#2dd4bf" marker-end="url(#arw40)"/>
+        <line x1="674" y1="69" x2="692" y2="69" stroke="#2dd4bf" marker-end="url(#arw40)"/>
+
+        <rect x="26" y="120" width="410" height="88" rx="8" class="box"/>
+        <text x="42" y="140" class="tiny m" fill="#f87171">1 · CPU hogs</text>
+        <text x="42" y="160" class="tiny" fill="#8aa0bd">Usually nothing needs fixing: some jobs are simply expensive. renice a</text>
+        <text x="42" y="176" class="tiny" fill="#8aa0bd">CPU-bound process, and ask whether application tuning would reduce it.</text>
+        <text x="42" y="196" class="tiny" fill="#6c7f9c">kill -STOP to confirm the suspect, then kill -CONT</text>
+
+        <rect x="456" y="120" width="418" height="88" rx="8" class="box"/>
+        <text x="472" y="140" class="tiny m" fill="#a78bfa">2 · stolen cycles</text>
+        <text x="472" y="160" class="tiny" fill="#8aa0bd">Not your kernel's fault and not fixable inside the VM: raise the quota,</text>
+        <text x="472" y="176" class="tiny" fill="#8aa0bd">buy a larger instance, or move to a host that is less oversubscribed.</text>
+        <text x="472" y="196" class="tiny" fill="#6c7f9c">the one case where “restart it” is a real answer</text>
+
+        <rect x="26" y="222" width="410" height="88" rx="8" class="box"/>
+        <text x="42" y="242" class="tiny m" fill="#f5b544">3 · disk and memory</text>
+        <text x="42" y="262" class="tiny" fill="#8aa0bd">Constant page-outs: add RAM. Disk traffic without paging: ionice -c 3 -p pid</text>
+        <text x="42" y="278" class="tiny" fill="#8aa0bd">so the hog only uses I/O nobody else wants. renice does not help here.</text>
+        <text x="42" y="298" class="tiny" fill="#6c7f9c">ulimit -m limits a shell's processes' physical memory (kilobytes)</text>
+
+        <rect x="456" y="222" width="418" height="88" rx="8" class="box"/>
+        <text x="472" y="242" class="tiny m" fill="#4ade80">4 · network and remote servers</text>
+        <text x="472" y="262" class="tiny" fill="#8aa0bd">A saturated link, a cron job on every host at the same minute, or a slow</text>
+        <text x="472" y="278" class="tiny" fill="#8aa0bd">DNS / NFS / Kerberos server. Lookups of two seconds per call add up fast.</text>
+        <text x="472" y="298" class="tiny" fill="#6c7f9c">DNS forward and reverse lookups explain a surprising number of cases</text>
+
+        <text x="26" y="336" class="tiny m" fill="#2dd4bf">and the discipline</text>
+        <text x="140" y="336" class="tiny" fill="#8aa0bd">one change at a time, with a rollback plan — the same rule as 29.1, applied under pressure.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 137.</b> The triage order, with the tool that answers each question. Note that three of the five
+    answers are “not the CPU”, which is roughly the ratio you should expect in practice.</figcaption>
+  </figure>
+  <p>
+    Having found the process, the answer is usually to do nothing: some operations require a lot of resources, and that does
+    not make them illegitimate. Renicing a CPU-bound process is often worthwhile, and application tuning can dramatically
+    reduce a custom server's demand. Disk and memory hogs are harder — <span style="font-family:var(--mono)">renice</span>
+    generally does not help them. You can kill or stop them, but the chapter advises against it unless it is genuinely an
+    emergency; the low-tech option is to ask the owner to run the job later.
+  </p>
+  <p>
+    Linux adds <b>ionice</b>, which sets a process's I/O scheduling class; the invocation to remember is
+    <span style="font-family:var(--mono)">ionice -c 3 -p pid</span>, the idle class, which lets the process do I/O only
+    when nothing else wants it. Memory can be limited similarly: a process may restrict its own physical memory through
+    <span style="font-family:var(--mono)">setrlimit</span>, exposed in the shell as
+    <span style="font-family:var(--mono)">ulimit -m</span> on Linux (and
+    <span style="font-family:var(--mono)">limits</span> on FreeBSD). The units are kilobytes, which is worth checking
+    before you copy a number from anywhere:
+  </p>
+  <pre><code>$ ulimit -m 32000000        # kilobytes — check the unit on your shell before relying on it</code></pre>
+  <div class="demo" id="slowdemo">
+    <div class="head"><h4>Live demo · triage the call</h4><span class="hint">six symptoms, one server, and the command to run next</span></div>
+    <div class="body">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <span class="small">the report</span>
+        <select id="slowcase" aria-label="symptom" style="max-width:420px">
+          <option value="cpu" selected>“Everything is slow and the fans are loud”</option>
+          <option value="swap">“It was fine until the batch job started”</option>
+          <option value="io">“Backups are running, nothing responds”</option>
+          <option value="stolen">“The VM is busy but does almost nothing”</option>
+          <option value="net">“Fast on the box, slow from outside”</option>
+          <option value="dns">“Every login takes two seconds”</option>
+        </select>
+      </div>
+      <div class="demoout" id="slowout"></div>
+    </div>
+  </div>
+  <p>
+    If no runaway explains it, consider two more causes. The first is an <b>overloaded network</b>, which is hard to
+    separate from system performance because so many programs are bound up with the network, and hard to catch because
+    overloads come and go — a cron job on every machine at the same minute produces a five-second freeze and vanishes.
+    The second is a <b>slow server</b>: systems consult NFS, Kerberos, DNS and a dozen other services constantly, and if one
+    of them is dead or merely expensive, the delay ripples back through every client. A routine that calls
+    <span style="font-family:var(--mono)">gethostent</span> every few seconds and takes two seconds to return will be felt
+    as a general slowness. DNS forward and reverse lookup misconfiguration is responsible for a surprising share of
+    “server performance” problems.
+  </p>
+</section>
+
+<section id="reading29">
+  <h2><span class="num">29.8</span>Recommended reading</h2>
+  <p class="section-lead">One paper everyone should read, and three books that go deeper than this chapter can.</p>
+  <ul>
+    <li>Drepper, Ulrich. <i>What Every Programmer Should Know about Memory</i> — lwn.net/Articles/250967. The reason caches
+      and NUMA show up in performance conversations.</li>
+    <li>Ezolt, Phillip G. <i>Optimizing Linux Performance</i>. Prentice Hall, 2005.</li>
+    <li>Gregg, Brendan. <i>Systems Performance: Enterprise and the Cloud</i>. Prentice Hall, 2013 — the modern reference,
+      and the source of most of the methodology the chapter compresses.</li>
+    <li>Koziol, Prabhat and Quincey Koziol. <i>High Performance Parallel I/O</i>. CRC Press, 2014.</li>
+  </ul>
+  <div class="callout">
+    <b>Where this connects.</b> Boot parameters and the <span style="font-family:var(--mono)">elevator=</span> argument were
+    chapter 2; process priority, signals and <span style="font-family:var(--mono)">top</span> were chapter 4; disk geometry,
+    seeks and SSD behaviour were chapter 20; the data collection that makes a baseline possible was chapter 28. This
+    chapter is where those threads meet under pressure — which is why it is short on magic and long on method.
+  </div>
+</section>
+
+
 <section id="lab">
   <h2><span class="num">LIVE DEMO</span>Shell lab — practice the chapter's commands</h2>
   <p class="section-lead">
@@ -29492,22 +30393,22 @@ iso.3.6.1.4.1.2021.10.1.3.2 = STRING: "0.08"</code></pre>
 </section>
 
 <section id="quiz">
-  <h2><span class="num">SELF-CHECK</span>One hundred and forty questions, twenty-eight chapters</h2>
+  <h2><span class="num">SELF-CHECK</span>One hundred and forty-five questions, twenty-nine chapters</h2>
   <p class="section-lead">If these are easy, the chapter did its job.</p>
   <div class="demo">
-    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 140</span></div>
+    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 145</span></div>
     <div class="body" id="quizbody"></div>
   </div>
 </section>
 
 <footer>
   <p>
-    <strong>About this page.</strong> An independent study summary of Chapters 1–28 — “Where to Start”,
+    <strong>About this page.</strong> An independent study summary of Chapters 1–29 — “Where to Start”,
     “Booting and System Management Daemons”, “Access Control and Rootly Powers”, “Process Control”,
     “The Filesystem”, “Software Installation and Management”, “Scripting and the Shell”, “User Management”,
-    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security” and “Monitoring” — from <em>UNIX and Linux System Administration
+    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security”, “Monitoring” and “Performance Analysis” — from <em>UNIX and Linux System Administration
     Handbook</em>, 5th edition (Nemeth, Snyder, Hein, Whaley, Mackin; Addison-Wesley Professional, 2017),
-    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1069.
+    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1090.
   </p>
   <p>
     The prose here is written for this page rather than excerpted from the book, and the diagrams are
@@ -29628,7 +30529,26 @@ iso.3.6.1.4.1.2021.10.1.3.2 = STRING: "0.08"</code></pre>
   OSSEC versus AIDE · auto-opened tickets as the attention mechanism · SNMP: MIB-II, RFC 1213, OIDs, the sysUpTime path ·
   get, get-next, set, trap · community strings and SNMPv3 · Net-SNMP packages on Debian, RHEL and FreeBSD · Table 28.4
   tools · snmpwalk and snmpget examples · 12,000-line walks · the seven tips: rotation, 24×7 definition, noise, run books,
-  watching the watcher, coverage after every incident, nothing live unmonitored · the recommended reading.</p>
+  watching the watcher, coverage after every incident, nothing live unmonitored · the recommended reading.<br>
+  Chapter 29: performance analysis · witchcraft, science and art · the cloud makes efficiency a line item · the magic
+  kernel variable that does not exist · pretuned kernels · the observer effect · history, baselines and one change at a
+  time · rollback plans · ways to improve performance in order of effectiveness: memory, SSDs, load balancers,
+  configuration, usage, filesystem layout, network, fundamental inadequacy · the four resources and the queue in front of
+  each · waiting as the measure of degradation · 90% CPU means CPU bound · the seek tax, millions of instructions per disk
+  access · virtual memory coupling disk and memory · network latency and its communities · stolen CPU cycles: quota versus
+  oversubscription · the st metric in top, vmstat and mpstat · the 16.2% st example · the scientific method in five steps:
+  formulate, gather, appraise, summarise, conclude · /proc/cpuinfo and its four identifying fields · physical id, core id,
+  ht, siblings · dmidecode -t types · ip a and ifconfig -a · gathering a cross-section and collecting at peak · CPU
+  utilisation, load average, per-process consumption · vmstat 5 5 and its columns · us/sy/id/wa, cs and in · the 50/50
+  rule of thumb · mpstat -P ALL · uptime and the three load averages · ps aux and the 70% rule · top · pages, page tables
+  and swap · LRU approximation, active and inactive lists, dirty and clean pages · soft and hard faults · swappiness and
+  the OOM killer · swapon -s and VM = RAM + swap · FreeBSD vmstat: avm, fre, flt, re, pi, po, fr, sr, and the w column ·
+  Linux si and so · iostat tps and kB_read/s · 100–300 seeks per second · separating data and logs, spreading swap · lsof
+  and fuser · fio: IOPS, average and maximum latency, percentiles · sar, sal, /var/log, sar -d, -n DEV, -A, sysstat ·
+  cfq, deadline and noop · /sys/block/sda/queue/scheduler and elevator= · perf_events, linux-tools, perf top and its
+  columns · triage: ps auxww, the 50% rule, more than two or three at 10%, uptime, vmstat paging, disk traffic without
+  paging, kill -STOP and -CONT, renice, ionice -c 3, ulimit -m and its kilobyte units · network overload and the
+  synchronised cron job · slow NFS, Kerberos and DNS, gethostent, forward and reverse lookups · the recommended reading.</p>
 </footer>
 
 </div>
@@ -30530,6 +31450,26 @@ const quiz = [
    a:['They are three names for the same password','A MIB is the schema describing a subtree, an OID is the dotted name of one variable in it, and the community string is (badly named) authentication','A MIB is the agent and an OID is the manager','An OID is a MIB version number'],
    correct:1,
    why:'MIBs describe the namespace, OIDs address values inside it (1.3.6.1.2.1.1.3 is sysUpTime), and the community string is a password by another name — often left at “public”, which is why SNMPv3 with real authentication and per-user access control is the right answer.'},
+  {q:'Of the four resources — CPU, memory, storage I/O and network I/O — which is the usual everyday bottleneck, and why?',
+   a:['CPU, because clock speed limits everything','Storage I/O, because a mechanical seek costs milliseconds — millions of CPU instructions — and each access stalls the process','Network, because bandwidth is always the scarcest','Memory, because it is the most expensive'],
+   correct:1,
+   why:'CPU is the resource people watch and, in everyday work, one of the least important: a faster CPU only helps when CPU is the constraint. A disk access costs a seek, which dwarfs what the machine could have done meanwhile. And because of virtual memory, a memory shortage turns into disk I/O too.'},
+  {q:'top shows %Cpu: 41.6 us, 42.2 sy, 0.0 id, 16.2 st on a virtual server. What is happening?',
+   a:['The CPU is idle 16.2% of the time','16.2% of the time the VM was ready to run but the hypervisor gave the cycles to someone else — either a quota or an oversubscribed host','The disk is 16.2% utilised','16.2% of memory is swapped'],
+   correct:1,
+   why:'st is stolen time. Two causes: the guest exceeded its CPU quota, or the physical host is oversubscribed. The fixes are a bigger instance, a higher quota, or different hardware — no amount of tuning inside the guest will help, and a check that only looks at utilisation will call the machine healthy.'},
+  {q:'A server shows constant page-outs (si and so in the thousands) whenever it is busy, and users complain. What is the fix?',
+   a:['Tune swappiness to 0','More physical memory, or a smaller working set — constant page-outs mean demand exceeds RAM','renice the busiest process','Change the I/O scheduler to noop'],
+   correct:1,
+   why:'Swappiness changes which pages the kernel prefers to reclaim, not whether it must; renice and the scheduler do nothing for a machine that has run out of memory. Occasional paging is normal and can be ignored; a constant stream means the working set does not fit.'},
+  {q:'Which Linux I/O scheduler is the sensible default for an SSD, and why?',
+   a:['cfq, because fairness matters most','noop (or none), because there is no head to seek and requests are already reordered by the device — kernel reordering buys nothing','deadline, because SSDs need deadlines','The scheduler makes no difference on SSDs'],
+   correct:1,
+   why:'cfq is a good default for mechanical disks on general-purpose servers; deadline minimises latency; noop is a FIFO and assumes the driver or device has already optimised the order, which is exactly the SSD case. Setting it via /sys lasts until reboot — elevator=noop on the kernel command line makes it stick.'},
+  {q:'“Every login takes two seconds, but the box is idle.” What is the most likely cause?',
+   a:['The CPU is throttled','A dependency is slow: DNS, NFS, Kerberos or LDAP lookups that block — forward and reverse DNS misconfiguration explains a surprising number of these','The disk is failing','The kernel needs tuning'],
+   correct:1,
+   why:'Systems consult remote services constantly, and a resolver that does not answer adds its timeout to every command that resolves a name. Measure the dependency — time getent hosts, check /etc/resolv.conf — before tuning the host, which is not where the problem is.'},
 ];
 
 
@@ -37453,6 +38393,234 @@ quiz.forEach((item, i) => {
 
   resetBtn.addEventListener('click', build);
   build();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 29 · memory calculator ---------- */
+(function(){
+  const ramEl = document.getElementById('memram');
+  const workEl = document.getElementById('memwork');
+  const swapEl = document.getElementById('memswap');
+  const diskEl = document.getElementById('memdisk');
+  const outEl = document.getElementById('memout');
+  if(!ramEl || !outEl) return;
+
+  function fmt(n, unit){
+    if(n >= 1) return n.toFixed(n >= 10 ? 0 : 1) + ' ' + unit;
+    if(n >= 0.001) return (n * 1000).toFixed(0) + ' m' + unit;
+    return (n * 1e6).toFixed(0) + ' µ' + unit;
+  }
+
+  function render(){
+    const ram = Number(ramEl.value), work = Number(workEl.value), swap = Number(swapEl.value);
+    const hdd = diskEl.value === 'hdd';
+    const latMs = hdd ? 8.3 : 0.1;
+    const faultsPerSec = 1000 / latMs;                 // 4 KiB pages, one at a time
+    const usefulMBs = faultsPerSec * 4 / 1024;         // MB/s of pages actually delivered
+
+    const lines = [];
+    lines.push('RAM ' + ram + ' GB · working set ' + work + ' GB · swap ' + swap + ' GB · backing store ' + (hdd ? 'HDD' : 'SSD'));
+    lines.push('virtual memory available: VM = RAM + swap = ' + (ram + swap) + ' GB');
+    lines.push('one hard fault costs about ' + latMs + ' ms, so the kernel can service ~' + Math.round(faultsPerSec) + ' faults/s');
+    lines.push('');
+
+    if(work <= ram){
+      const head = ram - work;
+      lines.push('verdict: fits, with ' + head + ' GB to spare.');
+      lines.push('  the untouched RAM is page cache, which is why a healthy Linux box always looks “full”.');
+      lines.push('  expect a small, steady fault rate from file reads — that is normal, not a problem.');
+      lines.push('  si and so in vmstat should be 0 or nearly 0.');
+    } else {
+      const excess = work - ram;
+      lines.push('verdict: the working set exceeds RAM by ' + excess + ' GB.');
+      if(excess > swap){
+        lines.push('  swap cannot absorb the overflow either: demand exceeds VM by ' + (excess - swap).toFixed(1) + ' GB.');
+        lines.push('  the out-of-memory killer will choose a victim, and choosing victims is not a performance strategy.');
+        lines.push('  ACTION: add RAM or shrink the working set. Nothing in this chapter will tune around this.');
+      } else {
+        lines.push('  the overflow fits in swap, so the system will not die — it will crawl.');
+        lines.push('  at ~' + Math.round(faultsPerSec) + ' faults/s × 4 KiB, the kernel delivers about ' + usefulMBs.toFixed(1) + ' MB/s of useful pages.');
+        const cycle = (excess * 1024) / usefulMBs;      // seconds to touch the whole excess once
+        lines.push('  touching the whole ' + excess + ' GB of excess once therefore takes about ' + fmt(cycle, 's') + '.');
+        lines.push('  every one of those faults blocks a process that could otherwise be working.');
+        lines.push('  expect si/so to climb, %wa to climb, and the load average to rise while the CPU sits half idle.');
+        lines.push('');
+        lines.push('  ACTION: more RAM is the only real fix. Swappiness (default 60) changes which pages get');
+        lines.push('  evicted, not how many have to be; ionice and renice do not touch this at all.');
+      }
+    }
+    if(!hdd && work > ram){
+      lines.push('');
+      lines.push('  note: the SSD makes each fault ' + Math.round(8.3 / 0.1) + '× cheaper, which is why swapping on an SSD feels');
+      lines.push('  less catastrophic. It is still slower than having the memory, and it wears the drive.');
+    }
+    outEl.textContent = lines.join('\n');
+  }
+
+  [ramEl, workEl, swapEl, diskEl].forEach(el => el.addEventListener('change', render));
+  render();
+})();
+
+/* ---------- Chapter 29 · IOPS calculator ---------- */
+(function(){
+  const devEl = document.getElementById('iodev');
+  const blockEl = document.getElementById('ioblock');
+  const qdEl = document.getElementById('ioqd');
+  const chartEl = document.getElementById('iochart');
+  const outEl = document.getElementById('ioout');
+  if(!devEl || !outEl) return;
+
+  const DEV = {
+    hdd:  { name:'7200 rpm HDD', seq:150,   rand1:120,  rand32:300,    schedule:'cfq (or deadline)' },
+    sata: { name:'SATA SSD',     seq:500,   rand1:1200, rand32:90000,  schedule:'noop / mq-deadline' },
+    nvme: { name:'NVMe SSD',     seq:3000,  rand1:8000, rand32:500000, schedule:'noop / none' }
+  };
+
+  function render(){
+    const d = DEV[devEl.value];
+    const block = Number(blockEl.value);
+    const qd = Number(qdEl.value);
+    const sequential = block >= 1024;
+
+    let mbps, iops;
+    if(sequential){
+      mbps = d.seq;
+      iops = d.seq * 1024 / block;                    // 1 MiB I/Os per second
+    } else {
+      const t = (qd - 1) / 31;
+      iops = d.rand1 + (d.rand32 - d.rand1) * t;
+      mbps = iops * block / 1024;
+    }
+    const peak = d.seq;
+    const pct = (mbps / peak) * 100;
+
+    const w = Math.max(2, Math.min(100, (mbps / 3000) * 100));
+    chartEl.innerHTML =
+      '<div style="font-size:11.5px;color:#8aa0bd;margin-bottom:4px">throughput vs a 3 GB/s reference</div>' +
+      '<div style="background:#101b2d;border:1px solid #22334a;border-radius:6px;height:22px;overflow:hidden">' +
+      '<div style="height:100%;width:' + w + '%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)"></div></div>' +
+      '<div style="font-family:var(--mono);font-size:11.5px;color:#2dd4bf;margin-top:4px">' + mbps.toFixed(mbps < 1 ? 2 : 1) + ' MB/s · ' + Math.round(iops) + ' IOPS</div>';
+
+    const lines = [];
+    lines.push(d.name + ' · ' + block + ' KiB ' + (sequential ? 'sequential' : 'random') + ' · queue depth ' + qd);
+    lines.push('throughput = IOPS × block size = ' + Math.round(iops) + ' × ' + block + ' KiB = ' + mbps.toFixed(mbps < 1 ? 2 : 1) + ' MB/s');
+    lines.push('that is ' + pct.toFixed(pct < 1 ? 2 : 1) + '% of the device’s sequential peak (' + peak + ' MB/s)');
+    lines.push('');
+
+    if(devEl.value === 'hdd' && !sequential && block < 16){
+      lines.push('verdict: the seek tax, in full.');
+      lines.push('  every 4 KiB request costs a head movement (~8.3 ms), so the drive spends its life looking for');
+      lines.push('  data instead of moving it. This is why “the database is slow” is so often a disk problem: a table');
+      lines.push('  scan is sequential and fine, an index lookup storm is random and hopeless.');
+      lines.push('  ACTION: more RAM (so the random set is cached), an SSD, or a redesign of the access pattern.');
+    } else if(devEl.value === 'hdd' && !sequential){
+      lines.push('verdict: the seek sets the ceiling; the block size decides how much you get per seek.');
+      lines.push('  The drive still finds about 120–300 positions per second, so 128 KiB per access buys');
+      lines.push('  ' + mbps.toFixed(1) + ' MB/s where 4 KiB buys 0.5. Deeper queues help here for a real reason:');
+      lines.push('  the scheduler can reorder seeks and turn some of that latency into throughput.');
+      lines.push('  ACTION: match the block size to the workload, and let the queue fill.');
+    } else if(devEl.value === 'hdd'){
+      lines.push('verdict: sequential work is what a hard disk is good at.');
+      lines.push('  Large reads and writes stream at bus speed; the seek amortises over the whole transfer.');
+      lines.push('  ACTION: batch and sort work so it is sequential — that is a real, if unfashionable, optimisation.');
+    } else if(!sequential){
+      lines.push('verdict: an SSD barely notices the block size.');
+      lines.push('  There is no head to move, so random 4 KiB is close to sequential in latency terms; the');
+      lines.push('  remaining gap is controller and bus overhead.');
+      lines.push('  ACTION: queue depth is your friend here — more outstanding requests means more parallelism.');
+    } else {
+      lines.push('verdict: sequential on flash is bus-bound.');
+      lines.push('  You are at the limit of the interface or the drive\'s controller, not of the media.');
+      lines.push('  ACTION: if this number matters, the next step is more devices, not more tuning.');
+    }
+    lines.push('');
+    lines.push('scheduler for this device: ' + d.schedule);
+    lines.push('measure, do not assume: fio on the exact block size and queue depth your workload uses.');
+    outEl.textContent = lines.join('\n');
+  }
+
+  [devEl, blockEl, qdEl].forEach(el => el.addEventListener('change', render));
+  render();
+})();
+
+/* ---------- Chapter 29 · triage ---------- */
+(function(){
+  const caseEl = document.getElementById('slowcase');
+  const outEl = document.getElementById('slowout');
+  if(!caseEl || !outEl) return;
+
+  const CASES = {
+    cpu: {
+      evidence: ['%Cpu: 96.1 us,  3.2 sy,  0.0 ni,  0.0 id,  0.6 wa,  0.00 st',
+                 'load average: 24.40, 21.07, 18.99    (4 cores)',
+                 '  PID USER   %CPU %MEM COMMAND',
+                 ' 2210 app    388  12.4 catalog-reindex'],
+      cause: 'One process is eating about four cores. Load 24 on 4 cores means twenty-odd runnable things are queueing for the CPU.',
+      next: ['ps auxww --sort=-%cpu | head', 'top -o %CPU', 'kill -STOP 2210   # does the system recover? then kill -CONT 2210'],
+      action: 'renice 10 -p 2210 to let interactive work through, tune the job if it is custom code, or move the reindex to a window that is not peak. Do not kill it unless it is an emergency.'
+    },
+    swap: {
+      evidence: ['procs -----------memory---------- ---swap-- -----io----',
+                 ' r  b   swpd    free   buff  cache    si    so    bi    bo',
+                 ' 4  2 8123456  120448  18211 220144  4821  6132  7104  6890',
+                 'swapon: /dev/sda2  8G  7.7G used'],
+      cause: 'The working set no longer fits in RAM. The kernel is paging constantly: si and so in the thousands, and two processes blocked (b) on I/O that should never have needed the disk.',
+      next: ['vmstat 5', 'free -m', 'swapon -s', 'ps auxww --sort=-rss | head'],
+      action: 'Add RAM, or reduce the working set. Swappiness only changes which pages get evicted, not whether; renice and ionice do nothing for this. If a single process grew without bound, that is the bug.'
+    },
+    io: {
+      evidence: ['%Cpu:  3.1 us,  8.4 sy,  0.0 ni,  4.2 id, 84.3 wa,  0.0 st',
+                 'Device:  tps   kB_read/s  kB_wrtn/s   await  %util',
+                 'sda     312.4     1024.7     88421.2   41.20  99.8'],
+      cause: 'The disk is saturated and the CPU is idle waiting for it. 84% of the time the machine could work, it was blocked on I/O — the backups and the database are fighting over the same spindle.',
+      next: ['iostat -x 5', 'lsof /var/lib/mysql', 'ionice -c 3 -p $(pgrep -f backup)', 'ps -eo pid,comm,%cpu --sort=-%cpu | head'],
+      action: 'ionice -c 3 the backup so it only uses idle bandwidth; move the backup target to another device; schedule it outside the peak. renice will not help a process waiting on a disk.'
+    },
+    stolen: {
+      evidence: ['%Cpu: 41.6 us, 42.2 sy, 0.0 ni, 0.0 id, 0.0 wa, 0.0 hi, 0.0 si, 16.2 st',
+                 'load average: 3.40, 2.25, 2.08    (2 vCPU)'],
+      cause: 'Stolen time: the virtual machine was ready to run and the hypervisor gave the cycles to somebody else. The guest kernel is healthy; its host is not sharing fairly.',
+      next: ['vmstat 1 5   # watch the st column', 'mpstat -P ALL 1 5'],
+      action: 'Raise the CPU quota, buy a larger instance, or stop/start the instance so it lands on different hardware. There is nothing to tune inside the guest — this is the one case where “restart it” is a real answer.'
+    },
+    net: {
+      evidence: ['$ curl -o /dev/null -s -w "%{time_total}\\n" http://localhost/    → 0.004',
+                 '$ curl -o /dev/null -s -w "%{time_total}\\n" http://10.0.4.9/     → 1.820',
+                 'ss -s:  retrans 412   tcp 1882   (link: 1 Gb/s, 940 Mb/s in use)'],
+      cause: 'The application is fine locally, so the problem is on the wire: the link is saturated and retransmissions are adding seconds of delay.',
+      next: ['ss -s', 'ss -tin', 'sar -n DEV 2 10', 'tcpdump -i eth0 -c 50 -nn'],
+      action: 'Find the talker, then segment, rate-limit or spread the traffic. A saturated link cannot be tuned; it can only be sized, shaped or bypassed.'
+    },
+    dns: {
+      evidence: ['$ time ssh web-01 true        → real 0m2.011s',
+                 '$ time getent hosts web-01    → real 0m2.004s',
+                 '$ cat /etc/resolv.conf        → nameserver 10.0.0.53  (unreachable)'],
+      cause: 'Nothing on the box is slow. Every name lookup is waiting two seconds for a resolver that does not answer, and every login, cron job and HTTP call that resolves a name pays that tax.',
+      next: ['time getent hosts web-01', 'cat /etc/resolv.conf', 'dig @10.0.0.53 web-01 +time=2'],
+      action: 'Fix DNS. This is the most common “the server is slow” that is not about the server: forward and reverse lookups, an unreachable resolver, or an NFS/Kerberos server that has gone quiet. Measure the dependency before you tune the host.'
+    }
+  };
+
+  function render(){
+    const c = CASES[caseEl.value];
+    const lines = [];
+    lines.push('# what you see');
+    c.evidence.forEach(l => lines.push('  ' + l));
+    lines.push('');
+    lines.push('# diagnosis');
+    lines.push('  ' + c.cause);
+    lines.push('');
+    lines.push('# next commands');
+    c.next.forEach(l => lines.push('  $ ' + l));
+    lines.push('');
+    lines.push('# what to do');
+    lines.push('  ' + c.action);
+    outEl.textContent = lines.join('\n');
+  }
+
+  caseEl.addEventListener('change', render);
+  render();
 })();
 </script>
 
