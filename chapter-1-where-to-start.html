@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapters 1–30 | UNIX &amp; Linux System Administration Handbook</title>
+<title>Chapters 1–31 | UNIX &amp; Linux System Administration Handbook</title>
 <style>
 :root{
   --bg:#080e19; --bg2:#0b1322; --panel:#101b2d; --panel2:#152238;
@@ -577,6 +577,20 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a href="#dcsecurity"><em>30.5</em>Security</a>
     <a href="#dctools"><em>30.6</em>Tool box</a>
     <a href="#dcreading"><em>30.7</em>Further reading</a>
+    <p>Chapter 31 · Methodology</p>
+    <a href="#ch31top"><em>31</em>Overview</a>
+    <a href="#ch31"><em>—</em>The chapter in one screen</a>
+    <a href="#devops"><em>31.1</em>DevOps (CLAMS)</a>
+    <a href="#sysadminrole"><em>31.1</em>The admin’s role</a>
+    <a href="#tickets"><em>31.2</em>Ticketing</a>
+    <a href="#docsmaint"><em>31.3</em>Documentation</a>
+    <a href="#environments"><em>31.4</em>Environments</a>
+    <a href="#disaster"><em>31.5</em>Disaster management</a>
+    <a href="#policies"><em>31.6</em>Policies &amp; procedures</a>
+    <a href="#sla"><em>31.7</em>SLAs</a>
+    <a href="#compliance"><em>31.8</em>Compliance</a>
+    <a href="#legal"><em>31.9</em>Legal issues</a>
+    <a href="#community"><em>31.10–11</em>Community &amp; reading</a>
     <p>Interactive</p>
     <a href="#lab"><em>&#9654;</em>Shell lab</a>
     <a href="#quiz"><em>?</em>Self-check quiz</a>
@@ -587,10 +601,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
 <div class="wrap">
 
 <header class="hero" id="top">
-  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–30</div>
+  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–31</div>
   <h1>Where to Start <span class="thin">&amp; how a system boots</span></h1>
   <p class="lede">
-    Thirty chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
+    Thirty-one chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
     orientation briefing, the boot chapter (firmware, GRUB, systemd, rescue), access control (who may do what,
     and how root's powers are handed out), process control (signals, ps, top, /proc, schedulers), the
     filesystem (one namespace, seven file types, the attributes that decide everything), software (PXE,
@@ -617,14 +631,18 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     the I/O scheduler, and the triage that answers “my server just got really slow”; and finally the part you can carry in a
     tool bag — the data center itself: racks and the raised floor that is over, UPSs and generators with 72 hours of fuel,
     kW and kVA and PUE, cooling loads in BTUH and tons, hot and cold aisles, the four reliability tiers and the 26 minutes
-    a year that Tier 4 buys, and the fences, guards and badge readers that keep the building boring.
-    This page is an original study summary of all thirty.
+    a year that Tier 4 buys, and the fences, guards and badge readers that keep the building boring; and finally the
+    chapter with no commands in it — methodology, policy and politics: DevOps and its CLAMS, ticketing and one owner per
+    task, documentation that stays true, environment separation with an audit trail, disaster plans kept off-line,
+    policies versus procedures, SLAs you can measure, the compliance alphabet, and the legal facts of logs, licences and
+    acceptable use.
+    This page is an original study summary of all thirty-one.
   </p>
   <div class="hero-meta">
     <span class="pill">Book: <b>Nemeth · Snyder · Hein · Whaley · Mackin</b></span>
     <span class="pill">Publisher: <b>Addison-Wesley, 2017</b></span>
-    <span class="pill">Pages <b>3–1104</b></span>
-    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8 · 30.1–30.7</b></span>
+    <span class="pill">Pages <b>3–1135</b></span>
+    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8 · 30.1–30.7 · 31.1–31.11</b></span>
   </div>
 </header>
 
@@ -776,6 +794,10 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a class="toc-card" href="#cooling"><span>30.3</span><b>Cooling</b><i>BTUH, tons, hot and cold aisles.</i></a>
     <a class="toc-card" href="#tiers"><span>30.4</span><b>Tiers</b><i>N, N+1, 2N — and the nines.</i></a>
     <a class="toc-card" href="#dcsecurity"><span>30.5</span><b>Doors</b><i>Fences, guards, badge readers.</i></a>
+    <a class="toc-card" href="#devops"><span>31.1</span><b>DevOps</b><i>Culture, lean, automation, measurement, sharing.</i></a>
+    <a class="toc-card" href="#tickets"><span>31.2</span><b>Tickets</b><i>One owner, one human reply.</i></a>
+    <a class="toc-card" href="#disaster"><span>31.5</span><b>Disaster</b><i>A plan, a kit, and someone in charge.</i></a>
+    <a class="toc-card" href="#policies"><span>31.6</span><b>Policy</b><i>Rules, recipes, and enforcement.</i></a>
   </div>
 </section>
 
@@ -31071,8 +31093,8 @@ Overhead  Shared Object            Symbol
       measurements, case studies, and the efficiency argument in far more depth than one chapter allows.
     </li>
   </ul>
-  <div class="callout">
-    <div class="ct">Where this connects</div>
+  <div class="callout tip">
+    <b>Where this connects.</b>
     <p>
       Chapter 30 is the only chapter in this book that is mostly about concrete, and it still rhymes with the rest.
       The <b>PUE</b> discussion is chapter 28's monitoring argument at building scale: measure at the aisle, the rack and the
@@ -31085,6 +31107,1071 @@ Overhead  Shared Object            Symbol
       If your servers live in somebody else's building, most of this chapter is still yours to read: you own the racks, the
       power budget you were sold, the aisle discipline inside your cages, and the question you ask before signing — how is it
       cooled, how is it powered, and what happens on the day the utility fails?
+    </p>
+  </div>
+</section>
+
+
+<div class="chapband" id="ch31top">
+  <span>Chapter thirty-one · Methodology</span>
+  <h2>Methodology, Policy, and Politics</h2>
+  <p>The nontechnical half of the job: how an IT organisation organises itself, how a request becomes work, and how a
+  rule becomes something you can actually enforce. An original study summary of chapter 31 (pages 1105–1135).</p>
+  <div class="meta">
+    <span class="pill">Sections <b>31.1 – 31.11</b></span>
+    <span class="pill">Core idea <b>enterprise needs drive IT</b></span>
+    <span class="pill">Interactive <b>triage, SLA, risk</b></span>
+  </div>
+</div>
+
+<section id="ch31">
+  <h2><span class="num">OVERVIEW</span>The chapter in one screen</h2>
+  <p class="section-lead">Everything in this book so far was technical. This chapter is about the organisation that
+  contains the technology — and it is the chapter most likely to decide whether your work survives contact with a
+  business.</p>
+  <p>
+    For most of the last four decades, the dominant philosophy of IT management was to <b>increase stability by
+    minimising change</b>. Hundreds or thousands of users depended on a single system; when it failed, hardware had to be
+    express-shipped and software reinstalled, and IT teams lived in fear that something would break that they could not
+    fix. The side effects were ugly: departments stuck in the past, <b>technical debt</b> accumulating in systems nobody
+    dared touch, and IT staff as the butt of jokes from the boardroom to the holiday party.
+  </p>
+  <p>
+    Cloud infrastructure, virtualisation, automation and broadband changed the economics. One-off systems became armies of
+    clones <i>managed as battalions</i>, and the culture followed the technology: a service philosophy called
+    <b>DevOps</b> that lets IT drive change instead of resisting it. The name is a portmanteau of development and
+    operations, the two disciplines it combines.
+  </p>
+  <div class="callout tip">
+    <b>The golden rule of system administration.</b>
+    <p>An IT organisation is not a group of people who set up Wi-Fi and laptops. It is a collection of people and roles
+    that use technology to accelerate the organisation's mission — and <b>enterprise needs drive IT activities, not the
+    other way around</b>. Everything else in this chapter is a corollary of that sentence.</p>
+  </div>
+  <p>
+    None of it is specific to a particular size of shop. The advice applies equally to a part-time administrator and to a
+    large group of full-time professionals: like green vegetables, it is good for you no matter what size meal you are
+    preparing. Chapter 31 is therefore a fitting last chapter — after thirty chapters of how the machine works, this is
+    how the humans who keep it working are supposed to organise.
+  </p>
+</section>
+
+<section id="devops">
+  <h2><span class="num">31.1</span>The grand unified theory: DevOps</h2>
+  <p class="section-lead">The old arrangement was a wall with a hand-off hole in it. DevOps is the admission that the wall
+  was the problem.</p>
+  <p>
+    System administration and other operational roles have traditionally been separate from application development and
+    project management. The theory was clean: developers push products forward with new features, while the stolid,
+    change-resistant operations team provides 24×7 management of production. The practice is <b>tremendous internal
+    conflict</b> that ultimately fails both the business and its clients — the book illustrates it with a cartoon
+    (Exhibit A, credited to Dave Roth) in which the two sides discover they are working on the same problem from opposite
+    ends.
+  </p>
+  <p>
+    DevOps mingles developers — programmers, application analysts, owners, project managers — with operations staff —
+    system and network administrators, security monitors, data center staff, database administrators — in a tightly
+    integrated way. The belief underneath is simple: a collaborative team breaks down barriers, reduces finger-pointing
+    and produces better results.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>DevOps is</th><th>DevOps is not</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>A philosophy<br>A team<br>An environment</td>
+          <td>A person<br>A job title<br>A tool</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Exhibit B in the book, reproduced because people get it wrong constantly: “DevOps engineer” is a job
+  title, which is on the wrong side of the table.</p>
+  <p>
+    The history matters. The early 2000s moved the development side from <b>waterfall</b> release cycles to <b>agile</b>
+    iterative development, which increased the speed at which products, features and fixes could be created — and then
+    watched deployment stall because operations could not move at the same pace. Hitching the two groups together let
+    everyone accelerate down the road at once, which is the origin story of DevOps.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 340" role="img" aria-label="Two circles, Dev and Ops, overlapping in the middle, with the CLAMS tenets around them: culture, lean, automation, measurement, sharing">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">the overlap is the point — and it should be larger than feels comfortable</text>
+
+        <circle cx="330" cy="150" r="112" fill="#38bdf8" opacity=".10" stroke="#38bdf8"/>
+        <circle cx="470" cy="150" r="112" fill="#a78bfa" opacity=".10" stroke="#a78bfa"/>
+        <text x="286" y="118" class="tiny m" text-anchor="middle" fill="#38bdf8">DEV</text>
+        <text x="286" y="138" class="tiny" text-anchor="middle" fill="#8aa0bd">code, features,</text>
+        <text x="286" y="152" class="tiny" text-anchor="middle" fill="#8aa0bd">tests, reviews</text>
+        <text x="514" y="118" class="tiny m" text-anchor="middle" fill="#a78bfa">OPS</text>
+        <text x="514" y="138" class="tiny" text-anchor="middle" fill="#8aa0bd">systems, security,</text>
+        <text x="514" y="152" class="tiny" text-anchor="middle" fill="#8aa0bd">capacity, on-call</text>
+
+        <text x="400" y="132" class="tiny m" text-anchor="middle" fill="#eaf2ff">shared</text>
+        <text x="400" y="148" class="tiny" text-anchor="middle" fill="#eaf2ff">on-call</text>
+        <text x="400" y="162" class="tiny" text-anchor="middle" fill="#eaf2ff">chat room</text>
+        <text x="400" y="176" class="tiny" text-anchor="middle" fill="#eaf2ff">pipeline</text>
+
+        <rect x="614" y="42" width="252" height="216" rx="9" class="box"/>
+        <text x="630" y="64" class="tiny m" fill="#f5b544">DevOps is CLAMS</text>
+        <text x="630" y="86" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">C</tspan>ulture — everyone works together</text>
+        <text x="630" y="106" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">L</tspan>ean — real time, one problem at a time</text>
+        <text x="630" y="126" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">A</tspan>utomation — twice means automate</text>
+        <text x="630" y="146" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">M</tspan>easurement — sub-second, whole stack</text>
+        <text x="630" y="166" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">S</tspan>haring — internally and externally</text>
+        <text x="630" y="196" class="tiny" fill="#6c7f9c">no weekly meeting about DevOps —</text>
+        <text x="630" y="212" class="tiny" fill="#6c7f9c">scheduling one means you have failed</text>
+        <text x="630" y="236" class="tiny" fill="#f87171">the first six weeks of shared on-call hurt</text>
+        <text x="630" y="250" class="tiny" fill="#f87171">— then it turns around. Trust us.</text>
+
+        <text x="26" y="300" class="tiny m" fill="#8aa0bd">old model</text>
+        <text x="96" y="300" class="tiny" fill="#6c7f9c">dev throws features over the wall → ops says no → everyone blames everyone</text>
+        <text x="26" y="318" class="tiny m" fill="#4ade80">devops</text>
+        <text x="96" y="318" class="tiny" fill="#8aa0bd">same people, same wall removed, shared responsibility for the whole life cycle</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 145.</b> The two disciplines, the overlap that DevOps asks for, and the five tenets memorised as
+    CLAMS. The overlap is deliberately uncomfortable: the book's claim is that the optimal amount is higher than most people
+    would choose on their own.</figcaption>
+  </figure>
+  <h3>Culture</h3>
+  <p>
+    People are the ultimate drivers of a successful team, so the cultural piece comes first — and it may require changes in
+    reporting structure, seating and even job responsibilities. A good system administrator occasionally writes code; a
+    good developer regularly looks at infrastructure metrics. The book's typical features of a DevOps culture:
+  </p>
+  <ul>
+    <li><b>Simultaneous on-call.</b> Dev and Ops both carry 24×7 “everyone gets paged” responsibility for the whole
+      environment, which has the useful side effect that root causes get fixed wherever they occur. The first six weeks
+      are painful; then it turns around.</li>
+    <li><b>No launch without automated testing and monitoring</b> at both system and application level. This seals in
+      functionality and creates a contract between the two teams: both sign off before anything goes live.</li>
+    <li><b>Production is mirrored by an identical development environment</b>, which creates a runway for testing and
+      reduces accidents in production.</li>
+    <li><b>Cross-reviews.</b> Dev runs code reviews that Ops is invited to; Ops runs infrastructure reviews that Dev
+      attends. Architecture is no longer purely a Dev function.</li>
+    <li><b>Joint stand-ups.</b> Meetings should generally be minimised, but a short joint stand-up is a useful stopgap for
+      communication.</li>
+    <li><b>One chat room for everything</b> — architecture, direction, sizing and operations. This is ChatOps, and the
+      platforms have names: HipChat, Slack, MatterMost, Zulip.</li>
+  </ul>
+  <h3>Lean</h3>
+  <p>
+    The quickest way to explain the lean aspect: <b>if you schedule a recurring weekly meeting to discuss your DevOps
+    implementation plan, you have instantly failed.</b> DevOps is real-time interaction among people, processes and
+    systems. Use real-time tools, solve component problems one at a time, ask “what can we do today”, and resist the
+    temptation to boil the ocean.
+  </p>
+  <h3>Automation</h3>
+  <p>Two golden rules, both worth carving somewhere:</p>
+  <pre><code>1. If you need to perform a task more than twice, automate it.
+2. Don't automate what you don't understand.</code></pre>
+  <p>
+    What automation buys you: staff freed from mundane work, fewer human errors, infrastructure captured as code with
+    trackable versions, easier evolution with easy rollback, and elastic scale — need more, spin some up; need less, kill
+    them off. The tools are already familiar from this book: Ansible, Salt, Puppet and Chef (chapter 23) for
+    configuration; Jenkins and Bamboo for pipelines (chapter 26); Packer and Terraform for low-level infrastructure.
+    Choose the tool that fits the function rather than choosing a tool and hunting for questions it answers, and
+    <b>re-evaluate your tool set every year or two</b>.
+  </p>
+  <p>A minimum automation strategy covers four things:</p>
+  <ul>
+    <li><b>Machine setup</b> — not just the OS install but all the software and local configuration a machine needs to
+      enter production. Plan for several machine types from the beginning; you will need them.</li>
+    <li><b>Configuration management</b> — changes go into the configuration base and are applied to every machine of that
+      type, which is what keeps the environment consistent.</li>
+    <li><b>Automated promotion of code</b> — dev to test to production, with automated testing and clear promotion
+      criteria.</li>
+    <li><b>Systematic patching</b> — a standard, easy way to deploy updates, which correctly handles machines that were
+      off when the update ran: check at boot, or on a schedule (chapter 4's periodic processes).</li>
+  </ul>
+  <h3>Measurement</h3>
+  <p>
+    Scale has pushed instrumentation forward. The gold standard is <b>sub-second measurements across the whole service
+    stack</b> — business, application, database, subsystems, servers, network — and the tooling is Graphite, Grafana, ELK,
+    Icinga, Zenoss and friends. But having data and using it are different things. A mature shop makes metrics visible and
+    evangelises them to everyone inside and outside IT, sets nominal targets for each one, and chases every anomaly to its
+    cause. This is chapter 28 again, with a management layer on top.
+  </p>
+  <h3>Sharing</h3>
+  <p>
+    Collaborative work sits at the heart of the effort. Staff should be encouraged and <i>incentivised</i> to share
+    internally — lunch-and-learns, team show-and-tell, wiki how-tos — and externally — meetups, white papers, conferences.
+    It extends the silo-busting philosophy past the local group and helps everyone grow.
+  </p>
+</section>
+
+<section id="sysadminrole">
+  <h2><span class="num">31.1</span>System administration in a DevOps world</h2>
+  <p class="section-lead">The job title may change; the job does not. Somebody still has to own the infrastructure.</p>
+  <p>
+    System administrators have always been the jacks-and-jills of all trades, and that remains true under the DevOps
+    umbrella. The role oversees systems and infrastructure, typically including:
+  </p>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Build</span><h3>Infrastructure</h3><p>Building, configuring, automating and deploying systems; keeping the OS and major subsystems secure, patched and current.</p></div>
+    <div class="card"><span class="tag">Evangelise</span><h3>The tooling</h3><p>Deploying and supporting the DevOps stack — CI/CD, monitoring, measurement, containers, virtualisation, ChatOps — and coaching colleagues on it.</p></div>
+    <div class="card"><span class="tag">Operate</span><h3>The running service</h3><p>Monitoring infrastructure, physical or cloud, against performance and availability requirements; fixing problems as they occur.</p></div>
+    <div class="card"><span class="tag">Plan</span><h3>The future</h3><p>Capacity and expansion planning, and the life cycle of infrastructure components from purchase to disposal.</p></div>
+    <div class="card"><span class="tag">Serve</span><h3>The users</h3><p>Responding to resource and enhancement requests, and managing outside vendors — cloud, colocation, DR, retention, connectivity, plant, hardware service.</p></div>
+    <div class="card"><span class="tag">Glue</span><h3>The team</h3><p>Advocating cooperation among team members, and maintaining an emergency stash of ibuprofen, tequila and/or chocolate for the not-so-fresh days.</p></div>
+  </div>
+  <p>
+    That list is only a subset of the breadth the job covers. The chapter's summary of the role is the best short
+    description in the book: <b>part drill sergeant, part mother hen, part EMT, and part glue</b>.
+  </p>
+  <div class="callout warn">
+    <b>The one rule that outranks the others.</b>
+    <p>DevOps is founded on overcoming one's normal territorial impulses. If you find yourself at war with other team
+    members, step back and remember that you are most effective when you are seen as the person who helps everyone else
+    succeed. Being right is worth less than being trusted.</p>
+  </div>
+</section>
+
+<section id="tickets">
+  <h2><span class="num">31.2</span>Ticketing and task management systems</h2>
+  <p class="section-lead">One system, one owner per ticket, and a human reply. Everything else is configuration.</p>
+  <p>
+    A ticketing and task management system sits at the heart of every functioning IT group, and in the DevOps spirit
+    there should be <b>one system spanning all IT disciplines</b>: enhancement requests, issue management and software bug
+    tracking all in the same place. A good system prevents the two classic workflow failures — tasks that fall through
+    the cracks because everyone assumes someone else has them, and duplicated effort because two groups work the same
+    problem without knowing.
+  </p>
+  <h3>What a ticket system does</h3>
+  <p>
+    It accepts requests through email and web, tracks them from submission to solution, lets managers assign them to
+    groups or individuals, lets staff see the pending queue, lets users see status and ownership, and lets managers extract
+    the numbers that matter: open tickets, average time to close, “productivity” per staff member, the percentage of
+    unresolved (<b>rotting</b>) tickets, and workload distribution by time to solution.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Ticket lifecycle: submission by email or web, automated confirmation with a tracking number, a human acknowledgement, ownership assigned by the dispatcher, resolution, and searchable history">
+      <defs><marker id="arw45" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">the part that decides whether users trust the system is step three</text>
+
+        <rect x="26" y="40" width="150" height="66" rx="7" class="box"/>
+        <text x="101" y="62" class="tiny m" text-anchor="middle">1 · submit</text>
+        <text x="101" y="80" class="tiny" text-anchor="middle" fill="#8aa0bd">email or web form</text>
+        <text x="101" y="96" class="tiny" text-anchor="middle" fill="#6c7f9c">match the users’ culture</text>
+
+        <line x1="180" y1="73" x2="212" y2="73" stroke="#8aa0bd" marker-end="url(#arw45)"/>
+
+        <rect x="216" y="40" width="160" height="66" rx="7" fill="#38bdf8" opacity=".1" stroke="#38bdf8"/>
+        <text x="296" y="62" class="tiny m" text-anchor="middle" fill="#38bdf8">2 · auto-confirm</text>
+        <text x="296" y="80" class="tiny" text-anchor="middle" fill="#8aa0bd">tracking number</text>
+        <text x="296" y="96" class="tiny" text-anchor="middle" fill="#6c7f9c">clearly just a robot</text>
+
+        <line x1="380" y1="73" x2="412" y2="73" stroke="#8aa0bd" marker-end="url(#arw45)"/>
+
+        <rect x="416" y="40" width="170" height="66" rx="7" fill="#f5b544" opacity=".1" stroke="#f5b544"/>
+        <text x="501" y="60" class="tiny m" text-anchor="middle" fill="#f5b544">3 · a real person</text>
+        <text x="501" y="76" class="tiny" text-anchor="middle" fill="#8aa0bd">promptly, even with</text>
+        <text x="501" y="90" class="tiny" text-anchor="middle" fill="#8aa0bd">no new information</text>
+        <text x="501" y="102" class="tiny" text-anchor="middle" fill="#f87171">promises the plan, not the fix</text>
+
+        <line x1="590" y1="73" x2="622" y2="73" stroke="#8aa0bd" marker-end="url(#arw45)"/>
+
+        <rect x="626" y="40" width="248" height="66" rx="7" class="box"/>
+        <text x="642" y="62" class="tiny m">4 · dispatcher assigns one owner</text>
+        <text x="642" y="80" class="tiny" fill="#8aa0bd">skills + time decide who, not seniority</text>
+        <text x="642" y="96" class="tiny" fill="#6c7f9c">“I take responsibility for this”</text>
+
+        <line x1="750" y1="110" x2="750" y2="146" stroke="#8aa0bd" marker-end="url(#arw45)"/>
+
+        <rect x="626" y="150" width="248" height="58" rx="7" fill="#4ade80" opacity=".08" stroke="#4ade80"/>
+        <text x="642" y="172" class="tiny m" fill="#4ade80">5 · resolve and record</text>
+        <text x="642" y="190" class="tiny" fill="#8aa0bd">the solution becomes searchable history</text>
+
+        <line x1="622" y1="179" x2="590" y2="179" stroke="#8aa0bd" marker-end="url(#arw45)"/>
+
+        <rect x="316" y="150" width="266" height="58" rx="7" class="box"/>
+        <text x="332" y="172" class="tiny m">6 · reuse</text>
+        <text x="332" y="190" class="tiny" fill="#8aa0bd">FAQ entries, training material, closed tickets</text>
+
+        <rect x="26" y="228" width="410" height="86" rx="8" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="42" y="248" class="tiny m" fill="#f87171">what kills acceptance</text>
+        <text x="42" y="266" class="tiny" fill="#8aa0bd">A ticket that vanishes into silence. Users will wait patiently for a</text>
+        <text x="42" y="280" class="tiny" fill="#8aa0bd">reasonable time; they will not tolerate being ignored. And a ticket that</text>
+        <text x="42" y="294" class="tiny" fill="#8aa0bd">comes back misunderstood is worse than a slow one — read it twice.</text>
+
+        <rect x="462" y="228" width="412" height="86" rx="8" fill="#4ade80" opacity=".05" stroke="#4ade80"/>
+        <text x="478" y="248" class="tiny m" fill="#4ade80">what makes the history valuable</text>
+        <text x="478" y="266" class="tiny" fill="#8aa0bd">Searchable tickets are a map of your infrastructure’s failure modes and</text>
+        <text x="478" y="280" class="tiny" fill="#8aa0bd">the tone your customers expect. They are also discoverable in litigation:</text>
+        <text x="478" y="294" class="tiny" fill="#8aa0bd">follow the retention policy your legal department sets.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 146.</b> A ticket's life. The automated confirmation is a receipt, not a response; the human
+    acknowledgement is what users actually judge you on.</figcaption>
+  </figure>
+  <h3>Ownership, and what it is not</h3>
+  <p>
+    Work can be shared, but responsibility does not distribute well. <b>Every task should have one well-defined owner</b> —
+    not necessarily a manager, just someone willing to say “I take responsibility for making sure this gets done”. A
+    useful side effect is that it is then clear who changed what, which matters when something starts behaving
+    differently. But being responsible must not mean being a scapegoat: if your organisation treats ownership as
+    blameworthiness, the supply of volunteers will dry up quickly. The goal is to remove ambiguity about who is
+    addressing the problem, not to allocate fault.
+  </p>
+  <p>
+    Two more pieces of human engineering. First, assignments should balance <b>strength against growth</b>: route work to
+    a knowledgeable person so the customer is served, but occasionally give someone something challenging so they learn.
+    Second, don't punish people for reporting problems: if the person who spots an unpleasant, unassigned task is
+    immediately given that task, you have just taught the team to stay quiet. Give them a way to raise an issue without
+    owning it — an unassigned ticket or a mailing alias.
+  </p>
+  <h3>User acceptance</h3>
+  <p>
+    Receiving a prompt response from a real person is a critical determinant of satisfaction, even when that response
+    contains nothing more than the automated one did. For most problems it matters far more that a human has looked at
+    the ticket than that it is fixed this minute. Users understand that administrators are busy; they are not willing to
+    be ignored.
+  </p>
+  <p>
+    The submission channel is cultural too: some users want a web form, some want email, some will only phone. And
+    administrators must actually parse what was asked. It is embarrassingly easy to read the first sentence, form an
+    impression, and treat the rest as “blah blah blah” — so that the reply, however fast, answers a different question and
+    the user starts again. Tickets are often vague because the submitter lacks the vocabulary; users still guess at the
+    cause, and sometimes the guess is right. Decode the ticket, trace the user's reasoning, and find the underlying
+    problem.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Open source</th><th>Input</th><th>Language</th><th>Back end</th><th>Web site</th></tr></thead>
+      <tbody>
+        <tr><td>Double Choco Latte</td><td>web</td><td>PHP</td><td>MySQL, PostgreSQL</td><td>github.com/gnuedcl/dcl</td></tr>
+        <tr><td>Mantis</td><td>web, email</td><td>PHP</td><td>MySQL</td><td>mantisbt.org</td></tr>
+        <tr><td>OTRS</td><td>web, email</td><td>Perl</td><td>DB2, MySQL, Oracle, PostgreSQL</td><td>otrs.org</td></tr>
+        <tr><td>RT: Request Tracker</td><td>web, email</td><td>Perl</td><td>MySQL</td><td>bestpractical.com</td></tr>
+        <tr><td>osTicket</td><td>web, email</td><td>PHP</td><td>MySQL</td><td>osticket.com</td></tr>
+        <tr><td>Bugzilla</td><td>web, email</td><td>Perl</td><td>MySQL, Oracle, PostgreSQL</td><td>bugzilla.org</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Table 31.1 in the book — the open-source options, with the details that actually decide an
+  installation.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Commercial</th><th>Scale</th><th>Web site</th></tr></thead>
+      <tbody>
+        <tr><td>EMC Ionix</td><td>huge infrastructure</td><td>infra-corp.com/solutions</td></tr>
+        <tr><td>HEAT</td><td>medium</td><td>ticomix.com</td></tr>
+        <tr><td>Jira</td><td>any</td><td>atlassian.com</td></tr>
+        <tr><td>Remedy (BMC)</td><td>huge infrastructure</td><td>remedy.com</td></tr>
+        <tr><td>ServiceDesk</td><td>huge infrastructure</td><td>ca.com/us/service-desk.aspx</td></tr>
+        <tr><td>ServiceNow</td><td>any</td><td>servicenow.com</td></tr>
+        <tr><td>Track-It!</td><td>medium</td><td>trackit.com</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Table 31.2 is the commercial half, and the book's warning is worth repeating: some of these are complex enough to need
+    one or two people just to keep them running. Jira and ServiceNow are also available as software as a service, which
+    removes that problem and adds a different one — your ticket history now lives in somebody else's building, which
+    chapter 30 will have opinions about.
+  </p>
+  <h3>Dispatching: the experiment that failed and the one that worked</h3>
+  <p>
+    In a large group, even with an excellent ticketing system, one problem remains: several people dividing attention
+    between their current task and an incoming queue is inefficient. The book's first attempt was <b>half-day shifts on
+    queue duty</b>. It failed, because not everyone had the skill to answer every question: answers were sometimes wrong
+    for that customer, environment or support contract, senior people had to hover to catch the mistakes, and service got
+    worse for no gain.
+  </p>
+  <p>
+    The second attempt works: a <b>dispatcher</b> role, rotating monthly among senior administrators, who reads new tickets,
+    farms them out using a home-grown database of staff skills and availability, contacts users for the information
+    needed to prioritise, and makes sure nothing rots. Note what this is not: the dispatcher does not do the work, and the
+    dispatcher does not have to be a manager. It is a routing function, and routing is a skill.
+  </p>
+  <div class="demo" id="ticketdemo">
+    <div class="head"><h4>Live demo · which ticket goes first?</h4><span class="hint">five tickets, four policies, one honest comparison</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">prioritisation policy</span>
+        <select id="tpol" aria-label="prioritisation policy">
+          <option value="book" selected>the book's three levels</option>
+          <option value="severity">outage severity, then reach</option>
+          <option value="squeaky">the squeaky wheel</option>
+          <option value="fifo">first in, first out</option>
+        </select>
+      </div>
+      <div id="tqueue" class="tablewrap"></div>
+      <div class="demoout" id="tout"></div>
+    </div>
+  </div>
+</section>
+
+<section id="docsmaint">
+  <h2><span class="num">31.3</span>Local documentation maintenance</h2>
+  <p class="section-lead">Everyone agrees documentation is good for them, in the same way everyone agrees about leafy
+  green vegetables. Nobody writes it without prodding.</p>
+  <p>Four reasons to care, in increasing order of importance:</p>
+  <ul>
+    <li><b>It removes a single point of failure.</b> A tool that deploys workstations in seconds is nearly worthless if the
+      only person who understands it is on holiday, or has quit.</li>
+    <li><b>It aids reproducibility.</b> Practices that live only in institutional memory are followed inconsistently;
+      administrators who cannot find the procedure have to wing it.</li>
+    <li><b>It saves time.</b> It does not feel like it while you write, but re-solving a forgotten problem for three days
+      converts most sceptics.</li>
+    <li><b>It makes the system intelligible.</b> Modifications made from partial understanding do not quite fit the
+      architecture, entropy accumulates, and eventually even the people who run the thing see a pile of hacks and want to
+      start again from scratch.</li>
+  </ul>
+  <p>
+    Keep local documentation in a well-defined place — an internal wiki, or a service such as Google Drive — and then
+    protect it: a malicious user with write access to your runbooks can do real damage. Balance that against
+    accessibility: everyone who needs to read it should find it (make it searchable), and everyone who maintains it
+    should be able to change it.
+  </p>
+  <h3>Infrastructure as code is documentation</h3>
+  <p>
+    The most durable form of documentation is the configuration itself: Puppet modules, Ansible playbooks, anything that
+    can be stored and tracked in Git. The system and its history are documented in files, the environment can be rebuilt
+    and compared against the standard, and — the point that matters — <b>the documentation and the environment cannot
+    drift apart</b>, which is the failure mode of every traditional document ever written about a server.
+  </p>
+  <h3>How to write documentation people will actually maintain</h3>
+  <p>
+    Standardise on <b>short, lightweight, one-page documents</b>, each covering a single topic, rather than a system
+    management handbook. Start with the big picture and break it into pieces. The advantages, per the book: management
+    only wants the general setup (and too much detail tempts them to interfere); customers want the same; a new employee
+    needs an overview, not an avalanche; it is faster to open the right page than to browse a monolith; you can index
+    pages; and — the decisive one — it is realistic to keep one page current.
+  </p>
+  <p>
+    Two habits keep the flow going. First, <b>set the expectation that documentation is concise, relevant and
+    unpolished</b>: get the information down, because nothing closes the documentation sphincter faster than the prospect
+    of writing a dissertation on design theory. Ask for too much and you will get none. A simple template or form prevents
+    blank-page anxiety and steers people towards the facts you need.
+  </p>
+  <p>
+    Second, <b>integrate documentation into the process</b> rather than making it a separate chore. Comments in
+    configuration files are some of the best documentation there is: always where you need them, almost free to maintain.
+    Locally built tools can require information as part of their own configuration — the owner, location, support status
+    and billing details for a new machine — so filling in the tool documents the system.
+  </p>
+  <div class="callout warn">
+    <b>No second source of truth.</b>
+    <p>Documentation must not create information redundancies. If there is a site-wide master list of systems, nothing else
+    should maintain that data by hand: updates in two places get forgotten and inconsistencies are guaranteed. Where other
+    contexts need the information, write a script that reads the master, and if you cannot eliminate the redundancy,
+    document which copy is authoritative — and run a <code>cron</code> job that compares them and complains.</p>
+  </div>
+  <p>
+    Wikis, blogs and similar knowledge tools make this much easier than it used to be. Set up one location and keep it
+    organised — a single wiki page listing 200 children is not an index — and make sure it has a search function, or the
+    effort is undone by the first person who cannot find the answer they know exists.
+  </p>
+</section>
+
+<section id="environments">
+  <h2><span class="num">31.4</span>Environment separation</h2>
+  <p class="section-lead">Separate, but identical. And the audit trail beats the approval committee.</p>
+  <p>
+    Organisations that write and deploy their own software need separate <b>development, test and production</b>
+    environments so that releases can be staged into general use through a structured process — and the same often applies
+    to complex off-the-shelf software such as ERP or financial systems. Separate, that is, but <b>identical</b>: when the
+    development systems are updated, the change must propagate to test and production too, and the configuration changes
+    themselves must go through the same structured release control as the code. “Configuration changes” covers everything
+    from OS patches to application updates to administrative tweaks.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 340" role="img" aria-label="A promotion pipeline: one Git commit flowing through build, development, test and production, with identical configuration applied at each stage and a revert path back to any commit">
+      <defs><marker id="arw46" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">one change, one commit, three identical environments, one audit trail</text>
+
+        <rect x="26" y="44" width="838" height="46" rx="7" fill="#a78bfa" opacity=".08" stroke="#a78bfa"/>
+        <text x="42" y="64" class="tiny m" fill="#a78bfa">git — the immutable audit trail</text>
+        <text x="42" y="80" class="tiny" fill="#8aa0bd">every configuration change, code change and patch enters here; every promotion is a commit you can name, compare and revert</text>
+
+        <line x1="120" y1="94" x2="120" y2="124" stroke="#8aa0bd" marker-end="url(#arw46)"/>
+
+        <rect x="26" y="128" width="180" height="76" rx="7" class="box"/>
+        <text x="116" y="150" class="tiny m" text-anchor="middle">build</text>
+        <text x="116" y="168" class="tiny" text-anchor="middle" fill="#8aa0bd">package once,</text>
+        <text x="116" y="182" class="tiny" text-anchor="middle" fill="#8aa0bd">test automatically</text>
+        <text x="116" y="196" class="tiny" text-anchor="middle" fill="#6c7f9c">chapter 26’s pipeline</text>
+
+        <line x1="210" y1="166" x2="240" y2="166" stroke="#8aa0bd" marker-end="url(#arw46)"/>
+
+        <rect x="244" y="128" width="180" height="76" rx="7" class="box"/>
+        <text x="334" y="150" class="tiny m" text-anchor="middle">development</text>
+        <text x="334" y="168" class="tiny" text-anchor="middle" fill="#8aa0bd">identical to prod,</text>
+        <text x="334" y="182" class="tiny" text-anchor="middle" fill="#8aa0bd">so it is useful</text>
+
+        <line x1="428" y1="166" x2="458" y2="166" stroke="#8aa0bd" marker-end="url(#arw46)"/>
+
+        <rect x="462" y="128" width="180" height="76" rx="7" class="box"/>
+        <text x="552" y="150" class="tiny m" text-anchor="middle">test</text>
+        <text x="552" y="168" class="tiny" text-anchor="middle" fill="#8aa0bd">same change,</text>
+        <text x="552" y="182" class="tiny" text-anchor="middle" fill="#8aa0bd">last chance to fail</text>
+
+        <line x1="646" y1="166" x2="676" y2="166" stroke="#8aa0bd" marker-end="url(#arw46)"/>
+
+        <rect x="680" y="128" width="184" height="76" rx="7" fill="#4ade80" opacity=".08" stroke="#4ade80"/>
+        <text x="772" y="150" class="tiny m" text-anchor="middle" fill="#4ade80">production</text>
+        <text x="772" y="168" class="tiny" text-anchor="middle" fill="#8aa0bd">same commit,</text>
+        <text x="772" y="182" class="tiny" text-anchor="middle" fill="#8aa0bd">no surprises left</text>
+
+        <path d="M772 128 L772 100" stroke="#f87171" stroke-dasharray="4 4"/>
+        <text x="700" y="116" class="tiny" fill="#f87171">revert = identify the commit, bypass it</text>
+
+        <rect x="26" y="232" width="410" height="94" rx="8" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="42" y="252" class="tiny m" fill="#f87171">the role-separation theory</text>
+        <text x="42" y="270" class="tiny" fill="#8aa0bd">Developers with admin rights in dev must not have promotion rights in</text>
+        <text x="42" y="284" class="tiny" fill="#8aa0bd">prod, so a disgruntled developer cannot slip malicious code through.</text>
+        <text x="42" y="300" class="tiny" fill="#8aa0bd">In practice promoters lack the skill or time to review the code, so the</text>
+        <text x="42" y="314" class="tiny" fill="#8aa0bd">control mostly produces delay, cost and a false sense of safety.</text>
+
+        <rect x="462" y="232" width="402" height="94" rx="8" fill="#4ade80" opacity=".05" stroke="#4ade80"/>
+        <text x="478" y="252" class="tiny m" fill="#4ade80">what replaced it</text>
+        <text x="478" y="270" class="tiny" fill="#8aa0bd">Track changes as code in a repository with an immutable audit trail, so</text>
+        <text x="478" y="284" class="tiny" fill="#8aa0bd">any undesirable change is traceable to a person. Apply changes</text>
+        <text x="478" y="298" class="tiny" fill="#8aa0bd">automatically so the same commit is evaluated in dev and test first.</text>
+        <text x="478" y="314" class="tiny" fill="#6c7f9c">Ideal: nobody has admin in prod — aspirational, not yet realistic.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 147.</b> Separation that survives contact with reality: identical environments, one tracked
+    artifact, and a revert that is a commit lookup rather than a committee.</figcaption>
+  </figure>
+  <p>
+    Historically, environments were separated by <b>role</b>: developers who administer the development environment are not
+    the people who hold administrative and promotion rights elsewhere, on the theory that multiple people would have to
+    collude or blunder before bad code reached production. The anticipated benefit is rarely realised — code promoters
+    often lack the skills or the time to review a change well enough to catch deliberate mischief — so the arrangement
+    costs money, adds roadblocks and protects nobody.
+  </p>
+  <p>
+    DevOps replaces it with <b>traceability</b>: every change lives in Git with an audit trail, so any undesirable change
+    is attributable to a human whether or not an approval committee existed. Because configuration is applied
+    automatically and identically across environments, the same change is evaluated in dev or test before promotion, and
+    reverting is just identifying the problematic commit and temporarily bypassing it.
+  </p>
+  <div class="callout tip">
+    <b>The aspiration, stated honestly.</b>
+    <p>In a perfect world nobody — developer or operator — has administrative privileges in production; every change goes
+    through an automated, tracked process that holds the privileges itself. The book calls this a worthy goal and, for
+    most organisations, not yet realistic. Work towards it; don't get trapped by it.</p>
+  </div>
+</section>
+
+<section id="disaster">
+  <h2><span class="num">31.5</span>Disaster management</h2>
+  <p class="section-lead">Not the tornado. The plan, the phone numbers, and the person allowed to unplug the department.</p>
+  <p>
+    Your organisation depends on a working IT environment, so beyond day-to-day operations you need plans for any
+    reasonably foreseeable large-scale event. Those plans influence both the overall strategy and the way you define daily
+    operations.
+  </p>
+  <h3>Risk assessment first</h3>
+  <p>
+    Before designing anything, assemble a <b>risk assessment</b>: what assets you have, what risks they face, what
+    mitigation is already in place. NIST's special publication <b>800-30</b> details a thorough process, and it is free
+    from nist.gov. Part of the exercise is an explicit written catalogue of the disasters you intend to survive, because
+    they are not all the same and may need different plans. The book's categories:
+  </p>
+  <div class="grid g2">
+    <div class="card"><span class="tag">People</span><h3>Malicious users</h3><p>External and internal. Historically about half of breaches originate with insiders, which makes internal misbehaviour the highest-likelihood disaster at most sites.</p></div>
+    <div class="card"><span class="tag">Nature</span><h3>Water, fire, ground</h3><p>Floods, fires, earthquakes, hurricanes and tornadoes, electrical storms and power spikes, and extreme heat or cooling failure.</p></div>
+    <div class="card"><span class="tag">Infrastructure</span><h3>Power and pipes</h3><p>Short and long power failures, ISP, telecom or cloud outages, and the failure of the building services this book's last chapter was about.</p></div>
+    <div class="card"><span class="tag">Gear</span><h3>Hardware and network</h3><p>Dead servers, fried disks, failed routers, switches and cables — the ordinary failures that are still disasters when they are unplanned.</p></div>
+    <div class="card"><span class="tag">Humans</span><h3>Mistakes</h3><p>Deleted or damaged files and databases, lost configuration information, lost passwords. The most common disaster of all, and the cheapest to prepare for.</p></div>
+    <div class="card"><span class="tag">Everything</span><h3>The rest</h3><p>Terrorism, and — the book's own list includes it — the zombie apocalypse. Completeness of the catalogue matters more than dignity.</p></div>
+  </div>
+  <p>
+    For each threat, write down the possible implications; then prioritise the services. A SaaS company rates its external
+    web site top priority; an office with a brochure site may not care what happens to it during a flood. That ranking is
+    what a recovery plan is built around.
+  </p>
+  <h3>Recovery planning</h3>
+  <p>
+    Failover to secondary servers is increasingly automatic, and that is the right design when tolerance for downtime is
+    near zero. But do not conclude that because you mirror data you no longer need <b>off-line backups</b>: even data
+    centers miles apart can both be lost, and malicious actors or ransomware will happily destroy an organisation that has
+    no read-only, off-line copies. Cloud infrastructure is often part of the answer — a remote site stood up in minutes
+    with no dedicated hardware, paid for only while it is used.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 360" role="img" aria-label="The five sections of a disaster recovery plan from NIST 800-34, alongside the offline recovery kit of contacts, credentials, maps and media, and the staffing question of who is in charge">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">a plan is a document with an owner, kept somewhere the disaster cannot reach</text>
+
+        <rect x="26" y="38" width="420" height="196" rx="9" class="box"/>
+        <text x="42" y="58" class="tiny m" fill="#f5b544">NIST 800-34 · the plan skeleton</text>
+        <text x="42" y="82" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">1</tspan>  Introduction — purpose and scope</text>
+        <text x="42" y="102" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">2</tspan>  Concept of operations — description, objectives,</text>
+        <text x="58" y="116" class="tiny" fill="#8aa0bd">classification, line of succession, responsibilities</text>
+        <text x="42" y="136" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">3</tspan>  Notification and activation — who calls whom,</text>
+        <text x="58" y="150" class="tiny" fill="#8aa0bd">damage assessment, plan activation</text>
+        <text x="42" y="170" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">4</tspan>  Recovery — the sequence of steps and procedures</text>
+        <text x="42" y="190" class="tiny" fill="#8aa0bd"><tspan fill="#4ade80">5</tspan>  Return to normal — concurrent processing, testing,</text>
+        <text x="58" y="204" class="tiny" fill="#8aa0bd">return, deactivation</text>
+        <text x="42" y="224" class="tiny" fill="#6c7f9c">the sequence in step 4 matters: some systems must come up before others</text>
+
+        <rect x="462" y="38" width="412" height="196" rx="9" fill="#38bdf8" opacity=".05" stroke="#38bdf8"/>
+        <text x="478" y="58" class="tiny m" fill="#38bdf8">the off-line kit — assume the network is gone</text>
+        <text x="478" y="80" class="tiny" fill="#8aa0bd">recovery outline: who to call, what to say</text>
+        <text x="478" y="98" class="tiny" fill="#8aa0bd">service contracts, customer and vendor numbers</text>
+        <text x="478" y="116" class="tiny" fill="#8aa0bd">local numbers: police, fire, staff, the boss</text>
+        <text x="478" y="134" class="tiny" fill="#8aa0bd">cloud logins, admin passwords, licence data</text>
+        <text x="478" y="152" class="tiny" fill="#8aa0bd">network maps, inventory of backup media and schedule</text>
+        <text x="478" y="170" class="tiny" fill="#8aa0bd">install media as ISOs, service manuals, configurations</text>
+        <text x="478" y="188" class="tiny" fill="#8aa0bd">startup order for systems that must come up in sequence</text>
+        <text x="478" y="212" class="tiny" fill="#f5b544">keep it in a self-sufficient environment: own DNS, complete</text>
+        <text x="478" y="226" class="tiny" fill="#f5b544">/etc/hosts, no file-sharing dependencies, all the tools</text>
+
+        <rect x="26" y="250" width="420" height="90" rx="8" fill="#f87171" opacity=".06" stroke="#f87171"/>
+        <text x="42" y="270" class="tiny m" fill="#f87171">who is in charge</text>
+        <text x="42" y="288" class="tiny" fill="#8aa0bd">Name one person, with a deputy, and keep their numbers on a</text>
+        <text x="42" y="302" class="tiny" fill="#8aa0bd">laminated card in your wallet. Best candidate is usually a sysadmin</text>
+        <text x="42" y="316" class="tiny" fill="#8aa0bd">from the trenches — decisive beats senior. The IT director is often</text>
+        <text x="42" y="330" class="tiny" fill="#8aa0bd">a poor choice for this role.</text>
+
+        <rect x="462" y="250" width="412" height="90" rx="8" fill="#4ade80" opacity=".05" stroke="#4ade80"/>
+        <text x="478" y="270" class="tiny m" fill="#4ade80">staffing, including the awkward part</text>
+        <text x="478" y="288" class="tiny" fill="#8aa0bd">People get sick, take holidays and quit. Have a mutual-aid pact</text>
+        <text x="478" y="302" class="tiny" fill="#8aa0bd">with a consultancy — and be willing to reciprocate. And do not run</text>
+        <text x="478" y="316" class="tiny" fill="#8aa0bd">close to the wire: hire enough admins and do not expect 12-hour</text>
+        <text x="478" y="330" class="tiny" fill="#8aa0bd">days, because exhaustion is itself a disaster waiting for a trigger.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 148.</b> The plan and the kit. Note that the kit is deliberately non-networked: if your recovery
+    procedure lives in a wiki that the incident took down, you have a procedure you cannot read.</figcaption>
+  </figure>
+  <div class="demo" id="riskdemo">
+    <div class="head"><h4>Live demo · score a risk</h4><span class="hint">likelihood × impact, and what the score buys you</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">threat</span>
+        <select id="rthreat" aria-label="threat">
+          <option value="insider" selected>insider misuse or error</option>
+          <option value="ransom">ransomware / destructive attack</option>
+          <option value="power">extended power failure</option>
+          <option value="cooling">cooling failure in a heatwave</option>
+          <option value="flood">flood or water ingress</option>
+          <option value="isp">ISP or cloud outage</option>
+          <option value="disk">disk or server hardware failure</option>
+          <option value="zombie">zombie apocalypse</option>
+        </select>
+        <span class="small">likelihood, 1–5</span>
+        <select id="rlike" aria-label="likelihood">
+          <option value="1">1 · rare</option>
+          <option value="2">2 · unlikely</option>
+          <option value="3" selected>3 · plausible</option>
+          <option value="4">4 · likely this year</option>
+          <option value="5">5 · routine</option>
+        </select>
+        <span class="small">impact, 1–5</span>
+        <select id="rimpact" aria-label="impact">
+          <option value="1">1 · annoyance</option>
+          <option value="2">2 · one team blocked</option>
+          <option value="3">3 · a service down for hours</option>
+          <option value="4" selected>4 · revenue or legal exposure</option>
+          <option value="5">5 · organisation-threatening</option>
+        </select>
+      </div>
+      <div class="demoout" id="riskout"></div>
+    </div>
+  </div>
+  <h3>Security incidents are disasters too</h3>
+  <p>
+    Chapter 27 concentrates on preventing incidents; thinking about recovering from one is equally important. A hijacked
+    web site is a particularly embarrassing break-in, and for a hosting company it can be calamitous — the phones light up
+    with customers, media and executives who just saw it on the news. Who takes those calls? What do they say? Who is in
+    charge, and what role does everyone else play? High-visibility businesses should work through the scenario in advance
+    and rehearse it, with the legal department involved, because cardholder data brings statutory obligations to the
+    aftermath as well as the prevention.
+  </p>
+  <p>
+    One detail deserves to be quoted because it surprises people: when CNN or Reddit announces that your site is down, the
+    same instinct that makes motorway traffic slow down to look at a crash sends your traffic <i>up</i> — often to the point
+    of breaking whatever you just fixed. If your site cannot absorb an extra 25% of traffic, consider having the load
+    balancer send the excess to a page that says “sorry, we are too busy right now”. Auto-scaling capacity in the cloud may
+    avoid the problem entirely. Either way, write the incident handling guide before you need to read it.
+  </p>
+</section>
+
+<section id="policies">
+  <h2><span class="num">31.6</span>IT policies and procedures</h2>
+  <p class="section-lead">A policy says what must be true. A procedure says how you make it true. Confusing them is how
+  organisations end up with neither.</p>
+  <p>
+    Comprehensive policies and procedures are the groundwork of a modern IT organisation: they set standards for users and
+    administrators and produce consistency. Increasingly they require acknowledgement — a signature proving the user agreed
+    to abide by them. That may look excessive, but it is one of the better ways to protect administrators later.
+    <b>ISO/IEC 27001:2013</b> is a sensible basis for a policy set because it interleaves general IT policy with security
+    and with the role of Human Resources.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Policies</th><th>Procedures</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Define <b>requirements and rules</b>, at a fairly high level. Example: incremental backups daily, full backups
+            weekly.</td>
+          <td>Describe <b>how</b> a requirement is met. Example: incrementals run with Backup Exec on <code>backups01</code>,
+            jobs start at 01:00, media rotate weekly.</td>
+        </tr>
+        <tr>
+          <td>Change <b>rarely</b>: review annually, alter a piece or two.</td>
+          <td>Change <b>continuously</b> as architecture, systems and configuration evolve.</td>
+        </tr>
+        <tr>
+          <td>Owned by management; the basis for enforcement and for audit.</td>
+          <td>Owned by the people doing the work; ideally captured as scripts or configuration management.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Nonnegotiable policy</h3>
+  <p>
+    Some decisions are dictated by the software you run or by external groups such as ISPs; others are mandatory if user
+    privacy is to be protected. The book calls these <b>nonnegotiable</b>, and names its own list: <b>IP addresses,
+    hostnames, UIDs, GIDs and usernames should all be managed site-wide</b>. Multinationals are obviously too large for
+    that, but the threshold is high — the authors know of a company enforcing it for 35,000 users and 100,000 machines.
+  </p>
+  <p>Other issues outgrow the local IT group and need organisation-level policy:</p>
+  <ul>
+    <li>handling of security break-ins; filesystem export controls;</li>
+    <li>password selection criteria, and removal of logins for cause;</li>
+    <li>copyrighted material (MP3s, films) and software piracy.</li>
+  </ul>
+  <p>
+    A typical IT policy set covers information security, external party connectivity, asset management, a data
+    classification scheme, HR security, physical security, access control, security standards for development and new
+    systems, incident management, business continuity and disaster recovery, data retention, protection of user privacy,
+    and regulatory compliance.
+  </p>
+  <h3>Procedures: the checklist as a tool</h3>
+  <p>
+    Procedures — checklists and recipes — codify existing practice and are useful to new administrators and old hands alike.
+    Better still are procedures that are executable: a script, or a definition in Ansible, Salt, Puppet or Chef. Over the
+    long term most procedures should become automation. The benefits of having them written down at all:
+  </p>
+  <ul>
+    <li>tasks are always done the same way;</li>
+    <li>checklists reduce errors and forgotten steps;</li>
+    <li>it is faster to work from a recipe than from memory;</li>
+    <li>changes become self-documenting;</li>
+    <li>a written procedure is a measurable standard of correctness.</li>
+  </ul>
+  <p>
+    Common candidates: adding a host, adding a user, localising a machine, setting up backups and snapshots, securing a new
+    machine, removing an old one, restarting a complicated piece of software, reviving a web site that is not responding,
+    upgrading the OS, patching, installing a package, upgrading critical software, backing up and restoring, expiring old
+    backups, and performing emergency shutdowns.
+  </p>
+  <div class="callout">
+    <b>The questions that sit between the two.</b>
+    <p>Who may have an account on your network? What happens when they leave? Those are policy questions with procedural
+    consequences, and both need written answers — otherwise you will meet the well-known four-year-old's ploy:
+    “Mommy said no, let's go ask Daddy.”</p>
+  </div>
+</section>
+
+<section id="sla">
+  <h2><span class="num">31.7</span>Service level agreements</h2>
+  <p class="section-lead">A promise written down, plus the measurements that let you keep it — or argue about it
+  honestly.</p>
+  <p>
+    For users to be happy and the enterprise to be served, the exact details of the service must be negotiated, agreed and
+    documented in a <b>service level agreement</b>. A good SLA sets expectations and serves as the reference when
+    questions arise — a tool, not a roadblock.
+  </p>
+  <p>
+    What users want is narrower than IT usually assumes: when something is broken, they want to know when it will be
+    fixed. They do not care which disk or generator failed. From a user's point of view, no news is good news — the system
+    either works or it doesn't, and if it doesn't, the reason is your problem. The book's wry conclusion: our customers are
+    happiest when they do not even notice we exist.
+  </p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="The SLA as a loop: services and standards define what is promised, prioritisation decides what happens first, measurement proves conformance, and review feeds back into the promise">
+      <defs><marker id="arw47" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">four corners, and the fourth one is the one people skip</text>
+
+        <rect x="40" y="46" width="220" height="96" rx="8" class="box"/>
+        <text x="150" y="70" class="tiny m" text-anchor="middle" fill="#38bdf8">1 · scope and standards</text>
+        <text x="150" y="90" class="tiny" text-anchor="middle" fill="#8aa0bd">email, chat, web, files, apps, auth</text>
+        <text x="150" y="106" class="tiny" text-anchor="middle" fill="#8aa0bd">hours, maintenance windows,</text>
+        <text x="150" y="120" class="tiny" text-anchor="middle" fill="#8aa0bd">response times, supported platforms</text>
+
+        <rect x="640" y="46" width="220" height="96" rx="8" class="box"/>
+        <text x="750" y="70" class="tiny m" text-anchor="middle" fill="#a78bfa">2 · priorities</text>
+        <text x="750" y="90" class="tiny" text-anchor="middle" fill="#8aa0bd">many people cannot work</text>
+        <text x="750" y="106" class="tiny" text-anchor="middle" fill="#8aa0bd">one person cannot work</text>
+        <text x="750" y="120" class="tiny" text-anchor="middle" fill="#8aa0bd">requests for improvements</text>
+
+        <rect x="640" y="196" width="220" height="96" rx="8" fill="#4ade80" opacity=".07" stroke="#4ade80"/>
+        <text x="750" y="220" class="tiny m" text-anchor="middle" fill="#4ade80">3 · measurement</text>
+        <text x="750" y="240" class="tiny" text-anchor="middle" fill="#8aa0bd">uptime per system, tickets resolved,</text>
+        <text x="750" y="256" class="tiny" text-anchor="middle" fill="#8aa0bd">average time to resolve, time to</text>
+        <text x="750" y="270" class="tiny" text-anchor="middle" fill="#8aa0bd">provision, projects on time</text>
+
+        <rect x="40" y="196" width="220" height="96" rx="8" fill="#f5b544" opacity=".07" stroke="#f5b544"/>
+        <text x="150" y="220" class="tiny m" text-anchor="middle" fill="#f5b544">4 · review</text>
+        <text x="150" y="240" class="tiny" text-anchor="middle" fill="#8aa0bd">did the numbers match the promise?</text>
+        <text x="150" y="256" class="tiny" text-anchor="middle" fill="#8aa0bd">if not: fix the service or change</text>
+        <text x="150" y="270" class="tiny" text-anchor="middle" fill="#8aa0bd">the promise — never the data</text>
+
+        <line x1="264" y1="94" x2="636" y2="94" stroke="#8aa0bd" marker-end="url(#arw47)"/>
+        <line x1="750" y1="146" x2="750" y2="192" stroke="#8aa0bd" marker-end="url(#arw47)"/>
+        <line x1="636" y1="244" x2="264" y2="244" stroke="#8aa0bd" marker-end="url(#arw47)"/>
+        <line x1="150" y1="192" x2="150" y2="148" stroke="#8aa0bd" marker-end="url(#arw47)"/>
+
+        <text x="26" y="312" class="tiny" fill="#6c7f9c">Without step 3 an SLA is a wish. Without step 4 it is a wish nobody has read since it was signed.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 149.</b> The agreement as a loop. Conformance measurement is what converts “we try to be
+    responsive” into something a customer, an auditor and your own team can all agree on.</figcaption>
+  </figure>
+  <h3>What to write down</h3>
+  <p>
+    The scope section is the foundation, written in language nontechnical staff understand: email, chat, internet and web
+    access, file servers, business applications, authentication. Then the standards IT will adhere to — hours of
+    operation, agreed maintenance windows, when live support is available — plus the details that quietly cause most
+    disputes:
+  </p>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Time</span><h3>Availability</h3><p>Response time; weekend and off-hours service; whether there are house calls. One shop offers 8–18 weekdays with 24/7 emergencies; another needs live support always.</p></div>
+    <div class="card"><span class="tag">Gear</span><h3>Supported kit</h3><p>Standard configurations, supported operating systems and cloud platforms, and the upgrade policy for ancient hardware and software.</p></div>
+    <div class="card"><span class="tag">Edge cases</span><h3>Exceptions</h3><p>Unique or proprietary hardware, special-purpose software, and the environments people keep at home.</p></div>
+    <div class="card"><span class="tag">Data</span><h3>Retention</h3><p>How long data lives, how it is backed up, and what happens to it when someone leaves — chapter 10's policy in contract form.</p></div>
+  </div>
+  <p>
+    One tension deserves an explicit answer rather than a default. Many users will customise their environment if the
+    software does not prevent it, and the stereotypical IT response — forbid all modification — is easier for IT but not
+    necessarily better for the organisation. Standardise on a few configurations, yes; but encourage the creative users who
+    hack their OS to suggest what they need, and be diligent about folding good ideas into the standard. If you don't, they
+    will work hard to subvert your rules instead.
+  </p>
+  <h3>Priorities</h3>
+  <p>
+    Users also need to know how the queue is ordered. Priority schemes always have wiggle room, but design one that covers
+    most situations with few exceptions. The variables in play: importance of the service to the organisation, security
+    impact, the service level the customer paid for, number of users affected, deadline pressure, and — the book is honest —
+    the loudness and the seniority of the people affected. The recommended policy is deliberately crude:
+  </p>
+  <pre><code>1. Many people cannot work
+2. One person cannot work
+3. Requests for improvements</code></pre>
+  <p>
+    If two top-priority items cannot be worked in parallel, choose by severity: email being broken makes almost everybody
+    unhappy, while a web service being briefly unavailable might hinder a few. Below the top level, the queue runs FIFO.
+  </p>
+  <div class="demo" id="slademo">
+    <div class="head"><h4>Live demo · what the SLA actually promises</h4><span class="hint">nines ÷ support hours = minutes you can spend broken</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">support coverage</span>
+        <select id="slaHours" aria-label="support coverage">
+          <option value="168" selected>24×7 — 168 h/week</option>
+          <option value="50">8–18 weekdays — 50 h/week</option>
+          <option value="45">8–17 weekdays — 45 h/week</option>
+          <option value="10">on-call only — 10 h/week</option>
+        </select>
+        <span class="small">availability target</span>
+        <select id="slaTarget" aria-label="availability target">
+          <option value="99.9" selected>99.9%</option>
+          <option value="99.95">99.95%</option>
+          <option value="99.99">99.99%</option>
+          <option value="99.995">99.995%</option>
+        </select>
+        <span class="small">typical incident</span>
+        <select id="slaFix" aria-label="typical incident duration">
+          <option value="10">10 min</option>
+          <option value="20" selected>20 min</option>
+          <option value="45">45 min</option>
+          <option value="120">2 h</option>
+        </select>
+      </div>
+      <div class="demoout" id="slaout"></div>
+    </div>
+  </div>
+</section>
+
+<section id="compliance">
+  <h2><span class="num">31.8</span>Compliance: regulations and standards</h2>
+  <p class="section-lead">An alphabet soup that leaves a bad taste, and a small number of documents genuinely worth
+  reading.</p>
+  <p>
+    IT auditing and governance are big business, and regulations plus quasi-standards have produced a thicket of acronyms
+    — SOX, ITIL, COBIT, ISO 27001. The chapter is candid that quality software to implement all the controls such
+    legislation deems necessary is currently lacking, and that the soup is leaving a bad taste in administrators' mouths.
+    Which standard applies is usually decided by your organisation type or the data you handle; outside the United States
+    you must identify the local equivalents yourself.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Acronym</th><th>What it is</th><th>Who it applies to</th></tr></thead>
+      <tbody>
+        <tr><td><b>CJIS</b></td><td>Criminal Justice Information Systems standard, integrating with FBI databases</td><td>Organisations handling criminal justice data</td></tr>
+        <tr><td><b>COBIT</b></td><td>ISACA/ITGI framework of IT control objectives; version 5 (2012) has 37 processes in five domains (APO, BAI, DSS, MEA, EDM)</td><td>Voluntary; heavily influenced by SOX</td></tr>
+        <tr><td><b>COPPA</b></td><td>Children's Online Privacy Protection Act; parental consent for data on under-13s</td><td>Sites collecting children's data</td></tr>
+        <tr><td><b>FERPA</b></td><td>Family Educational Rights and Privacy Act; student records and student rights</td><td>Institutions receiving federal education aid</td></tr>
+        <tr><td><b>FISMA</b></td><td>Federal Information Security Management Act; enforces NIST security publications</td><td>US agencies and their contractors</td></tr>
+        <tr><td><b>GLBA</b></td><td>Gramm-Leach-Bliley Act; use of consumers' private financial information</td><td>Banks, card issuers, brokerages, insurers</td></tr>
+        <tr><td><b>HIPAA</b></td><td>Health Insurance Portability and Accountability Act; protected health information (PHI)</td><td>Anyone transmitting or storing health data</td></tr>
+        <tr><td><b>ISO 27001/27002</b></td><td>Voluntary, informative collections of security best practice</td><td>Anyone building a policy set — start here</td></tr>
+        <tr><td><b>NERC CIP</b></td><td>Critical Infrastructure Protection standards for power, telecom and financial grids</td><td>Organisations in NERC's 17 CI/KR sectors</td></tr>
+        <tr><td><b>PCI DSS</b></td><td>Payment Card Industry Data Security Standard; self-assessment or third-party audit</td><td>Anyone accepting card payments</td></tr>
+        <tr><td><b>Red Flag Rules</b></td><td>FTC requirement for a formal identity-theft prevention programme</td><td>Anyone who extends credit or sends bills</td></tr>
+        <tr><td><b>ITIL</b></td><td>IT Infrastructure Library; the 1990s–2000s service management standard</td><td>Historically everywhere; the book hopes it stays there</td></tr>
+        <tr><td><b>SOX / ITGC</b></td><td>Sarbanes-Oxley, IT general controls portion; protects shareholders from accounting error and fraud</td><td>All US public companies</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The book's verdict on ITIL is worth quoting, because it is the sort of opinion this chapter exists to transmit: heavy
+    process focus combined with siloed functions produced “intractable IT constipation”, complete with project managers
+    for each process, managers for the project managers and reporting for the managers of the project managers. Lean
+    startups stole market share while established companies drowned in red tape. Some say DevOps is the anti-ITIL
+    methodology.
+  </p>
+  <p>
+    Two NIST documents are singled out as genuinely useful. <b>NIST 800-53</b>, <i>Recommended Security Controls for
+    Federal Information Systems and Organizations</i>, describes how to assess the security of information systems — the
+    right tool if you have an in-house application holding sensitive data, with the warning that a compliance effort
+    produces a document close to 100 pages of excruciating detail. <b>NIST 800-34</b>, the <i>Contingency Planning
+    Guide</i>, is the disaster recovery bible: it forces answers to “which systems are most critical”, “how long can we
+    survive without them” and “how do we recover if the primary data center is lost”. If you have no external constraint,
+    those two plus <b>NERC CIP</b> are the chapter's favourites for thoroughness and breadth.
+  </p>
+</section>
+
+<section id="legal">
+  <h2><span class="num">31.9</span>Legal issues</h2>
+  <p class="section-lead">Where the log file is hearsay, the splash screen is evidence, and the memo is your only
+  protection.</p>
+  <p>
+    US federal law on computer crime dates from the early 1990s and has been amended repeatedly: the Electronic
+    Communications Privacy Act, the Computer Fraud and Abuse Act, the No Electronic Theft Act, the Digital Millennium
+    Copyright Act, the Email Privacy Act and the Cybersecurity Act of 2015. The recurring subjects are liability of
+    administrators, network providers and public clouds; peer-to-peer file sharing; copyright; and privacy.
+  </p>
+  <h3>Privacy and the user as the weakest link</h3>
+  <p>
+    Privacy has always been hard to protect and the Internet has made it harder: medical records leak from badly protected
+    systems, stolen laptops and misplaced tapes; card databases are compromised and sold; sites offering antivirus install
+    spyware; and fake bank mail arrives almost daily. Technical measures cannot stop these attacks, because they target the
+    most vulnerable component — the users. The defence is an educated user base, and the education is short. To a first
+    approximation, no legitimate email or web site will ever:
+  </p>
+  <ul>
+    <li>suggest you have won a prize;</li>
+    <li>ask you to “verify” account information or passwords;</li>
+    <li>ask you to forward a piece of email;</li>
+    <li>ask you to install software you did not explicitly search for;</li>
+    <li>inform you of a virus or other security problem.</li>
+  </ul>
+  <p>
+    Users who understand those five rules are far less likely to hand over credentials to a pop-up claiming they have won a
+    free laptop.
+  </p>
+  <h3>Making policy enforceable</h3>
+  <p>
+    A log file may prove conclusively to you that person X did thing Y, and still be hearsay to a court. Timestamps help,
+    but only if you can show the clock was disciplined by <b>NTP</b>. And you may need a <b>security policy</b> before you
+    can prosecute misuse at all. The chapter's model wording:
+  </p>
+  <pre><code>Unauthorized use of computing systems may involve not only transgression of
+organizational policy but also a violation of state and federal laws.
+Unauthorized use is a crime and may involve criminal and civil penalties;
+it will be prosecuted to the full extent of the law.</code></pre>
+  <p>
+    Display a splash screen telling users that activity may be monitored in the event of a real or suspected security
+    incident — put it in the startup files new users receive, and make SSH show it every time by configuring the banner in
+    <code>/etc/ssh/sshd_config</code>, which you should be using anyway. State that using the account acknowledges the
+    policy, say where copies live, and name the penalty for noncompliance. Then have people <b>sign</b> an acceptable use
+    agreement before they get access, drafted with legal, obtained retroactively from current staff if necessary, and made
+    part of induction for every new hire. Periodic security training — phishing, software installation, passwords — is the
+    natural follow-up.
+  </p>
+  <div class="callout danger">
+    <b>Control equals liability.</b>
+    <p>Service providers pass an acceptable use policy down their chain, which puts responsibility for users' actions on the
+      users. Your own policy must forbid illegal use — but that is not sufficient: if you learn of a violation and do
+      nothing, the organisation can be treated as <b>complicit</b>. Unenforced or inconsistently enforced policy is worse
+      than none, practically and legally. That is why some sites limit what they log, for how long, and how much history
+      reaches backup tapes — while staying aware of what local law and applicable standards require them to keep.</p>
+  </div>
+  <h3>Software licences</h3>
+  <p>
+    Many sites have paid for K copies and run N, where K &lt; N. Others keep a demo alive by resetting the clock or finding a
+    key. What should an administrator do when asked to help with that, or when discovering pirated software on machines
+    they are responsible for? It is genuinely difficult: management often will not back the request to remove or pay, and
+    the person who signed the demo agreement is frequently not the person deciding to keep it.
+  </p>
+  <p>
+    The book's advice, drawn from cases where it mattered: <b>get it in writing</b>. Send a memo documenting the number of
+    licences held and the number in use, quote the agreement, and copy the people above your manager. In one case the
+    manager was let go; in another the administrator resigned when higher management refused. Ask for written replies; if
+    all you receive is speech, write down your understanding of the instructions and send it to the person in charge.
+  </p>
+</section>
+
+<section id="community">
+  <h2><span class="num">31.10–31.11</span>Organisations, conferences and further reading</h2>
+  <p class="section-lead">The job is easier when you know other people who have already made your mistake.</p>
+  <p>
+    Many UNIX and Linux groups — general and vendor-specific — exist to help you meet people running the same software.
+    The book's short list, plus the ones it mentions in passing:
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Organisation</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><b>FSF</b></td><td>The Free Software Foundation, sponsor of GNU — “free” as in speech, not as in beer — and origin of the GPL that covers much of what you run.</td></tr>
+        <tr><td><b>USENIX</b></td><td>A technical community of Linux, UNIX and open-source users; one general conference plus specialised workshops each year. Its Annual Technical Conference is a good place to meet the community.</td></tr>
+        <tr><td><b>LOPSA</b></td><td>The League of Professional System Administrators: networking, mentorship and education, including System Administrator Appreciation Day on the last Friday of July. The customary gift is a bottle of scotch.</td></tr>
+        <tr><td><b>SANS / GIAC</b></td><td>Security courses and conferences, and the Global Information Assurance Certification programme — administration, coding, incident handling, forensics.</td></tr>
+        <tr><td><b>SAGE-AU</b></td><td>Australian system administrators, with yearly conferences.</td></tr>
+        <tr><td><b>Linux Foundation</b></td><td>Nonprofit consortium; produces LinuxCon among others.</td></tr>
+        <tr><td><b>LinuxFest Northwest</b></td><td>Grass-roots conference with genuinely good content.</td></tr>
+        <tr><td><b>Local groups</b></td><td>Regional UNIX, Linux and open-systems user groups — meetup.com is the practical way to find them. Regular meetings, workshops, and dinner afterwards.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Table 31.3 in the book, with the history that explains the politics: LOPSA grew out of USENIX's SAGE
+  special interest group, the two organisations parted on less than amicable terms, and SAGE itself was retired in
+  2016.</p>
+  <h3>Recommended reading</h3>
+  <ul>
+    <li><b>Brooks, <i>The Mythical Man-Month</i></b> (2nd ed., 1995) — why adding people to a late project makes it later,
+      and still the best book about software organisations.</li>
+    <li><b>Kim, Behr and Spafford, <i>The Phoenix Project</i></b> (2014) — a novel about IT, DevOps and getting the business
+      to win; the book people hand to their managers.</li>
+    <li><b>Kim et al., <i>The DevOps Handbook</i></b> (2016) — the same ideas as practice, with the case studies.</li>
+    <li><b>Limoncelli, <i>Time Management for System Administrators</i></b> (2005) — the only book on this list that will
+      change your week rather than your architecture.</li>
+    <li><b>Machiavelli, <i>The Prince</i></b> (1513) — available from gutenberg.org, and included without apology. Politics
+      is in the chapter title.</li>
+    <li><b>Morris, <i>Infrastructure as Code</i></b> (2016) — a well-written 10,000-foot view of DevOps and large-scale
+      tooling; light on configuration specifics, strong on how it all fits together.</li>
+  </ul>
+  <p>
+    On the web: <b>itl.nist.gov</b> for the standards, <b>eff.org</b> for commentary on privacy, cryptography and
+    legislation, and <b>sans.org/resources/policies</b> for a collection of security policy templates you can adapt instead
+    of writing from a blank page.
+  </p>
+  <div class="callout tip">
+    <b>Where this connects.</b>
+    <p>
+      This chapter is the book's return ticket. The ticketing system is chapter 28's monitoring with a human in the loop —
+      an alert without an owner rots exactly like a ticket. Environment separation and “changes as code” are chapter 26's
+      pipeline and chapter 23's configuration management, viewed as governance rather than tooling. The disaster plan is
+      chapter 20's storage advice and chapter 27's incident response, written before the incident. The policy on
+      nonnegotiable identity is chapter 8's UIDs and chapter 17's single sign-on. And the golden rule — enterprise needs
+      drive IT — is the reason chapter 1 put “essential duties” before everything technical.
+    </p>
+    <p style="margin-top:8px">
+      Thirty-one chapters later the message is deliberately anticlimactic: the technology is learnable, and the reasons
+      systems fail are usually organisational — no owner, no documentation, no measurement, no enforcement. The tools
+      change; that list does not.
     </p>
   </div>
 </section>
@@ -31164,22 +32251,22 @@ Overhead  Shared Object            Symbol
 </section>
 
 <section id="quiz">
-  <h2><span class="num">SELF-CHECK</span>One hundred and fifty questions, thirty chapters</h2>
+  <h2><span class="num">SELF-CHECK</span>One hundred and fifty-five questions, thirty-one chapters</h2>
   <p class="section-lead">If these are easy, the chapter did its job.</p>
   <div class="demo">
-    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 150</span></div>
+    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 155</span></div>
     <div class="body" id="quizbody"></div>
   </div>
 </section>
 
 <footer>
   <p>
-    <strong>About this page.</strong> An independent study summary of Chapters 1–30 — “Where to Start”,
+    <strong>About this page.</strong> An independent study summary of Chapters 1–31 — “Where to Start”,
     “Booting and System Management Daemons”, “Access Control and Rootly Powers”, “Process Control”,
     “The Filesystem”, “Software Installation and Management”, “Scripting and the Shell”, “User Management”,
-    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security”, “Monitoring”, “Performance Analysis” and “Data Center Basics” — from <em>UNIX and Linux System Administration
+    “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security”, “Monitoring”, “Performance Analysis”, “Data Center Basics” and “Methodology, Policy, and Politics” — from <em>UNIX and Linux System Administration
     Handbook</em>, 5th edition (Nemeth, Snyder, Hein, Whaley, Mackin; Addison-Wesley Professional, 2017),
-    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1104.
+    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1135.
   </p>
   <p>
     The prose here is written for this page rather than excerpted from the book, and the diagrams are
@@ -31336,7 +32423,40 @@ Overhead  Shared Object            Symbol
   Uptime Institute certification of design, construction and operations · site selection: fire, tornado, hurricane,
   earthquake, flood, airports, freeways, refineries, tank farms · USGS and Uptime risk maps · fence at least 25 ft out ·
   100% perimeter video including roofs · unmarked buildings · guards, multifactor badges, pre-enrolled visitors · the
-  unannounced vendor · per-rack cages and cameras · the tool box in Table 30.3 · the recommended reading.</p>
+  unannounced vendor · per-rack cages and cameras · the tool box in Table 30.3 · the recommended reading.<br>
+  Chapter 31: methodology, policy and politics · the golden rule: enterprise needs drive IT · change minimisation, its
+  technical debt and its jokes · armies of clones managed as battalions · DevOps and the old dev-ops wall · Exhibit A ·
+  Exhibit B: what DevOps is and is not · waterfall to agile and the deployment stall · CLAMS: Culture, Lean, Automation,
+  Measurement, Sharing · shared on-call and the first six weeks · no launch without tests and monitoring · mirrored
+  environments · cross-reviews and joint stand-ups · ChatOps and the chat room · lean as real time and one problem at a
+  time · the two golden rules of automation · what automation buys · Ansible, Salt, Puppet, Chef, Jenkins, Bamboo, Packer,
+  Terraform · re-evaluate the tool set every year or two · machine setup, configuration management, automated promotion,
+  systematic patching of absent machines · sub-second measurement across the stack · Graphite, Grafana, ELK, Icinga,
+  Zenoss · targets and anomaly chasing · sharing by lunch-and-learn, wiki, meetup, white paper · the system administrator
+  role under DevOps: build, patch, evangelise, monitor, respond, plan, advocate, manage vendors, manage life cycles,
+  ibuprofen and chocolate · drill sergeant, mother hen, EMT, glue · one ticket system for all disciplines · open and
+  closed ticket counts, rotting tickets, time to solution · ticket history as infrastructure memory · retention and
+  litigation · the automated confirmation and the human reply · one owner, not a scapegoat · strength versus challenge ·
+  don’t punish reporting · parsing tickets twice · Table 31.1 open source, Table 31.2 commercial · the half-day queue
+  shift that failed · the monthly dispatcher and the skills database · four reasons to document · wiki and Drive ·
+  protect but share · infrastructure as code · one-page documents · concise, relevant, unpolished · templates · comments
+  in configuration · no second source of truth · cron consistency checks · searchable and organised · dev, test and
+  production, separate but identical · configuration changes as code · role separation and its false comfort · the Git
+  audit trail · revert by commit · nobody admin in production as aspiration · risk assessment and NIST 800-30 · the
+  threat catalogue from insider to zombie apocalypse · prioritising services · failover is not backup · cloud DR · NIST
+  800-34’s five sections · the off-line kit · self-sufficient recovery environment · who is in charge and the laminated
+  card · the trench sysadmin over the IT director · mutual aid with a consultancy · not running close to the wire ·
+  hijacked sites, the press, the 25% traffic spike and the “too busy” page · ISO/IEC 27001:2013 as a policy basis ·
+  policies versus procedures · nonnegotiable policy: site-wide IPs, hostnames, UIDs, GIDs, usernames · 35,000 users and
+  100,000 machines · the policy set · checklists and executable procedures · the four-year-old’s “Mommy said no” · SLA
+  scope and services · availability, maintenance windows, response times · supported platforms and configurations ·
+  customisation versus standardisation · priority variables · many, one, improvements · severity inside the top level ·
+  FIFO · conformance metrics · CJIS, COBIT 5, COPPA, FERPA, FISMA, Safe Harbor, GLBA, HIPAA, ISO 27001/27002, NERC CIP,
+  PCI DSS, Red Flag Rules, ITIL’s red tape, SOX ITGC · NIST 800-53 and 800-34 · computer crime statutes · privacy and the
+  five phishing tells · hearsay, NTP and timestamps · the splash screen and the sshd banner · signed AUPs · control equals
+  liability · logging limits · K licences and N copies · get it in writing · FSF, USENIX, LOPSA, SANS and GIAC, SAGE-AU,
+  Linux Foundation, LinuxFest Northwest, local groups · System Administrator Appreciation Day · the recommended reading,
+  from The Mythical Man-Month to The Prince.</p>
 </footer>
 
 </div>
@@ -32278,6 +33398,26 @@ const quiz = [
    a:['Tier 4 adds a second generator; the difference is roughly 29 hours a year','Tier 4 requires 2N power and cooling, dual simultaneously active feeds and compartmentalisation — taking downtime from about 1.6 hours to about 26 minutes a year','Tier 4 is a marketing label with no technical definition','Tier 4 means the facility is certified by ISO rather than Uptime'],
    correct:1,
    why:'Tier 3 is N+1 with dual switchable feeds, about 99.982%; Tier 4 is 2N everywhere with dual simultaneous feeds and compartmentalisation, 99.995% — 26 minutes. The certifier is the Uptime Institute, which certifies design, construction and operations; and no tier survives bad administration.'},
+  {q:'DevOps is summarised by the acronym CLAMS. What are the five tenets?',
+   a:['Culture, Lean, Automation, Measurement, Sharing','Containers, Linux, Ansible, Monitoring, Security','Code, Load, Agility, Metrics, Scaling','Culture, Leadership, Architecture, Measurement, Support'],
+   correct:0,
+   why:'Culture, Lean, Automation, Measurement and Sharing — in that order, because people are the driver. And the companion table from Exhibit B matters just as much: DevOps is a philosophy, a team and an environment; it is not a person, a job title or a tool. “DevOps engineer” sits on the wrong side of that table.'},
+  {q:'Two golden rules of automation appear in the chapter. Which pair?',
+   a:['Automate everything, and automate it twice','If you need to do a task more than twice, automate it; and don’t automate what you don’t understand','Automate only what is documented, and document only what is automated','Automate deployments, never infrastructure'],
+   correct:1,
+   why:'The second rule is the one that causes incidents: an automation you do not understand reproduces your misunderstanding at scale, quickly and without supervision. The first is a threshold, not a religion — twice is the point at which the manual effort starts costing more than the script.'},
+  {q:'What does the book say about ownership of a ticket or task?',
+   a:['It should rotate daily so nobody is burdened','Every task should have a single, well-defined owner — responsibility does not distribute well — but ownership must not be treated as blame','The whole team should own every ticket jointly','The manager should own all tickets'],
+   correct:1,
+   why:'Work can be shared; responsibility does not distribute well. One coordinator who says “I take responsibility for this getting done” removes ambiguity about who is acting — and if your organisation defines responsibility as blameworthiness, the number of volunteers will dwindle at once.'},
+  {q:'You replicate your database to a second data center 500 km away. What does the chapter say is still missing?',
+   a:['Nothing — replication covers disaster recovery','Off-line, read-only backups: both sites can be lost, and ransomware or an insider will destroy anything online, so a separate tested copy is still required','A third site','A faster link between the sites'],
+   correct:1,
+   why:'Mirroring protects against a failed disk, not against a failed organisation. The chapter is blunt: malicious actors and ransomware easily destroy an organisation that keeps no read-only, off-line backups — and even geographically separated sites can both be lost. The plan also needs to be readable when the network is gone.'},
+  {q:'What is the difference between a policy and a procedure?',
+   a:['They are synonyms; the words are interchangeable','A policy defines requirements or rules at a high level and changes rarely; a procedure describes how a requirement is met and evolves continuously','A policy is written by lawyers, a procedure by auditors','A policy is optional, a procedure is mandatory'],
+   correct:1,
+   why:'Policies state what must be true — incremental backups daily, full backups weekly — and are reviewed annually. Procedures state how, naming the software, the server and the schedule, and they change every time the architecture does. The book notes the words are often confused, and that the confusion is what produces organisations with neither.'},
 ];
 
 
@@ -39656,6 +40796,284 @@ quiz.forEach((item, i) => {
   }
 
   selEl.addEventListener('change', render);
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 31 · ticket triage ---------- */
+(function(){
+  const polEl = document.getElementById('tpol');
+  const tblEl = document.getElementById('tqueue');
+  const outEl = document.getElementById('tout');
+  if(!polEl || !tblEl) return;
+
+  const tickets = [
+    {id:'1041', title:'Email is down for everyone',              users:240, kind:'outage',      sev:5, senior:3, arrived:1},
+    {id:'1042', title:'Laptop will not talk to the projector',   users:1,   kind:'degraded',    sev:2, senior:5, arrived:4},
+    {id:'1043', title:'Add 2 TB to the analytics volume',        users:3,   kind:'improvement', sev:2, senior:2, arrived:2},
+    {id:'1044', title:'Payroll export failing before Friday',    users:6,   kind:'outage',      sev:4, senior:4, arrived:3},
+    {id:'1045', title:'Install R on a desktop',                  users:1,   kind:'improvement', sev:1, senior:1, arrived:5}
+  ];
+
+  const notes = {
+    book:'The book’s three levels, then severity, then first-come. Crude on purpose: it covers almost every case with two questions and no argument about whose project matters more.',
+    severity:'Sort by outage severity, ignoring whether the work is a fault or an improvement. Notice where the 2 TB request lands: above a person who cannot present. Efficiency is not the same as service.',
+    squeaky:'The honest one nobody writes down. The most senior requester goes first, which is exactly how the queue behaves when there is no policy — and why the quiet, important ticket rots.',
+    fifo:'Arrival order. Fair, predictable, and completely indifferent to the fact that one of these stops 240 people working.'
+  };
+
+  function bookLevel(t){
+    if(t.kind === 'improvement') return 3;
+    return t.users >= 5 ? 1 : 2;
+  }
+
+  function ordered(policy){
+    const list = tickets.slice();
+    if(policy === 'book'){
+      list.sort((a,b) => {
+        const la = bookLevel(a), lb = bookLevel(b);
+        if(la !== lb) return la - lb;
+        if(la === 1 && a.sev !== b.sev) return b.sev - a.sev;   // severity inside the top level
+        if(la === 3 && a.users !== b.users) return b.users - a.users;
+        return a.arrived - b.arrived;
+      });
+    } else if(policy === 'severity'){
+      list.sort((a,b) => (b.sev - a.sev) || (b.users - a.users));
+    } else if(policy === 'squeaky'){
+      list.sort((a,b) => (b.senior - a.senior) || (b.users - a.users));
+    } else {
+      list.sort((a,b) => a.arrived - b.arrived);
+    }
+    return list;
+  }
+
+  function whyFor(policy, t, rank){
+    if(policy === 'book'){
+      if(bookLevel(t) === 1) return rank === 1 ? 'level 1 — many people cannot work, highest severity' : 'level 1 — many people cannot work';
+      if(bookLevel(t) === 2) return 'level 2 — one person cannot work';
+      return 'level 3 — a request for improvement; FIFO within the level';
+    }
+    if(policy === 'severity') return 'severity ' + t.sev + '/5, ' + t.users + ' user' + (t.users === 1 ? '' : 's');
+    if(policy === 'squeaky') return 'requester seniority ' + t.senior + '/5';
+    return 'arrived #' + t.arrived;
+  }
+
+  var colors = {1:'#f87171', 2:'#f5b544', 3:'#4ade80'};
+
+  function render(){
+    const policy = polEl.value;
+    const list = ordered(policy);
+
+    let html = '<table><thead><tr><th>#</th><th>Ticket</th><th>Users</th><th>Why here</th></tr></thead><tbody>';
+    list.forEach((t, i) => {
+      const c = policy === 'book' ? colors[bookLevel(t)] : '#8aa0bd';
+      html += '<tr><td><b>' + (i+1) + '</b></td><td>' + t.id + ' · ' + t.title + '</td><td>' + t.users + '</td>' +
+              '<td style="color:' + c + '">' + whyFor(policy, t, i+1) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    tblEl.innerHTML = html;
+
+    const top = list[0], last = list[list.length-1];
+    const lines = [];
+    lines.push('policy: ' + policy);
+    lines.push('first: ' + top.id + ' · ' + top.title);
+    lines.push('last:  ' + last.id + ' · ' + last.title);
+    lines.push('');
+    lines.push(notes[policy]);
+    lines.push('');
+
+    if(policy === 'book'){
+      lines.push('Why it works: the question “how many people cannot work?” needs no politics to answer, and');
+      lines.push('the improvement requests wait without anyone having to defend their project.');
+      lines.push('The third level is FIFO, which is why the 2 TB request outranks the R install.');
+    } else if(policy === 'severity'){
+      lines.push('The failure mode: an improvement beat a blocked human. Severity describes the fault, not the');
+      lines.push('obligation — a request that unblocks work still has to queue behind an outage, not beside it.');
+    } else if(policy === 'squeaky'){
+      lines.push('The failure mode: 240 people are locked out of email while a projector problem leads the queue.');
+      lines.push('This is what “we just triage by whoever shouts” looks like when you draw it.');
+    } else {
+      lines.push('The failure mode: order of arrival is not order of importance. FIFO is the right tie-breaker');
+      lines.push('inside a priority level, and the wrong policy on its own.');
+    }
+    lines.push('');
+    lines.push('Whichever you choose: one named owner per ticket, and a human acknowledgement before the fix.');
+
+    outEl.innerHTML = lines.join('\n');
+  }
+
+  polEl.addEventListener('change', render);
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 31 · risk scoring ---------- */
+(function(){
+  const thEl = document.getElementById('rthreat');
+  const likeEl = document.getElementById('rlike');
+  const impEl = document.getElementById('rimpact');
+  const outEl = document.getElementById('riskout');
+  if(!thEl || !outEl) return;
+
+  const threats = {
+    insider:  {l:4, i:4, note:'Historically about half of breaches originate inside. Misbehaviour and plain error are the highest-likelihood disasters at most sites.',
+               fix:'Least privilege, off-line backups, logs with disciplined clocks, and a policy you can actually enforce.'},
+    ransom:   {l:3, i:5, note:'Destructive attack or ransomware. This is the threat that ends organisations, because it destroys the backups too if it can reach them.',
+               fix:'Read-only, off-line, tested backups. Network segmentation. A rehearsed recovery with a known-good restore time.'},
+    power:    {l:2, i:4, note:'Extended utility failure. UPS runtime is minutes; generator runtime is fuel — plan on 72 hours, and test every six months.',
+               fix:'Chapter 30: generator plus fuel contract plus a load test that actually transfers the load.'},
+    cooling:  {l:3, i:4, note:'Cooling failure in a heatwave. Gear throttles, then shuts down, and the room does not recover until it is cooled.',
+               fix:'Environmental monitoring that texts you, headroom in the plant, and a plan for shutting down in a controlled order.'},
+    flood:    {l:2, i:5, note:'Water ingress — flood plain, burst pipe, sprinkler, roof. Water and raised floors are old acquaintances.',
+               fix:'Siting (chapter 30), water detection under the floor, and restoration contracts agreed before you need them.'},
+    isp:      {l:3, i:3, note:'ISP, telecom or cloud outage. Usually short, occasionally hours, and always at the worst moment.',
+               fix:'A second path from a different provider, DNS you can move, and an SLA that names credits rather than apologies.'},
+    disk:     {l:5, i:2, note:'A disk or server dies. Routine, survivable, and the disaster most likely to be somebody’s first week.',
+               fix:'Redundancy, monitoring, spare parts, and a rebuild procedure that does not depend on memory.'},
+    zombie:   {l:1, i:5, note:'Listed in the book’s own catalogue of threat categories, which is the point: completeness of the list matters more than dignity.',
+               fix:'Nothing. But writing it down tells your team the exercise is honest, which is how you get them to engage with the rest.'}
+  };
+
+  function fmtThreat(key){
+    const t = threats[key];
+    if(!t) return false;
+    likeEl.value = String(t.l);
+    impEl.value = String(t.i);
+    return true;
+  }
+
+  function band(score){
+    if(score >= 15) return {name:'CRITICAL', color:'#f87171', line:'Plan it, fund it and test it this quarter. This is the one that ends the argument.'};
+    if(score >= 9)  return {name:'HIGH',     color:'#f5b544', line:'Have a written plan with a named owner, even if the plan is short. Budget for the mitigation.'};
+    if(score >= 4)  return {name:'MEDIUM',   color:'#38bdf8', line:'Cheap mitigations now — monitoring, spares, documentation — and revisit annually.'};
+    return {name:'LOW', color:'#4ade80', line:'Accept it, write down that you accepted it, and move on. Not every risk earns a project.'};
+  }
+
+  function render(){
+    const key = thEl.value;
+    const L = Number(likeEl.value), I = Number(impEl.value);
+    const t = threats[key] || threats.insider;
+    const score = L * I;
+    const b = band(score);
+
+    const lines = [];
+    lines.push('threat: ' + thEl.options[thEl.selectedIndex].text);
+    lines.push('likelihood ' + L + ' × impact ' + I + ' = ' + score + ' / 25   → ' + b.name);
+    lines.push('');
+    lines.push(b.line);
+    lines.push('');
+    lines.push('why it matters here:');
+    lines.push('  ' + t.note);
+    lines.push('');
+    lines.push('the mitigation this book would point at:');
+    lines.push('  ' + t.fix);
+    lines.push('');
+
+    const suggested = t.l * t.i;
+    if(score > suggested){
+      lines.push('note: you have rated this above the chapter’s own guess (' + t.l + ' × ' + t.i + ' = ' + suggested + ').');
+      lines.push('  That is allowed — your site, your data. Just write down why, so the next person inherits reasoning');
+      lines.push('  rather than a number.');
+    } else if(score < suggested){
+      lines.push('note: you have rated this below the chapter’s own guess (' + t.l + ' × ' + t.i + ' = ' + suggested + ').');
+      lines.push('  Be sure that is optimism about your environment and not about your luck.');
+    } else {
+      lines.push('note: this matches the chapter’s starting guess (' + suggested + '). Adjust both axes for your site,');
+      lines.push('  and record the date — a risk assessment that is never revisited becomes folklore.');
+    }
+    lines.push('');
+    lines.push('the process, not the number: NIST 800-30 says catalogue the assets, the threats and the existing');
+    lines.push('controls, then prioritise the services. A score without a service ranking changes nothing.');
+
+    outEl.innerHTML = lines.join('\n');
+  }
+
+  thEl.addEventListener('change', function(){ fmtThreat(thEl.value); render(); });
+  [likeEl, impEl].forEach(function(el){ el.addEventListener('change', render); });
+  fmtThreat(thEl.value);
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Chapter 31 · what the SLA promises ---------- */
+(function(){
+  const hEl = document.getElementById('slaHours');
+  const tEl = document.getElementById('slaTarget');
+  const fEl = document.getElementById('slaFix');
+  const outEl = document.getElementById('slaout');
+  if(!hEl || !outEl) return;
+
+  const WEEKS = 52.143;
+
+  function hm(min){
+    if(min >= 1440){ const d = Math.floor(min/1440); return d + ' d ' + Math.round((min - d*1440)/60) + ' h'; }
+    if(min >= 60){ const h = Math.floor(min/60); return h + ' h ' + Math.round(min - h*60) + ' min'; }
+    if(min >= 1) return min.toFixed(1) + ' min';
+    return (min*60).toFixed(0) + ' s';
+  }
+
+  function render(){
+    const hours = Number(hEl.value);
+    const target = Number(tEl.value);
+    const fix = Number(fEl.value);
+    const frac = 1 - target / 100;
+
+    const yearMin = hours * WEEKS * 60;
+    const monthMin = yearMin / 12;
+    const weekMin = hours * 60;
+
+    const yearDown = yearMin * frac;
+    const monthDown = monthMin * frac;
+    const weekDown = weekMin * frac;
+
+    const fits = monthDown / fix;
+    const whole = Math.floor(fits);
+
+    const lines = [];
+    lines.push('coverage: ' + hours + ' h/week → ' + Math.round(yearMin).toLocaleString('en-US') + ' supported minutes a year');
+    lines.push('target: ' + target + '% allowed unavailable, i.e. ' + (frac*100).toFixed(3) + '% of supported time');
+    lines.push('');
+    lines.push('  per year   ' + hm(yearDown));
+    lines.push('  per month  ' + hm(monthDown));
+    lines.push('  per week   ' + hm(weekDown));
+    lines.push('');
+    lines.push('at ' + fix + ' minutes per incident, the monthly budget is ' + fits.toFixed(1) + ' incidents');
+    lines.push('  (' + (whole === 0 ? 'not even one full incident' : 'one full incident plus ' + (fits - whole).toFixed(1) + ' of another') + ')');
+    lines.push('');
+
+    if(whole === 0){
+      lines.push('verdict: unachievable as written. A single ' + fix + '-minute incident breaks the month.');
+      lines.push('  Either the target is too high for this service, the incident is too long, or the coverage');
+      lines.push('  window is doing work you have not admitted to. Fix the promise, not the arithmetic.');
+    } else if(whole === 1){
+      lines.push('verdict: the budget is one incident a month. On a bad month you will spend it in a morning,');
+      lines.push('  and every remaining incident is a contractual breach — or an argument about definitions.');
+    } else {
+      lines.push('verdict: ' + whole + ' incidents a month of this size fit. That is a promise a small team can keep,');
+      lines.push('  which is worth more than a bigger number that nobody can.');
+    }
+    lines.push('');
+
+    if(hours < 168){
+      lines.push('the clause that decides everything: downtime outside the support window.');
+      lines.push('  At ' + hours + ' h/week, ' + (168 - hours) + ' hours a week are outside coverage. If the contract measures');
+      lines.push('  only supported time — which is what this calculation does — a Saturday outage costs you nothing.');
+      lines.push('  A customer reading the same SLA may assume it always counts. Say which, in the document.');
+    } else {
+      lines.push('at full coverage there is nowhere to hide: every minute is measured, including the 3 a.m. ones.');
+    }
+    lines.push('');
+    lines.push('and the promise nobody writes down: users do not want the disk name, they want a time.');
+    lines.push('  “Reviewed by a human within 30 minutes, fixed or escalated within four hours” beats any');
+    lines.push('  explanation of which component failed.');
+
+    outEl.innerHTML = lines.join('\n');
+  }
+
+  [hEl, tEl, fEl].forEach(function(el){ el.addEventListener('change', render); });
   render();
 })();
 </script>
