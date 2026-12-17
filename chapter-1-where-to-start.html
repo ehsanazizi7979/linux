@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapters 1–31 | UNIX &amp; Linux System Administration Handbook</title>
+<title>Chapters 1–31 + capstone | UNIX &amp; Linux System Administration Handbook</title>
 <style>
 :root{
   --bg:#080e19; --bg2:#0b1322; --panel:#101b2d; --panel2:#152238;
@@ -591,6 +591,14 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a href="#compliance"><em>31.8</em>Compliance</a>
     <a href="#legal"><em>31.9</em>Legal issues</a>
     <a href="#community"><em>31.10–11</em>Community &amp; reading</a>
+    <p>Capstone</p>
+    <a href="#captop"><em>&#9733;</em>The book at a glance</a>
+    <a href="#capstone"><em>—</em>What it argued</a>
+    <a href="#bookmap"><em>—</em>The map</a>
+    <a href="#themes"><em>—</em>Six themes</a>
+    <a href="#find"><em>?</em>Find the chapter</a>
+    <a href="#studypaths"><em>—</em>Study paths</a>
+    <a href="#runbook"><em>—</em>Twelve habits</a>
     <p>Interactive</p>
     <a href="#lab"><em>&#9654;</em>Shell lab</a>
     <a href="#quiz"><em>?</em>Self-check quiz</a>
@@ -601,7 +609,7 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
 <div class="wrap">
 
 <header class="hero" id="top">
-  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–31</div>
+  <div class="kicker">Sections One &amp; Two · Administration and Networking · Chapters 1–31 + capstone</div>
   <h1>Where to Start <span class="thin">&amp; how a system boots</span></h1>
   <p class="lede">
     Thirty-one chapters of <em>UNIX and Linux System Administration Handbook</em> (5th edition): the
@@ -635,14 +643,15 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     chapter with no commands in it — methodology, policy and politics: DevOps and its CLAMS, ticketing and one owner per
     task, documentation that stays true, environment separation with an audit trail, disaster plans kept off-line,
     policies versus procedures, SLAs you can measure, the compliance alphabet, and the legal facts of logs, licences and
-    acceptable use.
-    This page is an original study summary of all thirty-one.
+    acceptable use; and finally a capstone — not a chapter, since the book ends at thirty-one — that maps the whole work,
+    names the six ideas that recur in every chapter, and offers a lookup tool and two study paths.
+    This page is an original study summary of all thirty-one chapters.
   </p>
   <div class="hero-meta">
     <span class="pill">Book: <b>Nemeth · Snyder · Hein · Whaley · Mackin</b></span>
     <span class="pill">Publisher: <b>Addison-Wesley, 2017</b></span>
     <span class="pill">Pages <b>3–1135</b></span>
-    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8 · 30.1–30.7 · 31.1–31.11</b></span>
+    <span class="pill">Sections <b>1.1–1.13 · 2.1–2.10 · 3.1–3.5 · 4.1–4.9 · 5.1–5.6 · 6.1–6.7 · 7.1–7.9 · 8.1–8.11 · 9.1–9.6 · 10.1–10.7 · 11.1–11.10 · 12.1–12.4 · 13.1–13.15 · 14.1–14.9 · 15.1–15.8 · 16.1–16.12 · 17.1–17.5 · 18.1–18.11 · 19.1–19.7 · 20.1–20.15 · 21.1–21.9 · 22.1–22.7 · 23.1–23.9 · 24.1–24.8 · 25.1–25.5 · 26.1–26.6 · 27.1–27.13 · 28.1–28.11 · 29.1–29.8 · 30.1–30.7 · 31.1–31.11 · capstone</b></span>
   </div>
 </header>
 
@@ -798,6 +807,8 @@ footer{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:#
     <a class="toc-card" href="#tickets"><span>31.2</span><b>Tickets</b><i>One owner, one human reply.</i></a>
     <a class="toc-card" href="#disaster"><span>31.5</span><b>Disaster</b><i>A plan, a kit, and someone in charge.</i></a>
     <a class="toc-card" href="#policies"><span>31.6</span><b>Policy</b><i>Rules, recipes, and enforcement.</i></a>
+    <a class="toc-card" href="#bookmap"><span>MAP</span><b>The whole book</b><i>31 chapters, four sections, one argument.</i></a>
+    <a class="toc-card" href="#find"><span>LOOKUP</span><b>Find the chapter</b><i>42 symptoms, one search box.</i></a>
   </div>
 </section>
 
@@ -32177,6 +32188,349 @@ it will be prosecuted to the full extent of the law.</code></pre>
 </section>
 
 
+<div class="chapband" id="captop">
+  <span>Capstone · after chapter thirty-one</span>
+  <h2>The Book at a Glance</h2>
+  <p>Thirty-one chapters, four sections and one argument. This is not a chapter of the book — the book ends at page
+  1135 — but the guide's own closing synthesis: a map, six themes, a lookup tool and two study paths.</p>
+  <div class="meta">
+    <span class="pill">Covers <b>chapters 1 – 31</b></span>
+    <span class="pill">Core idea <b>measure, then change one thing</b></span>
+    <span class="pill">Interactive <b>lookup, study plan</b></span>
+  </div>
+</div>
+
+<section id="capstone">
+  <h2><span class="num">OVERVIEW</span>What the whole book argued</h2>
+  <p class="section-lead">The handbook is 1,133 pages of technique wrapped around a handful of habits. If you remember the
+  techniques and forget the habits, the techniques will not save you.</p>
+  <p>
+    <b>A note on what follows.</b> The book has thirty-one chapters and ends with a recommended reading list; there is no
+    chapter thirty-two. Everything in this section is written for this page — an original synthesis of chapters 1–31,
+    offered because a guide that stops mid-sentence after the last chapter leaves the reader holding a very large pile of
+    detail. Treat the map as a map, not as the book.
+  </p>
+  <p>
+    Read end to end, the handbook makes one argument in four movements. <b>Administration</b> is knowing how a running
+    system is put together — boot, processes, files, users, packages, scripts — well enough that you can find the seam when
+    something breaks. <b>Networking</b> is the same discipline one layer out: addresses, routes, names, identity, mail,
+    HTTP, and the physical plant underneath all of it. <b>Storage</b> is the part that does not forgive: disks fail,
+    filesystems remember, and the network filesystem turns somebody else's problem into your latency. <b>Operations</b> is
+    where the other three meet reality: security, monitoring, performance, buildings, and the humans who own the pager.
+  </p>
+  <div class="callout tip">
+    <b>The sentence to keep.</b>
+    <p>Almost every failure this book describes is one of four things: nobody measured it, nobody owned it, nobody wrote it
+      down, or somebody changed two things at once. The tools in these pages change constantly. That list does not.</p>
+  </div>
+</section>
+
+<section id="bookmap">
+  <h2><span class="num">MAP</span>Thirty-one chapters in four sections</h2>
+  <p class="section-lead">A shelf, not a ladder: you will come back to sections you thought you had finished.</p>
+  <figure>
+    <svg viewBox="0 0 900 400" role="img" aria-label="Map of the book: Section One chapters 1 to 12 on administration, Section Two chapters 13 to 19 on networking, Section Three chapters 20 to 22 on storage, Section Four chapters 23 to 31 on operations, with the through-line from hardware to operations">
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">four sections, thirty-one chapters, one dependency direction</text>
+
+        <rect x="26" y="32" width="200" height="280" rx="8" fill="#38bdf8" opacity=".05" stroke="#38bdf8"/>
+        <text x="40" y="52" class="tiny m" fill="#38bdf8">Section One</text>
+        <text x="40" y="66" class="tiny" fill="#8aa0bd">basic administration</text>
+        <text x="40" y="78" class="tiny" fill="#6c7f9c">chapters 1–12</text>
+        <text x="40" y="98" class="tiny" fill="#d7e5f7">1  Where to start</text>
+        <text x="40" y="113" class="tiny" fill="#d7e5f7">2  Booting &amp; daemons</text>
+        <text x="40" y="128" class="tiny" fill="#d7e5f7">3  Access control</text>
+        <text x="40" y="143" class="tiny" fill="#d7e5f7">4  Process control</text>
+        <text x="40" y="158" class="tiny" fill="#d7e5f7">5  The filesystem</text>
+        <text x="40" y="173" class="tiny" fill="#d7e5f7">6  Software packages</text>
+        <text x="40" y="188" class="tiny" fill="#d7e5f7">7  Scripting &amp; shell</text>
+        <text x="40" y="203" class="tiny" fill="#d7e5f7">8  User management</text>
+        <text x="40" y="218" class="tiny" fill="#d7e5f7">9  Cloud computing</text>
+        <text x="40" y="233" class="tiny" fill="#d7e5f7">10 Logging</text>
+        <text x="40" y="248" class="tiny" fill="#d7e5f7">11 Drivers &amp; kernel</text>
+        <text x="40" y="263" class="tiny" fill="#d7e5f7">12 Printing</text>
+        <text x="40" y="288" class="tiny" fill="#6c7f9c">one machine, understood</text>
+
+        <rect x="246" y="32" width="200" height="280" rx="8" fill="#a78bfa" opacity=".05" stroke="#a78bfa"/>
+        <text x="260" y="52" class="tiny m" fill="#a78bfa">Section Two</text>
+        <text x="260" y="66" class="tiny" fill="#8aa0bd">networking</text>
+        <text x="260" y="78" class="tiny" fill="#6c7f9c">chapters 13–19</text>
+        <text x="260" y="98" class="tiny" fill="#d7e5f7">13 TCP/IP networking</text>
+        <text x="260" y="113" class="tiny" fill="#d7e5f7">14 Physical networking</text>
+        <text x="260" y="128" class="tiny" fill="#d7e5f7">15 IP routing</text>
+        <text x="260" y="143" class="tiny" fill="#d7e5f7">16 DNS</text>
+        <text x="260" y="158" class="tiny" fill="#d7e5f7">17 Single sign-on</text>
+        <text x="260" y="173" class="tiny" fill="#d7e5f7">18 Electronic mail</text>
+        <text x="260" y="188" class="tiny" fill="#d7e5f7">19 Web hosting</text>
+        <text x="260" y="288" class="tiny" fill="#6c7f9c">the same machine, reachable</text>
+
+        <rect x="466" y="32" width="200" height="280" rx="8" fill="#f5b544" opacity=".05" stroke="#f5b544"/>
+        <text x="480" y="52" class="tiny m" fill="#f5b544">Section Three</text>
+        <text x="480" y="66" class="tiny" fill="#8aa0bd">storage</text>
+        <text x="480" y="78" class="tiny" fill="#6c7f9c">chapters 20–22</text>
+        <text x="480" y="98" class="tiny" fill="#d7e5f7">20 Storage</text>
+        <text x="480" y="113" class="tiny" fill="#d7e5f7">21 Network filesystem</text>
+        <text x="480" y="128" class="tiny" fill="#d7e5f7">22 SMB / Samba</text>
+        <text x="480" y="152" class="tiny" fill="#6c7f9c">Short section, long memories:</text>
+        <text x="480" y="166" class="tiny" fill="#6c7f9c">disks and filesystems are</text>
+        <text x="480" y="180" class="tiny" fill="#6c7f9c">where the data actually is.</text>
+        <text x="480" y="288" class="tiny" fill="#6c7f9c">the data, and who else can reach it</text>
+
+        <rect x="686" y="32" width="200" height="280" rx="8" fill="#4ade80" opacity=".05" stroke="#4ade80"/>
+        <text x="700" y="52" class="tiny m" fill="#4ade80">Section Four</text>
+        <text x="700" y="66" class="tiny" fill="#8aa0bd">operations</text>
+        <text x="700" y="78" class="tiny" fill="#6c7f9c">chapters 23–31</text>
+        <text x="700" y="98" class="tiny" fill="#d7e5f7">23 Configuration mgmt</text>
+        <text x="700" y="113" class="tiny" fill="#d7e5f7">24 Virtualization</text>
+        <text x="700" y="128" class="tiny" fill="#d7e5f7">25 Containers</text>
+        <text x="700" y="143" class="tiny" fill="#d7e5f7">26 CI and delivery</text>
+        <text x="700" y="158" class="tiny" fill="#d7e5f7">27 Security</text>
+        <text x="700" y="173" class="tiny" fill="#d7e5f7">28 Monitoring</text>
+        <text x="700" y="188" class="tiny" fill="#d7e5f7">29 Performance</text>
+        <text x="700" y="203" class="tiny" fill="#d7e5f7">30 Data center</text>
+        <text x="700" y="218" class="tiny" fill="#d7e5f7">31 Methodology</text>
+        <text x="700" y="288" class="tiny" fill="#6c7f9c">many machines, and the people</text>
+
+        <rect x="26" y="326" width="860" height="62" rx="8" class="box"/>
+        <text x="42" y="346" class="tiny m" fill="#f5b544">the dependency runs left to right, and the debugging runs right to left</text>
+        <text x="42" y="364" class="tiny" fill="#8aa0bd">You cannot debug a route before you can read a log; you cannot reason about a container before you understand a process;</text>
+        <text x="42" y="378" class="tiny" fill="#8aa0bd">you cannot plan a data center before you know what a rack of servers draws. Operations is where the earlier sections are tested.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 150.</b> The map. Sections are not a course to be completed in order — experienced administrators
+    enter through Section Four and work backwards — but every route through the book crosses the same dependency.</figcaption>
+  </figure>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Section</th><th>Chapters</th><th>Question it answers</th><th>Its best habit</th></tr></thead>
+      <tbody>
+        <tr><td><b>One</b> · administration</td><td>1–12</td><td>How is one running system put together, and where does it keep its state?</td><td>Read the logs before you change the config.</td></tr>
+        <tr><td><b>Two</b> · networking</td><td>13–19</td><td>How does a packet get from here to there, and what resolves the name on the way?</td><td>Test the layer, not the whole path.</td></tr>
+        <tr><td><b>Three</b> · storage</td><td>20–22</td><td>Where is the data, what happens when a disk dies, and who else can mount it?</td><td>Backups you have never restored are a rumour.</td></tr>
+        <tr><td><b>Four</b> · operations</td><td>23–31</td><td>How do you run many machines, under attack, at speed, for years?</td><td>One change at a time, with a way back.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="themes">
+  <h2><span class="num">THEMES</span>Six ideas that recur in every chapter</h2>
+  <p class="section-lead">Each of these appears early, reappears often, and is the actual content of the book once you
+  strip the tool names out.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Theme</th><th>Where it lives</th><th>The habit it implies</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>1 · Measure, then change one thing</b></td>
+          <td>29.1–29.5 (philosophy and method), 28.4 (data collection), 30.2 (metered power), 27 (audit before hardening)</td>
+          <td>Take a baseline, change one variable, measure again, keep a rollback. This is the scientific method and it is the closest thing the book has to a magic spell.</td>
+        </tr>
+        <tr>
+          <td><b>2 · Least privilege, everywhere</b></td>
+          <td>3 (root, su, sudo, MAC), 17 (single sign-on), 19 (web servers), 22 (SMB shares), 26 (pipeline credentials), 27</td>
+          <td>Give the smallest permission that does the job, and give it to the smallest group. Most “we had to rebuild the server” stories start with someone working as root because it was easier.</td>
+        </tr>
+        <tr>
+          <td><b>3 · Automate what you understand</b></td>
+          <td>6 (PXE, kickstart, packages), 23 (Ansible, Salt), 25 (images), 26 (pipelines), 31.1 (the two golden rules)</td>
+          <td>Automation reproduces your understanding at scale — including the wrong understanding. Automate the second time you do a task, not the first.</td>
+        </tr>
+        <tr>
+          <td><b>4 · The abstraction always sits on something</b></td>
+          <td>9 (cloud), 24 (hypervisors), 25 (namespaces and cgroups), 20 (disks), 30 (racks and power)</td>
+          <td>Know the layer below the one you are debugging. Cloud instances are somebody's rack; containers are somebody's kernel; a filesystem is somebody's disk.</td>
+        </tr>
+        <tr>
+          <td><b>5 · Write it down and give it an owner</b></td>
+          <td>10 (logs and retention), 23 (configuration as documentation), 28 (run books), 31.2–31.3 (tickets and docs)</td>
+          <td>An alert without an owner rots exactly like a ticket without an owner. If the knowledge lives in one head, you have a single point of failure with a holiday schedule.</td>
+        </tr>
+        <tr>
+          <td><b>6 · Security is a property of the whole system</b></td>
+          <td>3, 17, 19, 22, 26, 27, 30.5, 31.9</td>
+          <td>Every layer you add is another lock and another key: TLS on the wire, signatures on packages, ACLs on shares, badges on doors, policy on users. None of them works alone.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <b>The failure this page has seen most often.</b>
+    <p>Not a missing tool. A missing measurement: someone tunes three settings at once, the problem disappears, nobody knows
+      which change fixed it, and the two useless changes stay in the configuration for a decade. Chapter 29 is the antidote;
+      chapters 23 and 26 are how you keep the antidote from being undone on the next deploy.</p>
+  </div>
+</section>
+
+<section id="find">
+  <h2><span class="num">LOOKUP</span>Find the chapter that answers this</h2>
+  <p class="section-lead">Forty-two symptoms, the chapters that treat them, and a search box — because the hardest part of
+  a 1,133-page reference is remembering where you read the answer.</p>
+  <p>
+    This is the index the book does not have in a useful shape. Type a symptom, a command or a concept; each result links
+    to the chapter overview or, where the page has a deeper section, straight to it. It is a map of this guide, not a
+    substitute for the book's own index.
+  </p>
+  <div class="demo" id="finddemo">
+    <div class="head"><h4>Live demo · symptom lookup</h4><span class="hint">try “slow”, “dns”, “backup”, “ticket”</span></div>
+    <div class="body">
+      <input id="findq" type="search" placeholder="boot, full disk, sudo, TLS, nines, overheating…" aria-label="search symptoms"
+             style="width:100%;padding:11px 13px;border-radius:9px;border:1px solid #24344f;background:#0b1524;color:#dbe7f5;font-family:var(--mono);font-size:13px;margin-bottom:12px">
+      <div id="findcount" class="small" style="margin-bottom:8px"></div>
+      <div id="findlist" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="studypaths">
+  <h2><span class="num">PATHS</span>Two ways through the book</h2>
+  <p class="section-lead">Nobody reads 1,133 pages in order unless they are being examined on it. Pick a route that
+  matches the job you actually have.</p>
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="Two study paths: a new administrator route through chapters 1, 5, 4, 8, 7, 6, 13, 16, 20 and 27; and a firefighting route through chapters 29, 28, 27, 23, 26 and 31">
+      <defs><marker id="arw48" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8aa0bd"/></marker></defs>
+      <g>
+        <text x="26" y="20" class="tiny m" fill="#2dd4bf">both routes end at the same place: you can explain what you did and undo it</text>
+
+        <text x="26" y="52" class="lbl" fill="#38bdf8">new to the job — ten chapters</text>
+
+        <g>
+          <rect x="40" y="62" width="68" height="42" rx="6" fill="#38bdf8" opacity=".1" stroke="#38bdf8"/>
+          <text x="74" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">1</text><text x="74" y="95" class="tiny" text-anchor="middle">start</text>
+          <rect x="124" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="158" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">5</text><text x="158" y="95" class="tiny" text-anchor="middle">files</text>
+          <rect x="208" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="242" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">4</text><text x="242" y="95" class="tiny" text-anchor="middle">procs</text>
+          <rect x="292" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="326" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">8</text><text x="326" y="95" class="tiny" text-anchor="middle">users</text>
+          <rect x="376" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="410" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">7</text><text x="410" y="95" class="tiny" text-anchor="middle">shell</text>
+          <rect x="460" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="494" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">6</text><text x="494" y="95" class="tiny" text-anchor="middle">pkgs</text>
+          <rect x="544" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="578" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">13</text><text x="578" y="95" class="tiny" text-anchor="middle">tcp/ip</text>
+          <rect x="628" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="662" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">16</text><text x="662" y="95" class="tiny" text-anchor="middle">dns</text>
+          <rect x="712" y="62" width="68" height="42" rx="6" class="box"/>
+          <text x="746" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">20</text><text x="746" y="95" class="tiny" text-anchor="middle">storage</text>
+          <rect x="796" y="62" width="68" height="42" rx="6" fill="#4ade80" opacity=".1" stroke="#4ade80"/>
+          <text x="830" y="80" class="lbl" text-anchor="middle" fill="#8aa0bd">27</text><text x="830" y="95" class="tiny" text-anchor="middle">security</text>
+
+          <line x1="110" y1="83" x2="122" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="194" y1="83" x2="206" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="278" y1="83" x2="290" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="362" y1="83" x2="374" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="446" y1="83" x2="458" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="530" y1="83" x2="542" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="614" y1="83" x2="626" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="698" y1="83" x2="710" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="782" y1="83" x2="794" y2="83" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+        </g>
+        <text x="40" y="122" class="tiny" fill="#6c7f9c">files, processes and users first: everything else is debugging, and debugging needs those three</text>
+
+        <text x="26" y="164" class="lbl" fill="#f5b544">already on call — six chapters</text>
+
+        <g>
+          <rect x="40" y="174" width="68" height="42" rx="6" fill="#f5b544" opacity=".1" stroke="#f5b544"/>
+          <text x="74" y="192" class="lbl" text-anchor="middle" fill="#8aa0bd">29</text><text x="74" y="207" class="tiny" text-anchor="middle">perf</text>
+          <rect x="124" y="174" width="68" height="42" rx="6" class="box"/>
+          <text x="158" y="192" class="lbl" text-anchor="middle" fill="#8aa0bd">28</text><text x="158" y="207" class="tiny" text-anchor="middle">monitor</text>
+          <rect x="208" y="174" width="68" height="42" rx="6" class="box"/>
+          <text x="242" y="192" class="lbl" text-anchor="middle" fill="#8aa0bd">27</text><text x="242" y="207" class="tiny" text-anchor="middle">security</text>
+          <rect x="292" y="174" width="68" height="42" rx="6" class="box"/>
+          <text x="326" y="192" class="lbl" text-anchor="middle" fill="#8aa0bd">23</text><text x="326" y="207" class="tiny" text-anchor="middle">config</text>
+          <rect x="376" y="174" width="68" height="42" rx="6" class="box"/>
+          <text x="410" y="192" class="lbl" text-anchor="middle" fill="#8aa0bd">26</text><text x="410" y="207" class="tiny" text-anchor="middle">ci/cd</text>
+          <rect x="460" y="174" width="68" height="42" rx="6" fill="#4ade80" opacity=".1" stroke="#4ade80"/>
+          <text x="494" y="192" class="lbl" text-anchor="middle" fill="#8aa0bd">31</text><text x="494" y="207" class="tiny" text-anchor="middle">method</text>
+
+          <line x1="110" y1="195" x2="122" y2="195" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="194" y1="195" x2="206" y2="195" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="278" y1="195" x2="290" y2="195" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="362" y1="195" x2="374" y2="195" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+          <line x1="446" y1="195" x2="458" y2="195" stroke="#8aa0bd" marker-end="url(#arw48)"/>
+        </g>
+        <text x="40" y="234" class="tiny" fill="#6c7f9c">start with the symptom you are paid to fix, then work backwards into the sections that explain it</text>
+
+        <rect x="26" y="256" width="860" height="58" rx="8" class="box"/>
+        <text x="42" y="276" class="tiny m" fill="#4ade80">the one rule both routes obey</text>
+        <text x="42" y="294" class="tiny" fill="#8aa0bd">Read a chapter, then do the thing to a machine you are allowed to break. Reading without doing produces recognition,</text>
+        <text x="42" y="308" class="tiny" fill="#8aa0bd">not skill — and recognition is what makes people confident and wrong at 3 a.m.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 151.</b> Two routes, both ending in the same competence: you can explain what you changed and
+    undo it. The order matters less than the practice of doing.</figcaption>
+  </figure>
+  <div class="demo" id="plandemo">
+    <div class="head"><h4>Live demo · plan the reading</h4><span class="hint">31 chapters, your evenings, an honest estimate</span></div>
+    <div class="body">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <span class="small">chapters per sitting</span>
+        <select id="planch" aria-label="chapters per sitting">
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+        <span class="small">sittings per week</span>
+        <select id="plandays" aria-label="sittings per week">
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="5">5</option>
+          <option value="7">7</option>
+        </select>
+        <span class="small">minutes per sitting</span>
+        <select id="planmin" aria-label="minutes per sitting">
+          <option value="30">30</option>
+          <option value="45" selected>45</option>
+          <option value="60">60</option>
+          <option value="90">90</option>
+        </select>
+      </div>
+      <div class="demoout" id="planout"></div>
+    </div>
+  </div>
+</section>
+
+<section id="runbook">
+  <h2><span class="num">RUNBOOK</span>Twelve habits worth more than the tools</h2>
+  <p class="section-lead">If this page vanished tomorrow, these are the lines worth copying onto a card and keeping.</p>
+  <ol>
+    <li><b>Read the log before you change the config.</b> Chapter 10 exists because guessing is expensive.</li>
+    <li><b>Take a baseline before you touch anything.</b> Chapter 29's method starts with the current numbers, not the future
+      ones.</li>
+    <li><b>Change one thing, and write down how to undo it.</b> Two changes at once means you have learned nothing, even if
+      it works.</li>
+    <li><b>Prefer the smallest privilege that does the job.</b> Chapter 3, chapter 27, and every incident report you will ever
+      read.</li>
+    <li><b>Automate the second time you do a task — not the first thing you do not understand.</b> Chapters 23, 26 and
+      31.1.</li>
+    <li><b>Test the layer, not the whole path.</b> Ping, route, resolve, connect, then blame the application.</li>
+    <li><b>Restore a backup before you trust it.</b> A backup nobody has restored is a rumour with a schedule.</li>
+    <li><b>Put monitoring on it before it goes live.</b> Chapter 28's culture rule, and the cheapest insurance in the
+      book.</li>
+    <li><b>Name an owner for every alert and every ticket.</b> Unowned work rots — tickets, alerts, and documentation
+      alike.</li>
+    <li><b>Write the one page while you still remember.</b> One page beats a handbook, because one page gets updated.</li>
+    <li><b>Test the generator, the UPS and the failover.</b> Redundancy you have never exercised is a diagram.</li>
+    <li><b>Measure the result and tell someone.</b> The last step of chapter 29's method is also the first step of getting
+      your work funded.</li>
+  </ol>
+  <div class="callout tip">
+    <b>Where this ends.</b>
+    <p>
+      The book's last chapter is about the organisation; this page's last section is about the habits. That is not a
+      coincidence. Thirty-one chapters of technique only pay off inside a team that measures, documents, names owners and
+      accepts that the pager is shared. If you take one thing from this guide, take the loop rather than the commands:
+      <b>observe, change one thing, verify, write it down, hand it over.</b>
+    </p>
+    <p style="margin-top:8px">
+      The self-check quiz below is the durable half of this page: 160 questions, no timer, and the explanations are the
+      point. When you can answer them without guessing, you have the map — and the book is still there for the terrain.
+    </p>
+  </div>
+</section>
+
+
 <section id="lab">
   <h2><span class="num">LIVE DEMO</span>Shell lab — practice the chapter's commands</h2>
   <p class="section-lead">
@@ -32251,10 +32605,10 @@ it will be prosecuted to the full extent of the law.</code></pre>
 </section>
 
 <section id="quiz">
-  <h2><span class="num">SELF-CHECK</span>One hundred and fifty-five questions, thirty-one chapters</h2>
+  <h2><span class="num">SELF-CHECK</span>One hundred and sixty questions, thirty-one chapters</h2>
   <p class="section-lead">If these are easy, the chapter did its job.</p>
   <div class="demo">
-    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 155</span></div>
+    <div class="head"><h4>Quiz · chapter one</h4><span class="hint" id="qscore">score 0 / 160</span></div>
     <div class="body" id="quizbody"></div>
   </div>
 </section>
@@ -32266,7 +32620,8 @@ it will be prosecuted to the full extent of the law.</code></pre>
     “The Filesystem”, “Software Installation and Management”, “Scripting and the Shell”, “User Management”,
     “Cloud Computing”, “Logging”, “Drivers and the Kernel”, “Printing”, “TCP/IP Networking”, “Physical Networking”, “IP Routing”, “DNS”, “Single Sign-On”, “Electronic Mail”, “Web Hosting”, “Storage”, “The Network File System”, “SMB”, “Configuration Management”, “Virtualization”, “Containers”, “Continuous Integration and Delivery”, “Security”, “Monitoring”, “Performance Analysis”, “Data Center Basics” and “Methodology, Policy, and Politics” — from <em>UNIX and Linux System Administration
     Handbook</em>, 5th edition (Nemeth, Snyder, Hein, Whaley, Mackin; Addison-Wesley Professional, 2017),
-    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1135.
+    Sections One through Four: administration, networking, storage and the operational chapters that follow, pages 3–1135,
+    plus a closing capstone that is original to this page rather than part of the book.
   </p>
   <p>
     The prose here is written for this page rather than excerpted from the book, and the diagrams are
@@ -32456,7 +32811,15 @@ it will be prosecuted to the full extent of the law.</code></pre>
   five phishing tells · hearsay, NTP and timestamps · the splash screen and the sshd banner · signed AUPs · control equals
   liability · logging limits · K licences and N copies · get it in writing · FSF, USENIX, LOPSA, SANS and GIAC, SAGE-AU,
   Linux Foundation, LinuxFest Northwest, local groups · System Administrator Appreciation Day · the recommended reading,
-  from The Mythical Man-Month to The Prince.</p>
+  from The Mythical Man-Month to The Prince.<br>
+  Capstone: the book ends at chapter 31 · the golden rule and the four failures · Section One: one machine understood ·
+  Section Two: the same machine, reachable · Section Three: the data, and who else can reach it · Section Four: many
+  machines, and the people · the dependency that runs left to right · six recurring themes: measure then change one thing,
+  least privilege, automate what you understand, the abstraction always sits on something, write it down and give it an
+  owner, security as a property of the whole system · 42 symptom lookups from a boot failure to a tier-4 SLA · two study
+  paths: ten chapters for a new administrator and six for someone already on call · the reading planner · twelve habits,
+  from “read the log before you change the config” to “measure the result and tell someone” · the loop: observe, change
+  one thing, verify, write it down, hand it over.</p>
 </footer>
 
 </div>
@@ -33418,6 +33781,26 @@ const quiz = [
    a:['They are synonyms; the words are interchangeable','A policy defines requirements or rules at a high level and changes rarely; a procedure describes how a requirement is met and evolves continuously','A policy is written by lawyers, a procedure by auditors','A policy is optional, a procedure is mandatory'],
    correct:1,
    why:'Policies state what must be true — incremental backups daily, full backups weekly — and are reviewed annually. Procedures state how, naming the software, the server and the schedule, and they change every time the architecture does. The book notes the words are often confused, and that the confusion is what produces organisations with neither.'},
+  {q:'In what order does a Linux host come up?',
+   a:['Kernel → init → firmware → boot loader','Firmware (BIOS/UEFI) → boot loader (GRUB) → kernel → init or systemd','Boot loader → firmware → systemd → kernel','init → kernel → boot loader → firmware'],
+   correct:1,
+   why:'Firmware initialises the hardware, the boot loader finds and loads the kernel, the kernel mounts the root filesystem and starts PID 1, and PID 1 brings up the services. Every “it will not boot” investigation starts by asking how far down that chain the host got — which is chapter 2 with chapter 11 for the kernel end.'},
+  {q:'Which command shows only the messages from the current boot?',
+   a:['journalctl -b','tail -f /var/log/messages','sar -b','dmesg --clear'],
+   correct:0,
+   why:'journalctl -b limits the journal to this boot, which is exactly what you want after a failed start: no noise from last month, no rotation gaps. dmesg shows the kernel ring buffer (also this boot, but only the kernel’s messages); /var/log/messages depends on your syslog configuration and may not exist.'},
+  {q:'You deleted a file, df still shows the space in use, and the process is still running. What finds the culprit?',
+   a:['du -sh /','lsof, looking for deleted files still held open','fsck','free -m'],
+   correct:1,
+   why:'The inode survives until the last open file descriptor closes, so the space is only returned when the process lets go — restart it, or truncate the file through /proc/<pid>/fd if it is a log. du cannot see the file because there is no longer a name to walk to; fsck is for filesystem damage, not accounting.'},
+  {q:'Why is RAID not a backup?',
+   a:['Because RAID is slower than a single disk','Because RAID protects against a disk failing, not against deletion, corruption, encryption by ransomware, or a controller writing the damage to every member','Because RAID cannot be used with SSDs','Because RAID has no parity'],
+   correct:1,
+   why:'Mirroring and parity replicate whatever you write, including a mistake and including malware. The backup is the copy that is off-line, versioned and tested by restoring it. Chapter 20 makes this argument; chapter 31 makes you store the copy where the incident cannot reach it.'},
+  {q:'Chapter 29 reduces performance work to a five-step method. Which list is it?',
+   a:['Profile, patch, reboot, measure, repeat','Formulate the question, gather data, critically appraise, summarise, conclude','Benchmark, tune, deploy, monitor, alert','Observe, hypothesise, privilege, escalate, resolve'],
+   correct:1,
+   why:'Formulate, gather, appraise, summarise, conclude — the scientific method applied to a machine, with a baseline taken before anything is changed and one variable altered at a time. It is slower than guessing and it is the only approach that tells you why the problem went away.'},
 ];
 
 
@@ -41074,6 +41457,146 @@ quiz.forEach((item, i) => {
   }
 
   [hEl, tEl, fEl].forEach(function(el){ el.addEventListener('change', render); });
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Capstone · symptom lookup ---------- */
+(function(){
+  const qEl = document.getElementById('findq');
+  const listEl = document.getElementById('findlist');
+  const countEl = document.getElementById('findcount');
+  if(!qEl || !listEl) return;
+
+  const topics = [
+    {k:'boot grub firmware rescue won’t start', q:'The server will not boot; it drops to a rescue shell after a kernel update', ch:2, href:'#ch2'},
+    {k:'systemd unit failed daemon service', q:'A systemd unit fails but the host itself is fine', ch:2, href:'#ch2'},
+    {k:'sudo root privilege escalation audit', q:'Who may run this as root, and how do I audit what they did?', ch:3, href:'#ch3'},
+    {k:'selinux avc denied enforcing', q:'SELinux denies something and the AVC message makes no sense', ch:3, href:'#ch3'},
+    {k:'hung process kill signal zombie', q:'A process is stuck and ignores kill', ch:4, href:'#ch4'},
+    {k:'cron timer schedule periodic', q:'Run this every night — cron or a systemd timer?', ch:4, href:'#ch4'},
+    {k:'disk full inode no space', q:'“No space left on device”, but df shows free space', ch:5, href:'#ch5'},
+    {k:'mount fstab permissions acl sticky', q:'A directory is unreadable although the mode bits look right', ch:5, href:'#ch5'},
+    {k:'package dependency conflict rpm dpkg apt yum', q:'A package upgrade wants to remove half the system', ch:6, href:'#ch6'},
+    {k:'pxe kickstart preseed provision install', q:'Provision fifty identical hosts without touching each one', ch:6, href:'#ch6'},
+    {k:'regex sed awk pipe bash script', q:'Extract a field from a log file in one line', ch:7, href:'#ch7'},
+    {k:'python ruby pip virtualenv gem', q:'A script has outgrown bash', ch:7, href:'#ch7'},
+    {k:'useradd account locked shadow password', q:'A user cannot log in and the account looks fine', ch:8, href:'#ch8'},
+    {k:'cloud instance region iam terraform serverless', q:'Which instance type, and why is the bill shaped like that?', ch:9, href:'#ch9'},
+    {k:'journalctl syslog logrotate retention log', q:'Where did the log message go, and why is the disk full of logs?', ch:10, href:'#ch10'},
+    {k:'kernel module udev sysctl driver device', q:'A new device appears but no driver binds to it', ch:11, href:'#ch11'},
+    {k:'printer cups queue job stuck', q:'Nothing prints and the queue says the job is processing', ch:12, href:'#ch12'},
+    {k:'ping packet loss mtu timeout handshake', q:'The host is reachable but the application times out', ch:13, href:'#ch13'},
+    {k:'vlan switch ethernet cable duplex mtu', q:'The link is up but throughput is terrible', ch:14, href:'#ch14'},
+    {k:'route gateway traceroute forwarding', q:'Packets leave the host but never arrive', ch:15, href:'#ch15'},
+    {k:'dns resolve nxdomain resolver zone', q:'A name will not resolve, and only from this host', ch:16, href:'#ch16'},
+    {k:'kerberos ticket sssd ldap single sign-on', q:'The Kerberos ticket expired and logins fail', ch:17, href:'#ch17'},
+    {k:'mail smtp spam dkim spf postfix alias', q:'Mail is delivered but lands in the spam folder', ch:18, href:'#ch18'},
+    {k:'tls certificate nginx apache https host', q:'The certificate is valid but the browser still complains', ch:19, href:'#ch19'},
+    {k:'disk raid ssd filesystem zfs btrfs partition', q:'Which RAID level, and does the filesystem care?', ch:20, href:'#ch20'},
+    {k:'backup restore snapshot tape', q:'How do I know the backup is restorable?', ch:20, href:'#ch20'},
+    {k:'nfs mount hang automount exports', q:'Boot hangs for ninety seconds waiting for an NFS mount', ch:21, href:'#ch21'},
+    {k:'samba smb share permission windows', q:'A Samba share is writable for some users only', ch:22, href:'#ch22'},
+    {k:'ansible salt puppet chef playbook state', q:'Ten servers need the same change today', ch:23, href:'#ch23'},
+    {k:'vm hypervisor migration xen kvm guest', q:'A virtual machine is slow and the host looks idle', ch:24, href:'#ch24'},
+    {k:'docker container image namespace cgroup', q:'A container cannot reach the network', ch:25, href:'#ch25'},
+    {k:'jenkins pipeline ci cd build deploy', q:'The build is green but the deploy failed', ch:26, href:'#ch26'},
+    {k:'firewall iptables nat ports nmap', q:'Which ports are actually open?', ch:27, href:'#ch27'},
+    {k:'ssh key login permission denied', q:'SSH refuses the key that worked yesterday', ch:27, href:'#ssh'},
+    {k:'rootkit intrusion breach incident response', q:'The host is compromised — what now, in what order?', ch:27, href:'#ch27'},
+    {k:'monitoring nagios icinga prometheus alert', q:'We get four hundred alerts a night and ignore all of them', ch:28, href:'#ch28'},
+    {k:'snmp mib oid walk counter', q:'Poll a switch for one counter without installing a monitoring system', ch:28, href:'#snmp'},
+    {k:'slow load average vmstat iostat triage', q:'The server is slow and top shows nothing obvious', ch:29, href:'#slow'},
+    {k:'memory swap oom paging fault', q:'The OOM killer is choosing processes at random', ch:29, href:'#memory'},
+    {k:'data center rack cooling hot aisle pue kva power', q:'The server room is too hot at the top of the rack', ch:30, href:'#cooling'},
+    {k:'tier nines availability redundancy uptime', q:'How much downtime does “four nines” actually allow?', ch:30, href:'#tiers'},
+    {k:'ticket triage queue sla policy documentation disaster', q:'Which ticket goes first, and what does the SLA promise?', ch:31, href:'#tickets'}
+  ];
+
+  function render(){
+    const q = qEl.value.trim().toLowerCase();
+    const hits = topics.filter(t => !q || (t.k + ' ' + t.q).toLowerCase().includes(q));
+
+    countEl.textContent = hits.length + ' of ' + topics.length + ' entries' + (q ? ' matching “' + qEl.value.trim() + '”' : '');
+
+    if(!hits.length){
+      listEl.innerHTML = '<div class="small" style="padding:10px 2px">No match. Try a symptom (“slow”, “full disk”), a tool (“journalctl”, “iptables”) or a word from the problem (“certificate”, “backup”).</div>';
+      return;
+    }
+
+    listEl.innerHTML = hits.map(t =>
+      '<a href="' + t.href + '" style="display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:9px 11px;border-radius:9px;border:1px solid #1d2c44;background:#0b1524">' +
+        '<span style="font-family:var(--mono);font-size:10.5px;color:#2dd4bf;letter-spacing:.08em;flex:0 0 46px">CH ' + t.ch + '</span>' +
+        '<span style="font-size:13.5px;color:#cddaec;line-height:1.5">' + t.q + '</span>' +
+      '</a>'
+    ).join('');
+  }
+
+  qEl.addEventListener('input', render);
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Capstone · reading plan ---------- */
+(function(){
+  const chEl = document.getElementById('planch');
+  const daysEl = document.getElementById('plandays');
+  const minEl = document.getElementById('planmin');
+  const outEl = document.getElementById('planout');
+  if(!chEl || !outEl) return;
+
+  const CHAPTERS = 31;
+
+  function render(){
+    const perSitting = Number(chEl.value);
+    const sittings = Number(daysEl.value);
+    const minutes = Number(minEl.value);
+
+    const perWeek = perSitting * sittings;
+    const weeks = Math.ceil(CHAPTERS / perWeek);
+    const totalSittings = Math.ceil(CHAPTERS / perSitting);
+    const readingMinutes = totalSittings * minutes;
+    const passes = Math.ceil(CHAPTERS / 5);
+    const quizMinutes = passes * 45;
+    const totalMinutes = readingMinutes + quizMinutes;
+
+    const lines = [];
+    lines.push(CHAPTERS + ' chapters at ' + perSitting + ' per sitting × ' + sittings + ' sittings a week');
+    lines.push('  = ' + perWeek + ' chapter' + (perWeek === 1 ? '' : 's') + ' a week → ' + weeks + ' week' + (weeks === 1 ? '' : 's') + ' to finish');
+    lines.push('  = ' + totalSittings + ' sittings of ' + minutes + ' minutes, about ' + (readingMinutes / 60).toFixed(1) + ' hours of reading');
+    lines.push('');
+    lines.push('quiz: ' + passes + ' passes over the 160 questions (one per five chapters, 45 min each)');
+    lines.push('  = ' + (quizMinutes / 60).toFixed(1) + ' hours');
+    lines.push('');
+    lines.push('total commitment: ' + (totalMinutes / 60).toFixed(1) + ' hours, spread over ' + weeks + ' week' + (weeks === 1 ? '' : 's'));
+    lines.push('  = ' + Math.round(totalMinutes / weeks) + ' minutes a week, which is one episode of something you will not remember');
+    lines.push('');
+
+    if(weeks <= 5){
+      lines.push('verdict: fast. You will finish the book, but you will finish it once — schedule a second pass');
+      lines.push('  in six months, and do the demos on a machine you are allowed to break.');
+    } else if(weeks <= 12){
+      lines.push('verdict: a quarter. Enough time to run the demos and keep notes; add a weekly ten-minute');
+      lines.push('  review of what you wrote down, or the middle third will blur.');
+    } else if(weeks <= 26){
+      lines.push('verdict: half a year. This is where most people stop at chapter 14 — so drop to the sections');
+      lines.push('  that match your job, using the two paths above, and treat the rest as reference.');
+    } else {
+      lines.push('verdict: too slow to survive contact with your job. Halve the chapter count by reading');
+      lines.push('  section summaries and chapter overviews, then come back to the ones you actually need.');
+    }
+    lines.push('');
+    lines.push('Two rules that make any of these plans work:');
+    lines.push('  1. Read a chapter, then do the thing on a host you are allowed to break. Recognition is not skill.');
+    lines.push('  2. After each sitting, write three lines: what it does, when to use it, what breaks. That is');
+    lines.push('     chapter 31.3 at a smaller scale, and it is the only note you will ever re-read.');
+
+    outEl.innerHTML = lines.join('\n');
+  }
+
+  [chEl, daysEl, minEl].forEach(function(el){ el.addEventListener('change', render); });
   render();
 })();
 </script>
